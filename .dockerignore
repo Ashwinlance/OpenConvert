@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/__pycache__
+**/*.pyc
+apps/web/e2e/.fixtures
+apps/web/test-results
+.coverage
+.oc-dev-data
+.claude
+docs

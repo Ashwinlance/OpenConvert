@@ -1,0 +1,71 @@
+# OpenConvert self-hosted stack.
+#   docker compose up -d                 → http://127.0.0.1:8765  (SQLite, 1 sandboxed worker)
+#   OPENCONVERT_WORKERS=3 docker compose up -d --scale worker=3
+#   PostgreSQL: docker compose -f compose.yaml -f compose.postgres.yaml up -d   (see .env.example)
+# Nothing here calls OpenConvert-operated infrastructure. Configure via a .env file next to this one.
+name: openconvert
+
+x-image: &image
+  image: openconvert:${OPENCONVERT_TAG:-dev}
+  build:
+    context: .
+    dockerfile: infrastructure/docker/Dockerfile
+    target: runtime
+    additional_contexts:
+      wheels: ${OPENCONVERT_WHEELS:-./build/wheels}     # from: python infrastructure/docker/fetch_wheels.py
+  restart: unless-stopped
+  read_only: true                      # root filesystem is immutable; only /data and /tmp are writable
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  volumes:
+    - ocdata:/data
+
+services:
+  server:
+    <<: *image
+    command: ["server"]
+    environment:
+      OPENCONVERT_SERVER_RUN_WORKERS: "0"              # conversions happen only in the worker containers
+      OPENCONVERT_SERVER_RETENTION_S: ${OPENCONVERT_RETENTION_S:-3600}
+      OPENCONVERT_SERVER_MAX_UPLOAD_BYTES: ${OPENCONVERT_MAX_UPLOAD_BYTES:-8589934592}
+      OPENCONVERT_SERVER_DATABASE_URL: ${OPENCONVERT_DATABASE_URL:-}
+      OPENCONVERT_SERVER_SECURE_COOKIES: ${OPENCONVERT_SECURE_COOKIES:-0}
+      OPENCONVERT_SERVER_AUTH_TOKEN: ${OPENCONVERT_AUTH_TOKEN:-}
+    tmpfs: ["/tmp:size=256m"]
+    ports:
+      - "${OPENCONVERT_BIND:-127.0.0.1}:${OPENCONVERT_PORT:-8765}:8765"   # localhost only unless you change it
+    networks: [frontend, backend]
+    mem_limit: 1g
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/v1/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    <<: *image
+    command: ["worker"]
+    environment:
+      OPENCONVERT_SERVER_RETENTION_S: ${OPENCONVERT_RETENTION_S:-3600}
+      OPENCONVERT_SERVER_MAX_UPLOAD_BYTES: ${OPENCONVERT_MAX_UPLOAD_BYTES:-8589934592}
+      OPENCONVERT_SERVER_DATABASE_URL: ${OPENCONVERT_DATABASE_URL:-}
+      OPENCONVERT_SERVER_WORKERS: ${OPENCONVERT_SLOTS_PER_WORKER:-2}
+      OPENCONVERT_TASK_TIMEOUT_S: ${OPENCONVERT_TASK_TIMEOUT_S:-3600}
+      OPENCONVERT_TASK_MEMORY_MB: ${OPENCONVERT_TASK_MEMORY_MB:-2048}
+    tmpfs: ["/tmp:size=1g"]
+    networks: [backend]                # internal network: no route to the internet (SSRF/exfiltration)
+    mem_limit: ${OPENCONVERT_WORKER_MEM:-4g}
+    cpus: ${OPENCONVERT_WORKER_CPUS:-4}
+    pids_limit: 512
+    depends_on:
+      server:
+        condition: service_healthy     # server creates/migrates the database first
+
+networks:
+  frontend: {}
+  backend:
+    internal: true
+
+volumes:
+  ocdata: {}

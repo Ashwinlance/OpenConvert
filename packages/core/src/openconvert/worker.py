@@ -35,6 +35,10 @@ def main() -> int:
             from .engines import pdf_ops as ops
         elif kind == "archive":
             from .engines import archive_ops as ops
+        elif kind == "verify":
+            from .engines import verify_ops as ops
+        elif kind == "pdfium":
+            from .engines import pdfium_ops as ops
         else:
             raise ValueError(f"unknown worker kind {kind!r}")
         action = req.pop("action")

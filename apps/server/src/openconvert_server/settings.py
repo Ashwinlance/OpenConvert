@@ -25,6 +25,8 @@ class Settings:
     janitor_interval_s: float = 60.0
     secure_cookies: bool = False              # True behind HTTPS
     workers: int = 0                          # 0 = policy.concurrency
+    run_workers: bool = True                  # False = API-only (conversions run in separate worker containers)
+    database_url: str | None = None           # None = SQLite in data_dir; or postgresql://user:pass@host/db
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None, **overrides) -> "Settings":

@@ -66,3 +66,43 @@ jobs:
         with:
           name: playwright-traces
           path: apps/web/test-results
+
+  docker:
+    name: self-host image (all engines) + compose smoke test
+    runs-on: ubuntu-24.04
+    needs: [web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Build web UI
+        working-directory: apps/web
+        run: npm ci && npm run build
+      - name: Wheelhouse (ADR-014)
+        run: python infrastructure/docker/fetch_wheels.py --out build/wheels
+      - name: Build images
+        run: |
+          docker build --build-context wheels=build/wheels -f infrastructure/docker/Dockerfile --target runtime -t openconvert:dev .
+          docker build --build-context wheels=build/wheels -f infrastructure/docker/Dockerfile --target test -t openconvert:test .
+      - name: Full test suite inside the image (every engine present)
+        run: docker run --rm openconvert:test
+      - name: Compose stack on PostgreSQL with 3 workers + smoke test
+        run: |
+          python -m pip install httpx pillow
+          echo "OPENCONVERT_PG_PASSWORD=$(python -c 'import secrets;print(secrets.token_urlsafe(24))')" > .env
+          docker compose -f compose.yaml -f compose.postgres.yaml up -d --no-build --scale worker=3 --wait
+          python infrastructure/compose/smoke_test.py http://127.0.0.1:8765
+          PW=$(sed -n 's/^OPENCONVERT_PG_PASSWORD=//p' .env)
+          docker run --rm --network openconvert_backend -e OPENCONVERT_TEST_PG_URL="postgresql://openconvert:${PW}@postgres:5432/openconvert" openconvert:test python -m pytest -q tests/server/test_multiworker.py
+      - name: Worker isolation probe
+        run: |
+          docker compose exec -T worker python -c "import socket; socket.create_connection(('1.1.1.1', 443), timeout=5)" && exit 1 || echo "egress blocked"
+          docker compose exec -T worker sh -c "touch /usr/local/x" && exit 1 || echo "rootfs read-only"
+      - if: always()
+        run: docker compose -f compose.yaml -f compose.postgres.yaml down -v

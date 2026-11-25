@@ -97,7 +97,10 @@ def test_tgz_total_size_enforced_while_streaming(registry, tmp_path):
 def test_unknown_content_rejected(run, tmp_path):
     p = tmp_path / "playlist.m3u8"
     p.write_text("#EXTM3U\n#EXTINF:1,\nhttp://169.254.169.254/latest/meta-data\n")
-    failed(run("convert", p, "mp4"), E.UNSUPPORTED_FORMAT)
+    # A playlist is plain text: it can never be routed to FFmpeg, whatever engines are installed.
+    job = run("convert", p, "mp4")
+    failed(job, E.UNSUPPORTED_FORMAT, E.FORMAT_MISMATCH, E.UNSUPPORTED_PAIR)
+    assert job.engine != "ffmpeg"
 
 
 def test_disguised_file_judged_by_content(run, png_rgba, tmp_path):

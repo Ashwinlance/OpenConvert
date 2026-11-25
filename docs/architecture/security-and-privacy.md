@@ -47,3 +47,6 @@
 ## 5. Auth (self-host multi-user)
 
 argon2id passwords, HttpOnly SameSite=Lax cookies + CSRF token for cookie auth, bearer tokens for API, rate limiting per IP/user, admin role for policy. OIDC later.
+
+## 6. Verified in M3 (inside the running worker container)
+No internet route and no DNS (internal network); read-only root filesystem; uid 10001; effective capabilities 0; NoNewPrivs=1; cgroup memory 4 GiB, pids 512, cpu 4. Only `/data` and `/tmp` are writable. Per task (inside that container): wall-clock timeout, `RLIMIT_AS` = 4 × task memory (ADR-016, not for Calibre), CPU-seconds = timeout × cores, `RLIMIT_FSIZE`, no core dumps, process-group kill. Evidence: `docs/testing/m3-test-report.md`.

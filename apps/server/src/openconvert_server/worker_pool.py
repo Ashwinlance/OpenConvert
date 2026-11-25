@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import shutil
+import socket
 import threading
 import time
 import uuid
@@ -31,11 +33,16 @@ class WorkerPool:
         self._stop = threading.Event()
         self._wake = threading.Event()
         self._threads: list[threading.Thread] = []
+        self.worker_id = f"{socket.gethostname()}:{os.getpid()}"
+        self._user_cancelled: set[str] = set()
 
     def start(self) -> None:
         n = self.store.requeue_interrupted()
         if n:
-            log.warning("re-queued %d job(s) interrupted by a previous shutdown", n)
+            log.warning("re-queued %d job(s) whose worker stopped heartbeating", n)
+        hb = threading.Thread(target=self._heartbeat_loop, name="oc-heartbeat", daemon=True)
+        hb.start()
+        self._threads.append(hb)
         for i in range(self.workers):
             t = threading.Thread(target=self._loop, name=f"oc-worker-{i}", daemon=True)
             t.start()
@@ -54,17 +61,37 @@ class WorkerPool:
         self._wake.set()
 
     def cancel(self, job_id: str) -> bool:
+        """Cancel a job wherever it runs: locally, still queued, or in another worker process."""
         with self._lock:
             job = self.running.get(job_id)
+            if job is not None:
+                self._user_cancelled.add(job_id)
         if job is not None:
             job.cancel.set()
             return True
-        return self.store.cancel_if_queued(job_id)
+        if self.store.cancel_if_queued(job_id):
+            return True
+        self.store.request_cancel(job_id)  # picked up by the owning worker's heartbeat within seconds
+        return True
+
+    def _heartbeat_loop(self) -> None:
+        while not self._stop.wait(2.0):
+            with self._lock:
+                ids = list(self.running)
+            try:
+                for jid in self.store.heartbeat(ids):
+                    with self._lock:
+                        job = self.running.get(jid)
+                        self._user_cancelled.add(jid)
+                    if job is not None:
+                        job.cancel.set()
+            except Exception:  # noqa: BLE001 - a DB hiccup must not stop heartbeating for good
+                log.exception("heartbeat failed")
 
     # ------------------------------------------------------------------ worker loop
     def _loop(self) -> None:
         while not self._stop.is_set():
-            row = self.store.claim_next()
+            row = self.store.claim_next(self.worker_id)
             if row is None:
                 self._wake.wait(0.5)
                 self._wake.clear()
@@ -110,6 +137,14 @@ class WorkerPool:
 
     def _finish(self, row, job: Job, out_dir: Path) -> None:
         now = time.time()
+        with self._lock:
+            user_cancelled = row["id"] in self._user_cancelled
+            self._user_cancelled.discard(row["id"])
+        if job.state == State.CANCELLED and self._stop.is_set() and not user_cancelled:
+            # Graceful shutdown interrupted this job: put it back for the next worker, keep its options.
+            shutil.rmtree(out_dir, ignore_errors=True)
+            self.store.update_job(row["id"], status="queued", progress=0, worker_id=None)
+            return
         expires = now + self.retention_s
         public = job.summary()["options"]
         if job.state == State.COMPLETED:
@@ -162,6 +197,9 @@ class Janitor:
 
     def sweep(self, now: float | None = None) -> dict:
         now = now or time.time()
+        requeued = self.store.requeue_interrupted()  # jobs of crashed/killed workers
+        if requeued:
+            log.warning("re-queued %d job(s) from workers that stopped heartbeating", requeued)
         removed = 0
         for f in self.store.expired_files(now):
             p = Path(f["path"])
@@ -179,7 +217,7 @@ class Janitor:
                 continue  # never expire work in flight
             self.store.update_job(j["id"], status="expired", options_json="{}")
             jobs += 1
-        return {"files": removed, "jobs": jobs}
+        return {"files": removed, "jobs": jobs, "requeued": requeued}
 
 
 def display_name(raw: str) -> str:

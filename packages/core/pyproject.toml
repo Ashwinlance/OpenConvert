@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "openconvert-core"
 version = "0.1.0.dev0"
 description = "OpenConvert conversion core: format detection, registry, engine adapters, sandboxed runner"
 readme = "README.md"
-license = { text = "AGPL-3.0-or-later" }
+license = "AGPL-3.0-or-later"
 requires-python = ">=3.11"
 dependencies = [
   "pillow>=11.0,<14",

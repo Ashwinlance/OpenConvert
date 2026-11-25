@@ -221,7 +221,7 @@ class Runner:
         fmts = []
         takes_any = any(c.operation == req.operation and c.accepts("bin") for c in self.registry.capabilities)
         for i, p in enumerate(staged):
-            fmt = formats.sniff(p)
+            fmt = formats.sniff(p, names[i])
             if fmt is None:
                 if not takes_any:
                     raise ConversionError(E.UNSUPPORTED_FORMAT, f"{names[i]}: unrecognised file content")

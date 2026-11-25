@@ -27,7 +27,7 @@ from pydantic import BaseModel, Field
 from . import __version__
 from .security import CSRF_HEADER, SESSION_COOKIE, RateLimiter, Signer, new_session_id, owner_of, token_matches
 from .settings import Settings, load_secret
-from .store import TERMINAL, Store, dumps
+from .store import TERMINAL, dumps, open_store
 from .worker_pool import Janitor, WorkerPool, display_name
 
 log = logging.getLogger("openconvert.server")
@@ -55,7 +55,7 @@ def create_app(settings: Settings | None = None, registry: Registry | None = Non
     data_dir = settings.data_dir
     (data_dir / "uploads").mkdir(parents=True, exist_ok=True)
     (data_dir / "scratch").mkdir(parents=True, exist_ok=True)
-    store = Store(data_dir / "openconvert.db")
+    store = open_store(data_dir, settings.database_url)
     policy = replace(Policy.from_env(), max_input_bytes=settings.max_upload_bytes)
     registry = registry or Registry.build()
     runner = Runner(registry, policy, scratch_root=data_dir / "scratch")
@@ -68,11 +68,13 @@ def create_app(settings: Settings | None = None, registry: Registry | None = Non
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        pool.start()
+        if settings.run_workers:
+            pool.start()
         janitor.start()
         yield
         janitor.stop()
-        pool.stop()
+        if settings.run_workers:
+            pool.stop()
 
     app = FastAPI(title="OpenConvert API", version=__version__, lifespan=lifespan,
                   docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None)
@@ -168,7 +170,8 @@ def create_app(settings: Settings | None = None, registry: Registry | None = Non
     @app.get("/api/v1/config")
     def config():
         return {"retention_s": settings.retention_s, "download_ttl_s": settings.download_ttl_s,
-                "max_upload_bytes": settings.max_upload_bytes, "workers": workers,
+                "max_upload_bytes": settings.max_upload_bytes,
+                "workers": workers if settings.run_workers else "external",
                 "auth": "token" if settings.auth_token else "session",
                 "policy": {k: v for k, v in asdict(policy).items()}}
 
@@ -219,7 +222,7 @@ def create_app(settings: Settings | None = None, registry: Registry | None = Non
         if size == 0:
             path.unlink(missing_ok=True)
             raise ApiError(400, E.INVALID_OPTIONS, "empty file")
-        fmt = formats.sniff(path)
+        fmt = formats.sniff(path, raw_name)
         now = time.time()
         store.add_file(id=fid, owner=owner, role="upload", job_id=None, path=str(path), name=display_name(raw_name),
                        size=size, sha256=h.hexdigest(), fmt=fmt, meta_json=None, created_at=now,

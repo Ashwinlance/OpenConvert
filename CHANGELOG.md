@@ -4,6 +4,32 @@ All notable changes are recorded in this file. The format follows Keep a Changel
 
 ## [Unreleased]
 
+### Added (M3, self-hosting and more engines, 2026-11-25)
+- New engine adapters, all verified inside the image:
+  - LibreOffice (DOCX/DOC/ODT/RTF/TXT, XLSX/XLS/ODS/CSV, PPTX/PPT/ODP ↔ PDF and office formats).
+  - Ghostscript (PDF compression with 4 levels plus grayscale; never returns a bigger file).
+  - qpdf (repair and linearise).
+  - PDFium (PDF → PNG/JPG, pages, DPI, password, pixel limit).
+  - Calibre (EPUB/MOBI/AZW3/FB2/PDF/DOCX/TXT).
+  - OCRmyPDF/Tesseract (searchable PDFs from scans and images).
+  - 7-Zip (7z/RAR extraction and conversion, password-protected archives, creating 7z; archives are listed and validated before extraction).
+- New formats detected: DOC/XLS/PPT (OLE2 stream names), ODS/ODP, RTF, TXT/CSV (text heuristic), MOBI/AZW3, FB2.
+- Generic sandboxed output verification for command-line engines (`verify_ops`).
+- Self-host stack:
+  - A Docker image (Debian 13 trixie, every engine) and `compose.yaml`: an API container plus worker containers on an internal network, with a read-only root filesystem, no capabilities and cgroup limits.
+  - A `compose.postgres.yaml` overlay, `.env.example` and a smoke test.
+  - The `openconvert-worker` entry point and API-only server mode.
+- PostgreSQL store (`PgStore`, SKIP LOCKED). Worker heartbeats, cancellation through the database, re-queueing of stale jobs only, graceful-shutdown re-queueing. SQLite schema v2, upgraded in place.
+- `infrastructure/docker/fetch_wheels.py` builds the offline wheelhouse (ADR-014).
+- Docs: self-hosting guide, M3 test report, ADR-014/015/016, licensing for the shipped image. CI job for the image, the in-container tests, the Compose stack with PostgreSQL and the isolation probe.
+
+### Fixed
+- Linux sandbox: the virtual-memory cap broke multithreaded encoders and Chromium; the CPU-time cap ignored threads (ADR-016).
+- Format detection lost the original filename for stored files (CSV/TXT, MOV/M4A/MP4 ties).
+- LibreOffice CSV export quoted every cell. 7z error classification. ZIP → 7z missing folder.
+- PostgreSQL tests now use isolated throwaway schemas instead of touching live tables.
+
+
 ### Added (M2, server and web UI, 2026-11-25)
 - `openconvert-server` (FastAPI):
   - Raw-body streaming uploads with content detection.

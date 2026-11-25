@@ -67,7 +67,7 @@ class _Reader:
             csize = 0
             for info in self.zf.infolist():
                 if info.flag_bits & 0x1:
-                    raise ConversionError(E.PASSWORD_REQUIRED, "encrypted ZIP members are not supported yet")
+                    raise ConversionError(E.PASSWORD_REQUIRED, "this ZIP is password-protected; use \"Extract (password)\"")
                 mode = info.external_attr >> 16
                 if mode and stat.S_ISLNK(mode):
                     raise ConversionError(E.UNSAFE_ARCHIVE, f"symlink member {info.filename!r}")
@@ -223,6 +223,23 @@ def run(req: dict, policy, progress) -> dict:
     finally:
         r.close()
     raise ConversionError(E.UNSUPPORTED_PAIR, f"unknown archive operation {op}")
+
+
+def pack_dir(req: dict, policy, progress) -> dict:
+    """Pack an already-validated directory tree (e.g. after 7-Zip extraction) as zip/tar/tgz."""
+    root, target = Path(req["root"]), req["target"]
+    ext = {"tgz": "tar.gz"}.get(target, target)
+    dst = Path(req["out_dir"]) / f"{req['out_stem']}.{ext}"
+    files = sorted(p for p in root.rglob("*") if p.is_file() and not p.is_symlink())
+    budget = [policy.archive_max_total_bytes]
+    w = _Writer(dst, target)
+    for i, p in enumerate(files):
+        with open(p, "rb") as fh:
+            w.add_stream(p.relative_to(root).as_posix(), fh, p.stat().st_size, budget)
+        progress((i + 1) / max(1, len(files)))
+    w.close()
+    return {"outputs": [{"path": str(dst), "fmt": target,
+                         "expect": {"members": [p.relative_to(root).as_posix() for p in files]}}]}
 
 
 def verify(req: dict, policy, progress) -> dict:

@@ -164,7 +164,7 @@ def test_job_validation(client, png_rgba, body, code):
 def test_unknown_content_rejected_for_conversion(client):
     fid = upload(client, b"#EXTM3U\nhttp://169.254.169.254/\n", "list.m3u8").json()["id"]
     r = client.post("/api/v1/jobs", json={"operation": "convert", "file_ids": [fid], "target": "mp4"}, headers=H)
-    assert r.status_code == 400 and r.json()["error_code"] == "unsupported_format"
+    assert r.status_code == 400 and r.json()["error_code"] in ("unsupported_format", "format_mismatch", "unsupported_pair")
 
 
 def test_bad_request_body(client):

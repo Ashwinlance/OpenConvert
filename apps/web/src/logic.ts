@@ -14,8 +14,11 @@ export const OP_LABELS: Record<string, string> = {
   protect: "Add password",
   unlock: "Remove password",
   "images-to-pdf": "Images → one PDF",
+  ocr: "Make searchable (OCR)",
+  repair: "Repair PDF",
   archive: "Pack into archive",
   extract: "Extract archive",
+  "extract-encrypted": "Extract (password)",
 };
 const OP_ORDER = Object.keys(OP_LABELS);
 
@@ -138,7 +141,7 @@ function idx(op: string) {
 }
 
 export const FORMAT_LABEL: Record<string, string> = {
-  tgz: "TAR.GZ", directory: "Folder (ZIP)", jpg: "JPG", m4a: "M4A",
+  tgz: "TAR.GZ", directory: "Folder (ZIP)", jpg: "JPG", m4a: "M4A", "7z": "7Z", azw3: "AZW3", fb2: "FB2",
 };
 export const fmtLabel = (f: string) => FORMAT_LABEL[f] ?? f.toUpperCase();
 

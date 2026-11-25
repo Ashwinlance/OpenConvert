@@ -41,7 +41,9 @@ export default function App() {
 
   const families = useMemo(() => {
     const kinds: [string, RegExp][] = [["Images", /^(jpg|png|webp|avif|gif|bmp|tiff|ico)$/], ["Audio", /^(mp3|wav|flac|ogg|opus|m4a|aac)$/],
-      ["Video", /^(mp4|mov|mkv|webm|avi)$/], ["PDF", /^pdf$/], ["Archives", /^(zip|tar|tgz)$/]];
+      ["Video", /^(mp4|mov|mkv|webm|avi)$/], ["PDF", /^pdf$/],
+      ["Documents", /^(docx|doc|odt|rtf|txt|xlsx|xls|ods|csv|pptx|ppt|odp)$/], ["E-books", /^(epub|mobi|azw3|fb2)$/],
+      ["Archives", /^(zip|tar|tgz|7z|rar)$/]];
     const all = new Set(caps.flatMap((c) => c.inputs));
     return kinds.map(([k, re]) => [k, [...all].filter((f) => re.test(f)).map(fmtLabel)] as const).filter(([, f]) => f.length);
   }, [caps]);

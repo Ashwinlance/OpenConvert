@@ -33,7 +33,11 @@ class PillowAdapter(Adapter):
             from PIL import features
         except ImportError as e:
             return EngineInfo(self.id, False, reason=str(e), licence=self.licence)
-        feats = {k: bool(features.check(k)) for k in ("webp", "avif", "jpg", "zlib", "libtiff")}
+        import warnings
+        with warnings.catch_warnings():  # get_supported() also probes unrelated modules (e.g. tkinter) and warns
+            warnings.simplefilter("ignore")
+            known = set(features.get_supported())  # older Pillow builds do not know "avif" at all
+            feats = {k: k in known and bool(features.check(k)) for k in ("webp", "avif", "jpg", "zlib", "libtiff")}
         return EngineInfo(self.id, True, PIL.__version__, licence=self.licence, features=feats)
 
     def capabilities(self, info: EngineInfo) -> list[Capability]:

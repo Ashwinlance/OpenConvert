@@ -149,7 +149,8 @@ class FfmpegAdapter(Adapter):
                   cwd=ctx.workdir, limits=Limits(60, 512, 1 << 20))
         return re.findall(r"Stream #\S+?(?:\[\w+\])?(?:\(\w+\))?: (Video|Audio): (\w+)", res.stderr)
 
-    def build_argv(self, task: TaskSpec, src: Path, dst: Path, has_audio: bool, duration: float | None) -> tuple[list[str], float | None]:
+    def build_argv(self, task: TaskSpec, src: Path, dst: Path, has_audio: bool, duration: float | None,
+                   threads: int | None = None) -> tuple[list[str], float | None]:
         o, op, target = task.options, task.operation, task.target
         src_fmt = task.input_formats[0]
         if op in ("compress", "trim"):
@@ -236,6 +237,8 @@ class FfmpegAdapter(Adapter):
             if target in ("mp4", "mov"):
                 argv += ["-movflags", "+faststart"]
             argv += ["-f", MUXER.get(target) or target]
+        if threads:
+            argv += ["-threads", str(threads)]  # fair share of cores per concurrent task
         argv += [f"file:{dst}"]
         return argv, expected
 
@@ -252,7 +255,7 @@ class FfmpegAdapter(Adapter):
             raise ConversionError(E.FORMAT_MISMATCH, "input has no video track")
         duration = self._duration(src, ctx)
         dst = Path(task.out_dir) / f"{task.out_stem}.{target}"
-        argv, expected = self.build_argv(task, src, dst, "Audio" in kinds, duration)
+        argv, expected = self.build_argv(task, src, dst, "Audio" in kinds, duration, ctx.threads())
 
         def on_line(line: str):
             if expected and line.startswith("out_time_us="):

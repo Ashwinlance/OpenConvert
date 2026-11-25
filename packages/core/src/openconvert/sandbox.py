@@ -27,6 +27,14 @@ class Limits:
     timeout_s: float = 600.0
     memory_mb: int = 2048
     max_file_bytes: int = 16 * 1024**3
+    # POSIX only: RLIMIT_AS caps *virtual* address space, which multithreaded encoders and
+    # Chromium-based engines reserve far beyond what they use. We cap it at VM_FACTOR × memory_mb
+    # as a backstop; resident memory is enforced by the container's cgroup (compose mem_limit).
+    # Engines that reserve huge virtual ranges by design (Calibre's Qt WebEngine) opt out.
+    cap_virtual_memory: bool = True
+
+
+VM_FACTOR = 4
 
 
 @dataclass
@@ -114,9 +122,11 @@ if sys.platform == "win32":
 def _posix_preexec(limits: Limits):  # pragma: no cover - exercised on POSIX CI
     def apply():
         import resource
-        mem = limits.memory_mb * 1024 * 1024
-        resource.setrlimit(resource.RLIMIT_AS, (mem, mem))
-        cpu = int(limits.timeout_s) + 5
+        if limits.cap_virtual_memory:
+            mem = limits.memory_mb * VM_FACTOR * 1024 * 1024
+            resource.setrlimit(resource.RLIMIT_AS, (mem, mem))
+        # CPU seconds accumulate across threads, so the budget scales with cores (wall clock is enforced separately).
+        cpu = int(limits.timeout_s * (os.cpu_count() or 1)) + 5
         resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu + 5))
         resource.setrlimit(resource.RLIMIT_FSIZE, (limits.max_file_bytes, limits.max_file_bytes))
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))

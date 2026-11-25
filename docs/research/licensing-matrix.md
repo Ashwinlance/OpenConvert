@@ -53,3 +53,8 @@
 | **AGPL-3.0-or-later** | closes SaaS loophole; matches Ghostscript/PyMuPDF; protects the "everyone gets every feature" promise | some companies forbid AGPL; contributors must accept it | **Yes** |
 
 **Recommendation: AGPL-3.0-or-later** for OpenConvert's own code, with a DCO (Developer Certificate of Origin) rather than a CLA. Details and rationale: `/LICENSE-RECOMMENDATION.md`. ⚠ Founder approval required; the `LICENSE` file is intentionally **not** added until then.
+
+## 4. Shipping the Docker image (M3, verified contents)
+The `openconvert` image bundles Debian 13 packages: FFmpeg 7.1 (**GPL** build: x264/x265), Ghostscript 10.05 (**AGPL-3.0**), Calibre 8.5 (**GPL-3.0**), LibreOffice 25.2 (MPL-2.0), qpdf (Apache-2.0), Tesseract/OCRmyPDF (Apache/MPL), 7-Zip 25.01 (LGPL + **unRAR restriction**: RAR *extraction* only, which is what we offer), plus Python wheels (permissive, and psycopg LGPL-3.0).
+- **Running** the image creates no distribution obligations. **Publishing** it (e.g. on a registry) does: accompany it with a written source offer or a pointer to the exact Debian source packages (`apt-get source`), and keep the OpenConvert source available (AGPL).
+- Codec patents (ADR-010) also apply to a published image, because it contains H.264/HEVC/AAC encoders. ⚠ Still open for legal review before any public image.

@@ -15,6 +15,9 @@
 | 011 | M2 store uses stdlib `sqlite3` behind a `Store` class; SQLAlchemy/Postgres arrive with M3 multi-node | Accepted (M2) |
 | 012 | Uploads are raw-body streams (not multipart) so size limits abort early, with no temp spooling | Accepted (M2) |
 | 013 | Anonymous sessions (hashed cookie) + custom-header CSRF guard; bearer-token mode for desktop/private installs | Accepted (M2) |
+| 014 | Image installs Python packages offline from a host-built wheelhouse (build context) | Accepted (M3) |
+| 015 | Worker heartbeats + DB cancel flag; only stale jobs are re-queued; separate API and worker containers | Accepted (M3) |
+| 016 | POSIX virtual-memory cap = 4 × task memory (backstop); resident memory enforced by cgroups | Accepted (M3) |
 
 ## ADR-001 Shared Python core
 **Context:** three deployment modes must behave identically. **Decision:** `openconvert-core` contains detection, registry, planner, adapters, runner and verification; FastAPI server and Tauri sidecar both embed it. **Consequences:** desktop ships a frozen Python (≈40–60 MB); one implementation to test. **Rejected:** Rust core (duplicated logic), Node core (weaker media/PDF library ecosystem).
@@ -42,3 +45,12 @@ Spike found a timestamp defect with HEVC/MKV on FFmpeg 4.2.2 that did not occur 
 
 ## ADR-013 Sessions and CSRF
 **Decision:** anonymous random session cookie (HttpOnly, SameSite=Lax; only its SHA-256 is stored), ownership checks on every object (other sessions get 404). Unsafe methods require the `X-OpenConvert-Request: 1` header — cross-site forms cannot send it and cross-origin fetches would need a CORS preflight the server never grants. Optional `auth_token` setting switches to bearer auth for desktop/private installs. Downloads use short-lived HMAC-signed URLs (no cookie needed, works for `<a download>`).
+
+## ADR-014 Offline wheelhouse for the image
+**Context:** on the development machine, Avast re-signs HTTPS traffic. Containers rightly don't trust that root, so `pip`/`npm` inside `docker build` failed certificate verification. Disabling verification is not acceptable. **Decision:** `fetch_wheels.py` downloads pinned Linux wheels on the host, which already trusts the network path, and builds OpenConvert's own wheels. The Dockerfile installs with `--no-index` from a `wheels` build context. The web UI is built and tested on the host or in CI and copied in. **Consequences:** reproducible, offline-capable (air-gapped self-hosting) builds, with one extra build step that CI also runs.
+
+## ADR-015 Multi-process workers
+**Decision:** `claim_next` is a single `UPDATE … RETURNING` (SQLite) or `FOR UPDATE SKIP LOCKED` (PostgreSQL), so claims are exclusive across processes. Workers heartbeat every 2 s. `requeue_interrupted` only touches jobs whose heartbeat is older than 120 s, so a starting worker never steals live jobs. Cancellation is a DB flag that the owning worker's heartbeat picks up. A graceful shutdown re-queues in-flight jobs. The API container runs no conversions. **Verified:** 12-claimer race on PostgreSQL, a 30-job burst split 10/10/10, and SIGKILL mid-encode recovered on another worker.
+
+## ADR-016 Memory limits on Linux
+**Context:** `RLIMIT_AS` limits *virtual* address space. Multithreaded encoders (x264, libvpx) and Chromium (Calibre's PDF output) reserve far more than they use, and a 2 GB cap broke them. **Decision:** the virtual cap is `VM_FACTOR`=4 × `task_memory_mb` as a backstop against runaway allocations. Calibre opts out. Real (resident) memory is bounded by the worker container's cgroup on Linux and by Job Object committed-memory limits on Windows. CPU-time limits scale with cores. **Trade-off:** on a bare-metal Linux install without containers, per-task resident memory is not hard-capped. Per-task cgroups are a future option (systemd-run or cgroupfs delegation).

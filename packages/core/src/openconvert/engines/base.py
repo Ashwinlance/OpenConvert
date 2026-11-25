@@ -72,8 +72,13 @@ class RunContext:
     progress: Callable[[float], None] = lambda f: None
     cancel: threading.Event = field(default_factory=threading.Event)
 
-    def limits(self) -> Limits:
-        return Limits(self.policy.task_timeout_s, self.policy.task_memory_mb, self.policy.max_output_bytes)
+    def limits(self, cap_virtual_memory: bool = True) -> Limits:
+        return Limits(self.policy.task_timeout_s, self.policy.task_memory_mb, self.policy.max_output_bytes,
+                      cap_virtual_memory)
+
+    def threads(self) -> int:
+        """Encoder threads per task: share the machine fairly between concurrent tasks."""
+        return max(1, min(8, (os.cpu_count() or 2) // max(1, self.policy.concurrency)))
 
 
 class Adapter:

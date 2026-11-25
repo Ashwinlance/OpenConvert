@@ -37,13 +37,30 @@ from openconvert.runner import Job, Request, State
     (b"OggS" + b"\0" * 24 + b"OpusHead" + b"\0" * 8, "opus"),
     (b"7z\xbc\xaf\x27\x1c" + b"\0" * 20, "7z"),
     (b"Rar!\x1a\x07\x01\x00" + b"\0" * 20, "rar"),
-    (b"#EXTM3U\nhttp://169.254.169.254/latest\n", None),   # playlist -> never reaches FFmpeg
-    (b"hello world, plain text", None),
+    (b"#EXTM3U\nhttp://169.254.169.254/latest\n", "txt"),  # playlist = text, never a media input
+    (b"hello world, plain text", "txt"),
+    (bytes(range(256)) * 4, None),                          # binary garbage stays unknown
+    (b"{\\rtf1\\ansi hi}", "rtf"),
+    (b"\0" * 60 + b"BOOKMOBI" + b"\0" * 20, "mobi"),
+    (b'<?xml version="1.0"?><FictionBook>', "fb2"),
 ])
 def test_sniff(tmp_path, data, expected):
     p = tmp_path / "f.bin"
     p.write_bytes(data)
     assert formats.sniff(p) == expected
+
+
+def test_sniff_uses_original_name_only_as_tiebreak(tmp_path, png_rgba):
+    """Stored uploads/staged inputs have no extension; the original name must still break ties (M3 bug)."""
+    stored = tmp_path / "in0"                      # how the runner/server store files
+    stored.write_bytes(b"name,qty\nalpha,3\n")
+    assert formats.sniff(stored) == "txt"
+    assert formats.sniff(stored, "table.csv") == "csv"
+    m4a = tmp_path / "in1"
+    m4a.write_bytes(b"\0\0\0\x20ftypisom" + b"\0" * 28)
+    assert formats.sniff(m4a, "song.m4a") == "m4a" and formats.sniff(m4a, "clip.mov") == "mov"
+    stored.write_bytes(png_rgba.read_bytes())
+    assert formats.sniff(stored, "table.csv") == "png"   # content still wins over the name
 
 
 def test_sniff_ignores_extension(tmp_path, png_rgba):

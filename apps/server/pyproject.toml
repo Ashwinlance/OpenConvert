@@ -1,12 +1,12 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "openconvert-server"
 version = "0.1.0.dev0"
 description = "OpenConvert HTTP server: uploads, job queue, progress streaming, signed downloads, web UI hosting"
-license = { text = "AGPL-3.0-or-later" }
+license = "AGPL-3.0-or-later"
 requires-python = ">=3.11"
 dependencies = [
   "openconvert-core",
@@ -16,6 +16,7 @@ dependencies = [
 
 [project.scripts]
 openconvert-server = "openconvert_server.__main__:main"
+openconvert-worker = "openconvert_server.worker_main:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

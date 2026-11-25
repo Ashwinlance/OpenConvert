@@ -1,0 +1,33 @@
+# PostgreSQL overlay for multi-worker / larger installations.
+#   docker compose -f compose.yaml -f compose.postgres.yaml up -d
+# Requires OPENCONVERT_PG_PASSWORD in .env (never commit it).
+services:
+  postgres:
+    image: postgres:17.2-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: openconvert
+      POSTGRES_USER: openconvert
+      POSTGRES_PASSWORD: ${OPENCONVERT_PG_PASSWORD:?set OPENCONVERT_PG_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openconvert -d openconvert"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  server:
+    environment:
+      OPENCONVERT_SERVER_DATABASE_URL: postgresql://openconvert:${OPENCONVERT_PG_PASSWORD}@postgres:5432/openconvert
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  worker:
+    environment:
+      OPENCONVERT_SERVER_DATABASE_URL: postgresql://openconvert:${OPENCONVERT_PG_PASSWORD}@postgres:5432/openconvert
+
+volumes:
+  pgdata: {}

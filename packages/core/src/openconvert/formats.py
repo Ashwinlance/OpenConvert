@@ -54,7 +54,18 @@ _F = [
     Format("xlsx", "document", ("xlsx",), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Excel XLSX"),
     Format("pptx", "document", ("pptx",), "application/vnd.openxmlformats-officedocument.presentationml.presentation", "PowerPoint PPTX"),
     Format("odt", "document", ("odt",), "application/vnd.oasis.opendocument.text", "OpenDocument Text"),
+    Format("ods", "document", ("ods",), "application/vnd.oasis.opendocument.spreadsheet", "OpenDocument Spreadsheet"),
+    Format("odp", "document", ("odp",), "application/vnd.oasis.opendocument.presentation", "OpenDocument Presentation"),
+    Format("doc", "document", ("doc",), "application/msword", "Word 97-2003 DOC"),
+    Format("xls", "document", ("xls",), "application/vnd.ms-excel", "Excel 97-2003 XLS"),
+    Format("ppt", "document", ("ppt",), "application/vnd.ms-powerpoint", "PowerPoint 97-2003 PPT"),
+    Format("rtf", "document", ("rtf",), "application/rtf", "Rich Text RTF"),
+    Format("txt", "document", ("txt", "text", "md", "log"), "text/plain", "Plain text"),
+    Format("csv", "document", ("csv",), "text/csv", "CSV"),
     Format("epub", "ebook", ("epub",), "application/epub+zip", "EPUB"),
+    Format("mobi", "ebook", ("mobi", "prc"), "application/x-mobipocket-ebook", "Mobipocket MOBI"),
+    Format("azw3", "ebook", ("azw3", "azw"), "application/vnd.amazon.ebook", "Kindle AZW3"),
+    Format("fb2", "ebook", ("fb2",), "application/x-fictionbook+xml", "FictionBook FB2"),
     # Pseudo-format for content we do not recognise. Only wildcard operations (packing into
     # an archive) accept it; every converter rejects it.
     Format("bin", "other", ("bin",), "application/octet-stream", "Other file"),
@@ -100,8 +111,11 @@ def _sniff_zip(path: Path) -> str:
                 mt = zf.read("mimetype")[:100].decode("ascii", "replace").strip()
                 if mt == "application/epub+zip":
                     return "epub"
-                if mt == "application/vnd.oasis.opendocument.text":
-                    return "odt"
+                odf = {"application/vnd.oasis.opendocument.text": "odt",
+                       "application/vnd.oasis.opendocument.spreadsheet": "ods",
+                       "application/vnd.oasis.opendocument.presentation": "odp"}
+                if mt in odf:
+                    return odf[mt]
             if "[Content_Types].xml" in names:
                 for prefix, fid in _OOXML.items():
                     if any(n.startswith(prefix) for n in names):
@@ -128,8 +142,13 @@ def _is_mp3_frame(b: bytes) -> bool:
     return layer == 1 and bitrate not in (0, 15) and srate != 3  # layer III
 
 
-def sniff(path: Path) -> str | None:
-    """Return the canonical format id from file content, or None if unknown."""
+def sniff(path: Path, name: str | None = None) -> str | None:
+    """Return the canonical format id from file content, or None if unknown.
+
+    `name` is the original filename. Content decides; the name only breaks ties between formats that
+    share a container (MP4/MOV/M4A, CSV/TXT, MOBI/AZW3, TAR.GZ/GZ). Stored files have no extension.
+    """
+    hint = name or path.name
     with open(path, "rb") as fh:
         head = fh.read(4096)
     if len(head) < 4:
@@ -159,7 +178,7 @@ def sniff(path: Path) -> str | None:
             b = compat[i:i + 4].decode("latin-1")
             if b in ("avif", "heic", "mif1"):
                 return _ISO_BRANDS[b]
-        ext = from_extension(path.name)
+        ext = from_extension(hint)
         return ext if ext in ("mp4", "mov", "m4a") else "mp4"
     if head.startswith(b"\x1a\x45\xdf\xa3"):
         return _sniff_ebml(head)
@@ -173,16 +192,58 @@ def sniff(path: Path) -> str | None:
         return "aac"  # ADTS
     if head.startswith(b"PK\x03\x04") or head.startswith(b"PK\x05\x06"):
         return _sniff_zip(path)
+    if head.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
+        return _sniff_ole2(path)
+    if head.startswith(b"{\\rtf"):
+        return "rtf"
+    if len(head) >= 68 and head[60:68] == b"BOOKMOBI":
+        return "azw3" if from_extension(hint) == "azw3" else "mobi"
     if head.startswith(b"7z\xbc\xaf\x27\x1c"):
         return "7z"
     if head.startswith(b"Rar!\x1a\x07"):
         return "rar"
     if head.startswith(b"\x1f\x8b"):
-        name = path.name.lower()
+        name = hint.lower()
         return "tgz" if name.endswith((".tgz", ".tar.gz")) or _gzip_wraps_tar(path) else "gz"
     if len(head) >= 262 and head[257:262] == b"ustar":
         return "tar"
+    text = _as_text(head)
+    if text is not None:
+        if "<FictionBook" in text[:2048]:
+            return "fb2"
+        return "csv" if from_extension(hint) == "csv" else "txt"
     return None
+
+
+def _sniff_ole2(path: Path) -> str | None:
+    """Legacy Office files share the OLE2 container; the stream names tell them apart."""
+    with open(path, "rb") as fh:
+        data = fh.read(4 * 1024 * 1024)
+    names = {"doc": "WordDocument", "xls": "Workbook", "ppt": "PowerPoint Document"}
+    for fid, name in names.items():
+        if name.encode("utf-16-le") in data:
+            return fid
+    if "Book".encode("utf-16-le") + b"\x00\x00" in data:  # Excel 5/95
+        return "xls"
+    return None
+
+
+def _as_text(head: bytes) -> str | None:
+    """Plain-text heuristic: valid UTF-8 (BOM allowed), no NUL bytes, almost all printable."""
+    if b"\x00" in head:
+        return None
+    sample = head[:4096]
+    text = None
+    for cut in range(4):  # tolerate a multi-byte character split at the sample edge
+        try:
+            text = sample[: len(sample) - cut].decode("utf-8")
+            break
+        except UnicodeDecodeError:
+            continue
+    if not text or not text.strip():
+        return None
+    printable = sum(ch.isprintable() or ch in "\r\n\t\f﻿" for ch in text)
+    return text if printable / len(text) >= 0.97 else None
 
 
 def _gzip_wraps_tar(path: Path) -> bool:
