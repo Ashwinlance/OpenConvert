@@ -1,6 +1,6 @@
 # Monorepo-level tool configuration. Packages have their own pyproject.toml.
 [tool.pytest.ini_options]
-pythonpath = ["packages/core/src"]
+pythonpath = ["packages/core/src", "apps/server/src"]
 testpaths = ["tests"]
 markers = [
   "ffmpeg: needs a modern FFmpeg (>= 6)",
@@ -9,7 +9,7 @@ markers = [
 addopts = "-ra"
 
 [tool.ruff]
-line-length = 120
+line-length = 140
 target-version = "py311"
 
 [tool.ruff.lint]

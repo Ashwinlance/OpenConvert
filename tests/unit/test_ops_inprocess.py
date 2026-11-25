@@ -12,8 +12,6 @@ import zipfile
 from pathlib import Path
 
 import pytest
-from PIL import Image
-
 from openconvert import cli, worker
 from openconvert import errors as E
 from openconvert.engines import archive_ops, pdf_ops, pillow_ops

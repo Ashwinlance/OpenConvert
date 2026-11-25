@@ -91,12 +91,12 @@ class _Reader:
 
     def iter_files(self) -> Iterator[tuple[Member, IO[bytes]]]:
         if self.fmt == "zip":
-            for m, info in zip(self.members, self.zf.infolist()):
+            for m, info in zip(self.members, self.zf.infolist(), strict=False):
                 if not m.is_dir:
                     with self.zf.open(info) as fh:
                         yield m, fh
         else:
-            for m, ti in zip(self.members, self.infos):
+            for m, ti in zip(self.members, self.infos, strict=False):
                 if not m.is_dir:
                     fh = self.tf.extractfile(ti)
                     if fh is None:
@@ -174,7 +174,7 @@ def run(req: dict, policy, progress) -> dict:
         dst = out_dir / f"{stem}.{ext}"
         w = _Writer(dst, target)
         used: set[str] = set()
-        for i, (p, name) in enumerate(zip(req["inputs"], req["input_names"])):
+        for i, (p, name) in enumerate(zip(req["inputs"], req["input_names"], strict=False)):
             base, n = name, 1
             while name in used:
                 stem_, dot, suffix = base.rpartition(".")

@@ -1,0 +1,60 @@
+@import "@fontsource-variable/inter";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* OpenConvert colour tokens (RGB triplets for Tailwind alpha support). Dark is the brand default. */
+:root {
+  --bg: 16 24 39;          /* midnight navy #101827 */
+  --surface: 22 32 51;
+  --raised: 30 43 66;
+  --line: 45 60 87;
+  --ink: 236 242 250;
+  --muted: 152 166 190;
+  --accent: 57 214 197;    /* teal #39D6C5 */
+  --danger: 248 113 113;
+  --ok: 52 211 153;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: 246 248 252;
+    --surface: 255 255 255;
+    --raised: 238 242 248;
+    --line: 214 222 234;
+    --ink: 16 24 39;
+    --muted: 84 98 122;
+    --accent: 14 150 136;  /* darker teal for contrast on white (WCAG AA) */
+    --danger: 200 40 40;
+    --ok: 5 140 90;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: 246 248 252; --surface: 255 255 255; --raised: 238 242 248; --line: 214 222 234;
+  --ink: 16 24 39; --muted: 84 98 122; --accent: 14 150 136; --danger: 200 40 40; --ok: 5 140 90;
+  color-scheme: light;
+}
+
+html, body { min-height: 100%; }
+body { font-feature-settings: "cv11", "ss01"; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2
+                focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-teal text-navy hover:bg-teal-600; }
+  .btn-ghost { @apply btn border border-line text-ink hover:bg-raised; }
+  .btn-danger { @apply btn border border-danger/50 text-danger hover:bg-danger/10; }
+  .chip { @apply rounded-full border border-line px-3 py-1.5 text-sm font-medium text-ink transition hover:border-accent
+                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric; }
+  .chip-on { @apply border-accent bg-accent/15 text-ink; }
+  .field { @apply w-full rounded-xl border border-line bg-bg px-3 py-2 text-sm text-ink
+                  focus:border-electric focus:outline-none focus:ring-2 focus:ring-electric/40; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

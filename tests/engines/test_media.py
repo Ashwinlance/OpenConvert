@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import pytest
-
 from openconvert import errors as E
 from openconvert.runner import Request, State
 

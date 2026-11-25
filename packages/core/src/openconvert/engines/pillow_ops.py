@@ -64,7 +64,10 @@ def _prepare(im: Image.Image, target: str, o: dict) -> Image.Image:
     elif target in ("webp", "avif", "png", "tiff", "ico") and im.mode not in ("RGB", "RGBA", "L", "LA", "P", "I;16"):
         im = im.convert("RGBA" if has_alpha else "RGB")
     elif target == "gif" and im.mode not in ("P", "L"):
-        im = im.convert("RGBA").quantize(colors=256, method=Image.Quantize.FASTOCTREE) if has_alpha else im.convert("P", palette=Image.Palette.ADAPTIVE)
+        if has_alpha:
+            im = im.convert("RGBA").quantize(colors=256, method=Image.Quantize.FASTOCTREE)
+        else:
+            im = im.convert("P", palette=Image.Palette.ADAPTIVE)
     return im
 
 

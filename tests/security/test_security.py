@@ -10,13 +10,13 @@ import zipfile
 from pathlib import Path
 
 import pytest
-from PIL import Image
-
 from openconvert import errors as E
 from openconvert.engines.base import RunContext, run_python_worker
 from openconvert.policy import Policy
 from openconvert.runner import Request, Runner, State
-from openconvert.sandbox import Limits, run as sandbox_run
+from openconvert.sandbox import Limits
+from openconvert.sandbox import run as sandbox_run
+from PIL import Image
 
 
 def failed(job, *codes):

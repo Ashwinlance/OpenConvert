@@ -4,7 +4,17 @@
 
 OpenConvert is a planned open-source file conversion platform for images, audio, video, PDFs, documents, archives and e-books. You can run it as a desktop app that works offline, host it yourself, or use it as a web app. There are no paid tiers, no quotas and no trackers. The only limits are your hardware and the settings you choose.
 
-> **Status: M1 complete.** The conversion core and CLI work and are tested (161 tests, Windows 11). The server, web UI and desktop app come next. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> **Status: M2 complete.** The conversion core, CLI, HTTP server and web UI work and are tested on Windows 11: 189 Python tests, 14 UI unit tests and 12 browser end-to-end tests. Self-hosted Docker and the desktop app come next. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## Run the web app locally
+
+```powershell
+python -m pip install -e "packages/core[dev-ffmpeg]" -e apps/server
+cd apps/web; npm ci; npm run build; cd ../..
+openconvert-server --static apps/web/dist
+```
+
+Then open http://127.0.0.1:8765. By default the server listens only on localhost. API docs are at `/api/docs` and in [docs/api/README.md](docs/api/README.md).
 
 ## Try the core (CLI)
 
@@ -26,6 +36,8 @@ python -m pytest
 | `docs/planning/` | Requirements, roadmap, testing strategy, risks |
 | `docs/testing/` | Engine verification report and raw results |
 | `packages/core/` | The conversion core (`openconvert` package and CLI) |
+| `apps/server/` | The HTTP server: uploads, job queue, progress streaming, signed downloads, hosting the web UI |
+| `apps/web/` | The web UI (Vite, React, TypeScript, Tailwind) with Vitest and Playwright tests |
 | `tests/` | Unit, engine, security and CLI tests |
 | `spikes/engine_verification.py` | Runs real conversions with Pillow, FFmpeg, pypdf and the Python archive modules, then checks each output |
 

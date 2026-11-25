@@ -8,11 +8,10 @@ import zipfile
 from pathlib import Path
 
 import pytest
-from PIL import Image, ImageDraw
-
 from openconvert.policy import Policy
 from openconvert.registry import Registry
 from openconvert.runner import Request, Runner
+from PIL import Image, ImageDraw
 
 
 @pytest.fixture(scope="session")

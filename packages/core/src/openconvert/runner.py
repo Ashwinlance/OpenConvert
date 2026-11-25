@@ -219,10 +219,13 @@ class Runner:
         job.to(State.VALIDATING)
         notify()
         fmts = []
+        takes_any = any(c.operation == req.operation and c.accepts("bin") for c in self.registry.capabilities)
         for i, p in enumerate(staged):
             fmt = formats.sniff(p)
             if fmt is None:
-                raise ConversionError(E.UNSUPPORTED_FORMAT, f"{names[i]}: unrecognised file content")
+                if not takes_any:
+                    raise ConversionError(E.UNSUPPORTED_FORMAT, f"{names[i]}: unrecognised file content")
+                fmt = "bin"
             job.inputs[i].detected = fmt
             fmts.append(fmt)
         target = formats.canonical(req.target) if req.target else None
@@ -238,6 +241,8 @@ class Runner:
         for i, p in enumerate(staged):
             ext = formats.get(fmts[i]).exts[0]
             staged[i] = p.rename(p.with_name(f"in{i}.{ext}"))
+        # Member names for packing keep the user's (sanitised) extension even for unknown content.
+        member_names = [self._member_name(n) for n in names]
 
         job.to(State.QUEUED)
         notify()
@@ -246,7 +251,7 @@ class Runner:
         else:
             stem = {"merge": "merged", "images-to-pdf": "images", "archive": "archive"}.get(req.operation, "output")
         task = TaskSpec(engine=cap.engine, operation=req.operation, inputs=[str(p) for p in staged],
-                        input_formats=fmts, input_names=[self._member_name(n) for n in names],
+                        input_formats=fmts, input_names=member_names,
                         target=target, options=job.options, out_dir="", out_stem=stem)
 
         def progress(f: float):

@@ -6,11 +6,10 @@ import tarfile
 import zipfile
 
 import pytest
-from PIL import Image
-from pypdf import PdfReader
-
 from openconvert import errors as E
 from openconvert.runner import State
+from PIL import Image
+from pypdf import PdfReader
 
 IMAGE_TARGETS = ["jpg", "png", "webp", "gif", "bmp", "tiff", "ico", "avif"]
 

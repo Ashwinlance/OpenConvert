@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 from openconvert import errors as E
 from openconvert import formats
 from openconvert.engines.base import TaskSpec

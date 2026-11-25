@@ -173,14 +173,17 @@ def ffmpeg_spikes(work: Path):
         return
 
     video_jobs = {
-        "mp4->webm (vp9/opus)": ("out.webm", ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "35", "-deadline", "realtime", "-cpu-used", "8", "-c:a", "libopus"]),
+        "mp4->webm (vp9/opus)": ("out.webm", ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "35", "-deadline", "realtime",
+                                              "-cpu-used", "8", "-c:a", "libopus"]),
         "mp4->mkv (h265/aac)": ("out.mkv", ["-c:v", "libx265", "-preset", "ultrafast", "-crf", "28", "-c:a", "copy"]),
         "mp4->mov (stream copy)": ("out.mov", ["-c", "copy"]),
         "mp4->avi (mpeg4/mp3)": ("out.avi", ["-c:v", "mpeg4", "-q:v", "5", "-c:a", "libmp3lame"]),
-        "compress crf28 + 480p": ("small.mp4", ["-vf", "scale=-2:480", "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k"]),
+        "compress crf28 + 480p": ("small.mp4", ["-vf", "scale=-2:480", "-c:v", "libx264", "-preset", "veryfast", "-crf", "28",
+                                               "-c:a", "aac", "-b:a", "96k"]),
         "fps 30->15": ("fps15.mp4", ["-r", "15", "-c:v", "libx264", "-preset", "veryfast", "-c:a", "copy"]),
         "trim 1.0s..3.5s": ("trim.mp4", ["-ss", "1.0", "-to", "3.5", "-c:v", "libx264", "-preset", "veryfast", "-c:a", "aac"]),
-        "video->gif (palette)": ("out.gif", ["-vf", "fps=10,scale=320:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse", "-an"]),
+        "video->gif (palette)": ("out.gif", ["-vf", "fps=10,scale=320:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse",
+                                             "-an"]),
     }
     for name, (out, args) in video_jobs.items():
         dst = work / out
@@ -230,7 +233,7 @@ def pdf_spikes(work: Path, png: Path):
 
     t = time.perf_counter()
     pages = []
-    for i, color in enumerate([(16, 24, 39), (57, 214, 197), (96, 165, 250)]):
+    for color in [(16, 24, 39), (57, 214, 197), (96, 165, 250)]:
         pages.append(Image.new("RGB", (1240, 1754), color))
     src = work / "three_pages.pdf"
     pages[0].save(src, "PDF", save_all=True, append_images=pages[1:], resolution=150)

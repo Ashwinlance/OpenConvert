@@ -55,6 +55,9 @@ _F = [
     Format("pptx", "document", ("pptx",), "application/vnd.openxmlformats-officedocument.presentationml.presentation", "PowerPoint PPTX"),
     Format("odt", "document", ("odt",), "application/vnd.oasis.opendocument.text", "OpenDocument Text"),
     Format("epub", "ebook", ("epub",), "application/epub+zip", "EPUB"),
+    # Pseudo-format for content we do not recognise. Only wildcard operations (packing into
+    # an archive) accept it; every converter rejects it.
+    Format("bin", "other", ("bin",), "application/octet-stream", "Other file"),
 ]
 FORMATS: dict[str, Format] = {f.id: f for f in _F}
 _BY_EXT = {e: f.id for f in _F for e in f.exts}

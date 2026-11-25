@@ -8,8 +8,8 @@ permissions:
   contents: read
 
 jobs:
-  core:
-    name: core (${{ matrix.os }})
+  python:
+    name: core + server (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -20,15 +20,49 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install core + test deps (pinned FFmpeg 7.1 via imageio-ffmpeg wheel)
+      - name: Install core + server + test deps (pinned FFmpeg 7.1 via imageio-ffmpeg wheel)
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e "packages/core[test,dev-ffmpeg]" pytest-cov==6.0.0 ruff==0.8.4
+          python -m pip install -e "packages/core[test,dev-ffmpeg]" -e apps/server httpx==0.28.1 pytest-cov==6.0.0 ruff==0.8.4
       - name: Lint (includes shell-invocation bans)
-        run: ruff check packages tests
+        run: ruff check packages apps/server tests
       - name: Engines available
         run: openconvert engines
       - name: Tests
-        run: python -m pytest -q --cov=openconvert --cov-report=term --cov-fail-under=85
+        run: python -m pytest -q --cov=openconvert --cov=openconvert_server --cov-report=term --cov-fail-under=85
       - name: Engine verification spike
         run: python spikes/engine_verification.py ${{ runner.temp }}/spike
+
+  web:
+    name: web UI + end-to-end
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install server for e2e
+        working-directory: .
+        run: python -m pip install -e "packages/core[dev-ffmpeg]" -e apps/server
+      - run: npm ci
+      - name: Type-check + build
+        run: npm run build
+      - name: Unit tests (Vitest)
+        run: npm test
+      - name: End-to-end (Playwright, real server + engines)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: apps/web/test-results

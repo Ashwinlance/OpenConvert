@@ -1,47 +1,46 @@
 # Project Status
 
-**Phase:** M1 (core foundation) is **complete and verified on Windows 11**. **Next:** M2, the server API and web UI.
+**Phase:** M2 (server API and web UI) is **complete and verified on Windows 11**. **Next:** M3, self-hosted Docker deployment with sandboxed workers and the remaining engines.
 **Updated:** 2026-11-25
 
 ## Founder decisions
 | Decision | Status |
 |---|---|
-| ADR-002 Vite + React SPA (instead of Next.js) | **Approved** 2026-11-25 |
-| ADR-006 Licence AGPL-3.0-or-later | **Approved** 2026-11-25. `LICENSE` added |
-| ADR-010 Codec and patent policy for shipped binaries | Open, needs legal input before any binary release |
-| Trademark and domain check for "OpenConvert" | Open, founder action |
+| ADR-002 Vite + React SPA | Approved 2026-11-25, implemented in M2 |
+| ADR-006 AGPL-3.0-or-later | Approved 2026-11-25, `LICENSE` added |
+| ADR-010 Codec and patent policy for shipped binaries | **Open**, needs legal input before any binary release |
+| Trademark and domain check for "OpenConvert" | **Open**, founder action |
+| Public GitHub publication | **Not requested yet.** Everything is committed locally only |
 
-## M1 delivered (evidence: docs/testing/m1-test-report.md)
-- `packages/core` (`openconvert-core`):
-  - Content-based format detection (31 formats).
-  - Typed option validation.
-  - Hardware-based policy.
-  - OS sandbox: Windows Job Objects and POSIX rlimits, with timeout, memory cap, process-tree kill, cancel and a minimal environment.
-  - Python worker subprocess.
-  - Capability registry built from engine probes.
-  - Job runner with the full state machine and independent output verification.
-  - CLI.
-- Engines and operations:
-  - **Pillow:** convert between JPG, PNG, WebP, AVIF, GIF, BMP, TIFF and ICO; resize; compress; images to PDF.
-  - **FFmpeg ≥ 6:** convert between MP4, MOV, MKV, WebM and AVI; to GIF; between MP3, WAV, FLAC, OGG, Opus, M4A and AAC; compress; trim; loudness normalisation; real progress.
-  - **pypdf:** merge, split, rotate, extract and remove pages, AES-256 protect and unlock.
-  - **stdlib archives:** convert between ZIP, TAR and TAR.GZ; safe extract; pack.
-- **Tests: 161 passed, 0 skipped, 92% coverage** (Windows 11, FFmpeg 7.1). Spike matrix: **39/39**.
+## Delivered so far (evidence in docs/testing/)
+| Milestone | Delivered | Evidence |
+|---|---|---|
+| Phase 1 | Research, architecture, licence analysis, engine spike | `docs/research`, `docs/architecture`, spike 39/39 |
+| M1 | `openconvert-core`: detection, registry, sandbox, runner, CLI. Pillow, FFmpeg, pypdf and archive engines | `m1-test-report.md` |
+| M2 | `openconvert-server`: uploads, SQLite-backed queue, SSE, signed downloads, janitor, sessions, CSRF, token mode, rate limits. **Web UI** in the brand, with the registry-driven four-step flow, batch, history and privacy page | `m2-test-report.md`: **189 Python tests (91% coverage), 14 Vitest, 12 Playwright end-to-end**, lint clean |
 
 ## Verified vs not verified
 | Item | Status |
 |---|---|
-| Core, all four engines, sandbox on Windows | CONFIRMED by tests |
-| POSIX sandbox path (`setrlimit`/`killpg`) | Code written, **not yet run** (no Linux/macOS here) |
-| CI workflow (`.github/workflows/ci.yml`) for Ubuntu, Windows and macOS | Written, **not yet run** (repo not pushed; publishing needs founder approval) |
-| LibreOffice, Ghostscript, qpdf, libvips, Calibre, Tesseract, 7-Zip | Not installed here, planned for M3 Docker image |
+| Core, server and web UI on Windows 11 (Chromium desktop and phone viewport) | CONFIRMED by tests and a visual check |
+| Linux and macOS (POSIX sandbox, CI matrix) | Code and workflow written, **not run** (repo not pushed) |
+| Light theme | Tokens exist, **not visually checked** |
+| Screen-reader testing with assistive technology | **Not done**. Semantics and keyboard use are tested |
+| Load and performance testing | **Not done**, planned for M6 |
+| LibreOffice, Ghostscript, qpdf, libvips, Calibre, Tesseract, 7-Zip | Not installed on this host, planned for M3 Docker image |
 
 ## Known issues
-- ~~KI-001~~ **Resolved:** FFmpeg 4.2.2 HEVC/MKV timestamps. Core requires FFmpeg ≥ 6; 7.1 passes.
-- KI-002 pypdf AES needs `cryptography`. It is now a hard dependency of `openconvert-core`.
-- KI-003 Windows Job Object assignment happens right after process start, leaving a very short unconfined window. A fix needs suspended-process creation (planned for the M4 desktop work).
-- KI-004 Encrypted ZIP and 7z/RAR input return `password_required` / unsupported. Planned for M3 with 7-Zip/libarchive.
-- KI-005 PDF → image is not available yet (needs PDFium). Planned for M2/M5.
+- KI-002 pypdf AES needs `cryptography`. It is a hard dependency.
+- KI-003 There is a short unconfined window between process start and Job Object assignment on Windows. Fix planned with M4 (suspended creation).
+- KI-004 Encrypted ZIP, 7z and RAR input are not supported yet (M3).
+- KI-005 PDF → image is not available yet (needs PDFium, M3/M5).
+- KI-006 The SQLite store is single-node. Multi-node needs the PostgreSQL store (M3, ADR-011).
 
-## Next action: M2
-FastAPI server (upload streaming, jobs API, SSE progress, signed downloads, retention janitor, SQLite queue) and the Vite + React web UI with the OpenConvert brand system. Exit criteria are in docs/planning/implementation-roadmap.md.
+## Next action: M3, self-hosting
+- Docker images: a server image plus a sandboxed worker image with no network, a read-only root filesystem, dropped capabilities and cgroup limits.
+- Pinned engines in the image: LibreOffice, Ghostscript and qpdf, libvips, Calibre, Tesseract, 7-Zip and libarchive.
+- Adapters for those engines.
+- PostgreSQL store option, and an admin policy page.
+- A clean-machine `docker compose up` test.
+
+**Prerequisite:** Docker Desktop's engine must be running on this machine. It was off in Phase 1.
