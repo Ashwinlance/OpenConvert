@@ -1,0 +1,16 @@
+# Monorepo-level tool configuration. Packages have their own pyproject.toml.
+[tool.pytest.ini_options]
+pythonpath = ["packages/core/src"]
+testpaths = ["tests"]
+markers = [
+  "ffmpeg: needs a modern FFmpeg (>= 6)",
+  "slow: takes more than a few seconds",
+]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S602", "S604", "S605", "S606"]  # S60x: shell invocation bans

@@ -40,6 +40,9 @@ since: "0.1.0"
 - Format IDs are canonical (`jpg`, not `jpeg`); aliases map extensions and MIME types.
 - Format pages (`/convert/png-to-jpg`) are generated from capabilities, not hand-written.
 
+## M1 implementation note
+In M1, capabilities (layer 1) are declared in code by each adapter's `capabilities()`, with JSON-Schema options. The product-level YAML tool layer (layer 2) arrives with the web UI in M2, where it carries display copy and presets.
+
 ## 4. API
 
 `GET /api/v1/tools` · `GET /api/v1/tools/{id}` · `GET /api/v1/formats` · `GET /api/v1/capabilities?from=png` — all derived from the registry snapshot of the running host.

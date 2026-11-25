@@ -2,13 +2,13 @@
 
 | ADR | Decision | Status |
 |---|---|---|
-| 001 | Shared Python core for all modes | Proposed |
-| 002 | Vite + React SPA instead of Next.js | **Proposed — needs founder approval** (deviates from brief) |
-| 003 | Built-in DB-backed queue; Redis optional; no Celery | Proposed |
+| 001 | Shared Python core for all modes | Accepted (with approved architecture) |
+| 002 | Vite + React SPA instead of Next.js | **Accepted** (founder approved 2026-11-25) |
+| 003 | Built-in DB-backed queue; Redis optional; no Celery | Accepted (with approved architecture) |
 | 004 | Engines run out-of-process with argv lists | Accepted (security baseline) |
 | 005 | Registry-driven tools with JSON Schema options | Proposed |
-| 006 | Project licence AGPL-3.0-or-later | **Proposed — needs founder approval** |
-| 007 | Pin modern FFmpeg; never ship imageio-ffmpeg's 4.2.2 | Accepted (evidence: KI-001) |
+| 006 | Project licence AGPL-3.0-or-later | **Accepted** (founder approved 2026-11-25) |
+| 007 | Pin modern FFmpeg (>= 6); core refuses older builds | Accepted — enforced in code; KI-001 resolved with 7.1 |
 | 008 | No third-party analytics/ads in any build | Accepted (principle) |
 | 009 | Heavy engines provisioned on first use in desktop | Proposed |
 | 010 | Default to royalty-free codecs in shipped binaries pending legal review | **Proposed — legal review** |

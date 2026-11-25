@@ -20,5 +20,5 @@
 - Spike results are from one Windows 11 machine.
 
 ## Known issues
-- **KI-001** FFmpeg 4.2.2 (imageio-ffmpeg) produces HEVC/MKV output with non-monotonic DTS on decode. Mitigation: pin a current FFmpeg (ADR-007).
+- ~~KI-001~~ FFmpeg 4.2.2 HEVC/MKV DTS defect. **Resolved in M1:** the core refuses FFmpeg older than 6, and 7.1 passes.
 - **KI-002** pypdf AES encryption requires the `cryptography` package; must be a hard dependency.

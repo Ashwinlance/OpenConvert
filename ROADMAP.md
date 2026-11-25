@@ -3,7 +3,7 @@
 The detailed roadmap is in [docs/planning/implementation-roadmap.md](docs/planning/implementation-roadmap.md).
 
 - [x] **Phase 1:** research, architecture and engine spike
-- [ ] **M1:** core foundation (detection, registry, adapters, runner, CLI, tests)
+- [x] **M1:** core foundation (detection, registry, adapters, runner, CLI, tests): 161 tests, 92% coverage
 - [ ] **M2:** server API and web UI
 - [ ] **M3:** self-hosted Docker deployment with sandboxed workers
 - [ ] **M4:** Tauri desktop app with offline operation

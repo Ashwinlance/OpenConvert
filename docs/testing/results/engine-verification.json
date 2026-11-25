@@ -4,8 +4,8 @@
     "python": "3.12.1",
     "machine": "AMD64"
   },
-  "passed": 38,
-  "failed": 1,
+  "passed": 39,
+  "failed": 0,
   "results": [
     {
       "engine": "pillow",
@@ -16,7 +16,7 @@
       "output_bytes": 60629,
       "ok": true,
       "detail": "JPEG (1200, 800) RGB",
-      "seconds": 0.038
+      "seconds": 0.02
     },
     {
       "engine": "pillow",
@@ -27,7 +27,7 @@
       "output_bytes": 11300,
       "ok": true,
       "detail": "WEBP (1200, 800) RGBA",
-      "seconds": 0.466
+      "seconds": 0.453
     },
     {
       "engine": "pillow",
@@ -38,7 +38,7 @@
       "output_bytes": 3840154,
       "ok": true,
       "detail": "TIFF (1200, 800) RGBA",
-      "seconds": 0.017
+      "seconds": 0.01
     },
     {
       "engine": "pillow",
@@ -49,7 +49,7 @@
       "output_bytes": 2880054,
       "ok": true,
       "detail": "BMP (1200, 800) RGB",
-      "seconds": 0.028
+      "seconds": 0.016
     },
     {
       "engine": "pillow",
@@ -60,7 +60,7 @@
       "output_bytes": 185582,
       "ok": true,
       "detail": "GIF (1200, 800) P",
-      "seconds": 0.058
+      "seconds": 0.026
     },
     {
       "engine": "pillow",
@@ -71,7 +71,7 @@
       "output_bytes": 6668,
       "ok": true,
       "detail": "ICO (256, 171) RGBA",
-      "seconds": 0.111
+      "seconds": 0.046
     },
     {
       "engine": "pillow",
@@ -82,7 +82,7 @@
       "output_bytes": 9547,
       "ok": true,
       "detail": "AVIF (1200, 800) RGBA",
-      "seconds": 0.175
+      "seconds": 0.127
     },
     {
       "engine": "pillow",
@@ -104,7 +104,7 @@
       "output_bytes": 11781,
       "ok": true,
       "detail": "(600, 400)",
-      "seconds": 0.078
+      "seconds": 0.047
     },
     {
       "engine": "pillow",
@@ -115,7 +115,7 @@
       "output_bytes": 63910,
       "ok": true,
       "detail": "before=True after=False",
-      "seconds": 0.026
+      "seconds": 0.011
     },
     {
       "engine": "pillow",
@@ -126,7 +126,7 @@
       "output_bytes": null,
       "ok": true,
       "detail": "DecompressionBombError",
-      "seconds": 0.002
+      "seconds": 0.001
     },
     {
       "engine": "ffmpeg",
@@ -136,7 +136,7 @@
       "output": "-",
       "output_bytes": null,
       "ok": true,
-      "detail": "ffmpeg version 4.2.2 Copyright (c) 2000-2019 the FFmpeg developers",
+      "detail": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
       "seconds": null
     },
     {
@@ -145,175 +145,175 @@
       "input": "lavfi",
       "input_bytes": null,
       "output": "source.mp4",
-      "output_bytes": 3283966,
+      "output_bytes": 3372210,
       "ok": true,
-      "detail": "dur=6.02 [('Video', 'h264'), ('Audio', 'aac')]",
-      "seconds": 3.142
+      "detail": "dur=6.0 [('Video', 'h264'), ('Audio', 'aac')]",
+      "seconds": 1.292
     },
     {
       "engine": "ffmpeg",
       "operation": "mp4->webm (vp9/opus)",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "out.webm",
-      "output_bytes": 2652180,
+      "output_bytes": 2652938,
       "ok": true,
       "detail": "dur=6.02 [('Video', 'vp9'), ('Audio', 'opus')]",
-      "seconds": 3.757
+      "seconds": 1.907
     },
     {
       "engine": "ffmpeg",
       "operation": "mp4->mkv (h265/aac)",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "out.mkv",
-      "output_bytes": 1113025,
-      "ok": false,
+      "output_bytes": 1183987,
+      "ok": true,
       "detail": "dur=6.02 [('Video', 'hevc'), ('Audio', 'aac')]",
-      "seconds": 3.236
+      "seconds": 1.31
     },
     {
       "engine": "ffmpeg",
       "operation": "mp4->mov (stream copy)",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "out.mov",
-      "output_bytes": 3284057,
+      "output_bytes": 3372261,
       "ok": true,
-      "detail": "dur=6.02 [('Video', 'h264'), ('Audio', 'aac')]",
-      "seconds": 2.18
+      "detail": "dur=6.0 [('Video', 'h264'), ('Audio', 'aac')]",
+      "seconds": 0.334
     },
     {
       "engine": "ffmpeg",
       "operation": "mp4->avi (mpeg4/mp3)",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "out.avi",
-      "output_bytes": 4482072,
+      "output_bytes": 4486340,
       "ok": true,
       "detail": "dur=6.05 [('Video', 'mpeg4'), ('Audio', 'mp3')]",
-      "seconds": 3.072
+      "seconds": 0.727
     },
     {
       "engine": "ffmpeg",
       "operation": "compress crf28 + 480p",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "small.mp4",
-      "output_bytes": 305950,
+      "output_bytes": 338682,
       "ok": true,
-      "detail": "dur=6.04 [('Video', 'h264'), ('Audio', 'aac')] size 3283966->305950",
-      "seconds": 3.158
+      "detail": "dur=6.02 [('Video', 'h264'), ('Audio', 'aac')] size 3372210->338682",
+      "seconds": 0.728
     },
     {
       "engine": "ffmpeg",
       "operation": "fps 30->15",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "fps15.mp4",
-      "output_bytes": 1426399,
+      "output_bytes": 1491504,
       "ok": true,
       "detail": "dur=6.13 [('Video', 'h264'), ('Audio', 'aac')]",
-      "seconds": 2.937
+      "seconds": 0.956
     },
     {
       "engine": "ffmpeg",
       "operation": "trim 1.0s..3.5s",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "trim.mp4",
-      "output_bytes": 798762,
+      "output_bytes": 799440,
       "ok": true,
-      "detail": "dur=2.52 [('Video', 'h264'), ('Audio', 'aac')]",
-      "seconds": 2.652
+      "detail": "dur=2.5 [('Video', 'h264'), ('Audio', 'aac')]",
+      "seconds": 1.031
     },
     {
       "engine": "ffmpeg",
       "operation": "video->gif (palette)",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "out.gif",
-      "output_bytes": 496394,
+      "output_bytes": 492502,
       "ok": true,
       "detail": "dur=6.0 [('Video', 'gif')]",
-      "seconds": 3.134
+      "seconds": 1.033
     },
     {
       "engine": "ffmpeg",
       "operation": "extract mp3 192k",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "a.mp3",
-      "output_bytes": 145876,
+      "output_bytes": 145875,
       "ok": true,
       "detail": "dur=6.05 [('Audio', 'mp3')]",
-      "seconds": 2.681
+      "seconds": 0.256
     },
     {
       "engine": "ffmpeg",
       "operation": "extract wav 44.1k stereo",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "a.wav",
       "output_bytes": 1061298,
       "ok": true,
       "detail": "dur=6.02 [('Audio', 'pcm_s16le')]",
-      "seconds": 2.585
+      "seconds": 0.275
     },
     {
       "engine": "ffmpeg",
       "operation": "extract flac",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "a.flac",
-      "output_bytes": 345293,
+      "output_bytes": 346372,
       "ok": true,
       "detail": "dur=6.02 [('Audio', 'flac')]",
-      "seconds": 2.612
+      "seconds": 0.252
     },
     {
       "engine": "ffmpeg",
       "operation": "extract ogg vorbis",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "a.ogg",
-      "output_bytes": 18358,
+      "output_bytes": 18345,
       "ok": true,
       "detail": "dur=6.02 [('Audio', 'vorbis')]",
-      "seconds": 2.839
+      "seconds": 0.292
     },
     {
       "engine": "ffmpeg",
       "operation": "extract m4a aac 128k",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "a.m4a",
-      "output_bytes": 40994,
+      "output_bytes": 96877,
       "ok": true,
-      "detail": "dur=6.04 [('Audio', 'aac')]",
-      "seconds": 2.7
+      "detail": "dur=6.02 [('Audio', 'aac')]",
+      "seconds": 0.355
     },
     {
       "engine": "ffmpeg",
       "operation": "extract opus mono 64k",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "a.opus",
-      "output_bytes": 58268,
+      "output_bytes": 58948,
       "ok": true,
       "detail": "dur=6.02 [('Audio', 'opus')]",
-      "seconds": 2.416
+      "seconds": 0.374
     },
     {
       "engine": "ffmpeg",
       "operation": "loudnorm EBU R128",
       "input": "source.mp4",
-      "input_bytes": 3283966,
+      "input_bytes": 3372210,
       "output": "norm.mp3",
-      "output_bytes": 97300,
+      "output_bytes": 97299,
       "ok": true,
       "detail": "dur=6.05 [('Audio', 'mp3')]",
-      "seconds": 2.812
+      "seconds": 0.432
     },
     {
       "engine": "ffmpeg",
@@ -323,8 +323,8 @@
       "output": "corrupt_out.mp3",
       "output_bytes": null,
       "ok": true,
-      "detail": "exit=1 produced=False",
-      "seconds": 0.828
+      "detail": "exit=3199971767 produced=False",
+      "seconds": 0.062
     },
     {
       "engine": "pillow",
@@ -346,7 +346,7 @@
       "output_bytes": 213085,
       "ok": true,
       "detail": "pages=6",
-      "seconds": 0.023
+      "seconds": 0.028
     },
     {
       "engine": "pypdf",
@@ -357,7 +357,7 @@
       "output_bytes": null,
       "ok": true,
       "detail": "3 files",
-      "seconds": 0.034
+      "seconds": 0.04
     },
     {
       "engine": "pypdf",
@@ -368,7 +368,7 @@
       "output_bytes": 106803,
       "ok": true,
       "detail": "[0, 90, 0]",
-      "seconds": 0.019
+      "seconds": 0.018
     },
     {
       "engine": "pypdf",
@@ -379,7 +379,7 @@
       "output_bytes": 71210,
       "ok": true,
       "detail": "",
-      "seconds": 0.015
+      "seconds": 0.017
     },
     {
       "engine": "pypdf",
@@ -390,7 +390,7 @@
       "output_bytes": 107841,
       "ok": true,
       "detail": "encrypted=True decrypt=True",
-      "seconds": 0.069
+      "seconds": 0.049
     },
     {
       "engine": "stdlib",
@@ -401,7 +401,7 @@
       "output_bytes": 11367,
       "ok": true,
       "detail": "['data/numbers.csv', 'docs/readme.txt']",
-      "seconds": 0.015
+      "seconds": 0.008
     },
     {
       "engine": "stdlib",
@@ -412,7 +412,7 @@
       "output_bytes": null,
       "ok": true,
       "detail": "rejected=['../../escape.txt']",
-      "seconds": 0.009
+      "seconds": 0.004
     },
     {
       "engine": "stdlib",
@@ -423,7 +423,7 @@
       "output_bytes": null,
       "ok": true,
       "detail": "declared=50000000 ratio=1029x (policy limit 100x)",
-      "seconds": 0.525
+      "seconds": 0.36
     },
     {
       "engine": "stdlib",
@@ -434,7 +434,7 @@
       "output_bytes": null,
       "ok": true,
       "detail": "{\"gradient.png\": \"png\", \"three_pages.pdf\": \"pdf\", \"sample.zip\": \"zip\", \"source.mp4\": \"isobmff(mp4/mov/m4a/avif/heic)\", \"actually_png.pdf\": \"png\"}",
-      "seconds": 0.011
+      "seconds": 0.01
     }
   ]
 }

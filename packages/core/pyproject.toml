@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openconvert-core"
+version = "0.1.0.dev0"
+description = "OpenConvert conversion core: format detection, registry, engine adapters, sandboxed runner"
+readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
+requires-python = ">=3.11"
+dependencies = [
+  "pillow>=11.0,<14",
+  "pypdf>=5.1,<6",
+  "cryptography>=44",      # required by pypdf for AES (KI-002)
+]
+
+[project.optional-dependencies]
+# Convenience FFmpeg for development only. Distributions pin their own FFmpeg (ADR-007).
+dev-ffmpeg = ["imageio-ffmpeg==0.6.0"]
+test = ["pytest>=8"]
+
+[project.scripts]
+openconvert = "openconvert.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

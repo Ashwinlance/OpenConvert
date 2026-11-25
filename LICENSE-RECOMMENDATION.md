@@ -2,7 +2,7 @@
 
 **Recommendation: GNU AGPL-3.0-or-later** for all OpenConvert source code, contributions under the **Developer Certificate of Origin (DCO)**. Brand assets (name, logo) excluded from the code licence and covered by a separate trademark policy.
 
-Status: **awaiting founder approval** — no `LICENSE` file has been added yet.
+Status: **approved by the founder on 2026-11-25.** `LICENSE` contains the official AGPL-3.0 text from gnu.org.
 
 ## Why AGPL-3.0-or-later
 
