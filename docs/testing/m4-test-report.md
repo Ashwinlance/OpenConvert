@@ -1,6 +1,6 @@
 # M4 Test Report (desktop app, Windows)
 
-**Date:** 2026-11-26. **Host:** Windows 11, WebView2 158, Rust 1.100 (MSVC), Tauri 2.1, PyInstaller 6.22, Python 3.12.
+**Date:** 2026-11-26. **Host:** Windows 11, WebView2 158, Rust 1.100 (MSVC), Tauri 2.12.7 (crate, pinned in Cargo.lock) with @tauri-apps/cli 2.1.0, PyInstaller 6.22, Python 3.12.
 
 **Artifact:** `dist/desktop/OpenConvert_0.1.0_x64-setup.exe`
 - NSIS installer, per-user, so no admin rights are needed.
