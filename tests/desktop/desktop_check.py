@@ -40,7 +40,7 @@ def ps(cmd: str) -> str:
 
 
 def our_pids() -> list[int]:
-    out = ps("Get-Process -Name openconvert,openconvert-sidecar -ErrorAction SilentlyContinue | "
+    out = ps("Get-Process -Name openconvert,openconvert-sidecar,ffmpeg* -ErrorAction SilentlyContinue | "
              "ForEach-Object { $_.Id }")
     return [int(x) for x in out.split()]
 
@@ -74,17 +74,30 @@ def handshake(hs: Path, timeout: float = 60) -> dict:
     raise SystemExit("app did not start (no handshake)")
 
 
-def wait_gone(seconds: float) -> list[int]:
-    end = time.time() + seconds
-    while time.time() < end:
+def describe(pids: list[int]) -> str:
+    if not pids:
+        return ""
+    out = ps("Get-CimInstance Win32_Process | Where-Object { @(" + ",".join(map(str, pids)) + ") -contains $_.ProcessId } | "
+             "ForEach-Object { '{0} {1} parent={2} args={3}' -f $_.ProcessId, $_.Name, $_.ParentProcessId, "
+             "(($_.CommandLine -split ' ') | Select-Object -Skip 1 | Select-Object -First 3) -join ' ' }")
+    return "; ".join(line.strip() for line in out.splitlines() if line.strip())
+
+
+def wait_gone(seconds: float, grace: float = 90) -> tuple[list[int], float | None, str]:
+    """(still running after `seconds`, seconds until all exited (None if > grace), description)."""
+    start = time.time()
+    desc = ""
+    while time.time() - start < grace:
         left = our_pids()
         if not left:
-            return []
+            return ([] if time.time() - start <= seconds else ["late"], time.time() - start, desc)
+        if time.time() - start > seconds and not desc:
+            desc = describe(left)
         time.sleep(0.5)
-    return our_pids()
+    return (our_pids(), None, desc or describe(our_pids()))
 
 
-def main(exe: Path) -> int:
+def main(exe: Path, data_dir: Path | None = None) -> int:
     tmp = Path(tempfile.mkdtemp(prefix="ocdesk-"))
     hs = tmp / "handshake.json"
     app = launch(exe, hs)
@@ -137,6 +150,12 @@ def main(exe: Path) -> int:
     Image.new("RGB", (595, 842), "white").save(pdf, "PDF")
     convert("a.pdf", pdf.getvalue(), "merge", None, b"%PDF-", extra=[pdf.getvalue()])
 
+    if data_dir is not None:
+        scratch = data_dir / "scratch"
+        leftovers = [p for p in scratch.iterdir()] if scratch.exists() else []
+        check("per-job scratch cleaned after conversions", not leftovers, f"{len(leftovers)} entries in {scratch.name}/")
+        kept = [p for p in (data_dir / "outputs").rglob("*") if p.is_file()] if (data_dir / "outputs").exists() else []
+        print(f"       {len(kept)} result files retained in outputs/ (deleted by the janitor after the retention period)")
     pids = our_pids()
     bad = foreign_connections(pids)
     check("no non-loopback connections from OpenConvert processes", not bad,
@@ -147,19 +166,30 @@ def main(exe: Path) -> int:
     time.sleep(2)
     if app.poll() is None:
         subprocess.run(["taskkill", "/PID", str(app.pid), "/F"], capture_output=True)
-    left = wait_gone(15)
-    check("close leaves no background processes", not left, str(left))
+    left, took, desc = wait_gone(15)
+    check("close leaves no background processes (within 15 s)", not left,
+          f"all exited after {took:.1f}s" if took is not None else "still running after 90 s")
+    if desc:
+        print(f"       lingering after 15 s: {desc}")
 
     # hard kill of the shell: the sidecar notices its parent is gone and exits
     app2 = launch(exe, hs)
     handshake(hs)
     time.sleep(3)
     subprocess.run(["taskkill", "/PID", str(app2.pid), "/F"], capture_output=True)
-    left = wait_gone(15)
-    check("crash of the app leaves no orphan sidecar", not left, str(left))
+    left, took, desc = wait_gone(15)
+    check("crash of the app leaves no orphan sidecar (within 15 s)", not left,
+          f"all exited after {took:.1f}s" if took is not None else "still running after 90 s")
+    if desc:
+        print(f"       lingering after 15 s: {desc}")
     print(f"\n{'ALL PASSED' if not failures else f'{failures} FAILED'}")
     return 1 if failures else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1])))
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("exe", type=Path)
+    ap.add_argument("--data-dir", type=Path, help="app data folder (LOCALAPPDATA/org.openconvert.desktop)")
+    a = ap.parse_args()
+    sys.exit(main(a.exe, a.data_dir))

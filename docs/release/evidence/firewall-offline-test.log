@@ -1,0 +1,5 @@
+20:26:50 elevated: True
+20:26:54 rule added: 'OpenConvert-M5-offline-test openconvert.exe' enabled=True direction=Outbound action=Block program=...\openconvert.exe
+20:26:54 rule added: 'OpenConvert-M5-offline-test openconvert-sidecar.exe' enabled=True direction=Outbound action=Block program=...\openconvert-sidecar.exe
+20:27:42 tests finished signal received after 48s
+20:27:45 rules remaining after removal: 0
