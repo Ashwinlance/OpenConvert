@@ -70,8 +70,18 @@ export class ApiError extends Error {
 
 const CSRF = { "X-OpenConvert-Request": "1" };
 
+/** Desktop app: the Tauri shell injects a per-launch token before the page loads. */
+declare global {
+  interface Window { __OPENCONVERT__?: { token: string; desktop: boolean } }
+}
+export const desktop = (): boolean => Boolean(window.__OPENCONVERT__?.desktop);
+function authHeaders(): Record<string, string> {
+  const t = window.__OPENCONVERT__?.token;
+  return t ? { ...CSRF, Authorization: `Bearer ${t}` } : CSRF;
+}
+
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(path, { credentials: "same-origin", ...init, headers: { ...CSRF, ...(init.headers ?? {}) } });
+  const res = await fetch(path, { credentials: "same-origin", ...init, headers: { ...authHeaders(), ...(init.headers ?? {}) } });
   if (res.status === 204) return undefined as T;
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
@@ -101,7 +111,7 @@ export const api = {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       xhr.open("POST", "/api/v1/files");
-      xhr.setRequestHeader("X-OpenConvert-Request", "1");
+      for (const [k, v] of Object.entries(authHeaders())) xhr.setRequestHeader(k, v);
       xhr.setRequestHeader("X-Filename", encodeURIComponent(file.name));
       xhr.setRequestHeader("Content-Type", "application/octet-stream");
       xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
@@ -119,7 +129,8 @@ export const api = {
   /** Server-sent events with automatic fallback to polling if the stream drops. */
   watch(id: string, onUpdate: (job: Job) => void): () => void {
     let closed = false;
-    let es: EventSource | null = new EventSource(`/api/v1/jobs/${id}/events`);
+    // EventSource cannot send an Authorization header, so token mode (desktop) polls instead.
+    let es: EventSource | null = window.__OPENCONVERT__?.token ? null : new EventSource(`/api/v1/jobs/${id}/events`);
     let timer: number | undefined;
     const poll = async () => {
       if (closed) return;
@@ -130,6 +141,7 @@ export const api = {
       } catch { /* retry */ }
       timer = window.setTimeout(poll, 1000);
     };
+    if (!es) { poll(); return () => { closed = true; if (timer) clearTimeout(timer); }; }
     es.addEventListener("job", (e) => {
       const j = JSON.parse((e as MessageEvent).data) as Job;
       onUpdate(j);

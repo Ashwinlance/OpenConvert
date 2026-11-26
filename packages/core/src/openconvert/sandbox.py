@@ -90,6 +90,9 @@ if sys.platform == "win32":
     _k32.AssignProcessToJobObject.argtypes = (wintypes.HANDLE, wintypes.HANDLE)
     _k32.TerminateJobObject.argtypes = (wintypes.HANDLE, wintypes.UINT)
     _k32.CloseHandle.argtypes = (wintypes.HANDLE,)
+    _ntdll = ctypes.WinDLL("ntdll")
+    _ntdll.NtResumeProcess.argtypes = (wintypes.HANDLE,)
+    _CREATE_SUSPENDED = 0x00000004
 
     class _Job:
         def __init__(self, memory_mb: int):
@@ -142,7 +145,8 @@ def run(argv: list[str], *, cwd: Path, limits: Limits, env: dict[str, str] | Non
     kwargs: dict = {}
     job = None
     if sys.platform == "win32":
-        kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
+        # Start suspended, put the process in its Job Object, *then* let it run: no unconfined window (KI-003).
+        kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP | _CREATE_SUSPENDED
     else:
         kwargs["start_new_session"] = True
         kwargs["preexec_fn"] = _posix_preexec(limits)
@@ -155,11 +159,15 @@ def run(argv: list[str], *, cwd: Path, limits: Limits, env: dict[str, str] | Non
     if sys.platform == "win32":
         job = _Job(limits.memory_mb)
         try:
-            job.assign(proc)  # small window before assignment is accepted; child is ours and just started
+            job.assign(proc)
         except OSError:
             proc.kill()
             job.close()
             raise
+        if _ntdll.NtResumeProcess(int(proc._handle)) != 0:  # noqa: SLF001
+            job.kill()
+            job.close()
+            raise OSError("could not resume sandboxed process")
 
     out_tail: deque[str] = deque(maxlen=400)
     err_tail: deque[str] = deque(maxlen=400)

@@ -1,7 +1,7 @@
 /** The universal workflow: add files → see detected formats → choose action/target → settings → convert →
  *  real progress → verified download. Every tool on the site is this one page driven by the registry. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { api, ApiError, type Capability, type Config, type Job, type UploadedFile } from "../api";
+import { api, ApiError, desktop, type Capability, type Config, type Job, type UploadedFile } from "../api";
 import { JobCard } from "../components/JobCard";
 import { defaults, SettingsForm } from "../components/SettingsForm";
 import { availablePlans, errorText, findCapability, fmtLabel, humanDuration, humanSize } from "../logic";
@@ -136,7 +136,9 @@ export function ConvertPage({ caps, config }: { caps: Capability[]; config: Conf
             onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
           {config && (
             <p className="mt-4 text-xs text-muted">
-              Up to {humanSize(config.max_upload_bytes)} per file on this installation · files are deleted after {humanDuration(config.retention_s)} · no trackers
+              {desktop()
+                ? <>Processed on this computer · your original files are never changed · OpenConvert's working copies are cleared after {humanDuration(config.retention_s)} · works offline</>
+                : <>Up to {humanSize(config.max_upload_bytes)} per file on this installation · files are deleted after {humanDuration(config.retention_s)} · no trackers</>}
             </p>
           )}
         </div>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenConvert</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #101827; color: #ecf2fa;
+        font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+      main { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+      .bar { width: 180px; height: 4px; border-radius: 2px; background: #1e2b42; overflow: hidden; }
+      .bar::after { content: ""; display: block; width: 40%; height: 100%; background: linear-gradient(90deg, #39d6c5, #60a5fa);
+        animation: slide 1.1s ease-in-out infinite; }
+      @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { .bar::after { animation: none; width: 100%; } }
+      #err { display: none; max-width: 520px; text-align: center; color: #f87171; }
+      small { color: #98a6be; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="15" fill="#101827" stroke="#2d3c57" stroke-width="1.5" />
+        <path d="M15 26a13 13 0 0 1 13-13h12" fill="none" stroke="#39D6C5" stroke-width="6" stroke-linecap="round" />
+        <path d="M38 6l10 7-10 7z" fill="#39D6C5" />
+        <path d="M49 38a13 13 0 0 1-13 13H24" fill="none" stroke="#60A5FA" stroke-width="6" stroke-linecap="round" />
+        <path d="M26 44l-10 7 10 7z" fill="#60A5FA" />
+      </svg>
+      <div id="msg">Starting OpenConvert…</div>
+      <div class="bar" role="progressbar" aria-label="Starting"></div>
+      <small>Everything runs on this computer. Nothing is uploaded.</small>
+      <div id="err" role="alert"></div>
+    </main>
+  </body>
+</html>

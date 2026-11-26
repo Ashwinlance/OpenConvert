@@ -109,7 +109,11 @@ def _worker_env(workdir: Path) -> dict[str, str]:
 
 def run_python_worker(request: dict, ctx: RunContext) -> dict:
     """Run openconvert.worker in a limited subprocess; return its result dict or raise."""
-    argv = [sys.executable, "-P", "-s", "-m", "openconvert.worker"]  # -P: never import from cwd
+    if getattr(sys, "frozen", False):
+        # Desktop build (PyInstaller): the bundled executable re-enters itself in worker mode.
+        argv = [sys.executable, "--openconvert-worker"]
+    else:
+        argv = [sys.executable, "-P", "-s", "-m", "openconvert.worker"]  # -P: never import from cwd
     payload = json.dumps({**request, "policy": asdict(ctx.policy)}).encode()
 
     def on_line(line: str):

@@ -22,6 +22,10 @@ async function startAndDownload(page: Page, expectedCount = 1) {
 }
 
 test.beforeEach(async ({ page }) => {
+  const token = process.env.OC_E2E_TOKEN;
+  if (token) {  // same injection the Tauri shell performs before any page script runs
+    await page.addInitScript((t) => { (window as any).__OPENCONVERT__ = { token: t, desktop: true }; }, token);
+  }
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Convert files privately/ })).toBeVisible();
 });

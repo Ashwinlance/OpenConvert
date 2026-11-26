@@ -18,6 +18,8 @@
 | 014 | Image installs Python packages offline from a host-built wheelhouse (build context) | Accepted (M3) |
 | 015 | Worker heartbeats + DB cancel flag; only stale jobs are re-queued; separate API and worker containers | Accepted (M3) |
 | 016 | POSIX virtual-memory cap = 4 × task memory (backstop); resident memory enforced by cgroups | Accepted (M3) |
+| 017 | Desktop = Tauri shell + frozen server sidecar on loopback; per-launch token via init script; Host allow-list; navigation locked to the sidecar | Accepted (M4) |
+| 018 | Windows sandbox starts processes suspended and resumes after Job assignment (closes KI-003) | Accepted (M4) |
 
 ## ADR-001 Shared Python core
 **Context:** three deployment modes must behave identically. **Decision:** `openconvert-core` contains detection, registry, planner, adapters, runner and verification; FastAPI server and Tauri sidecar both embed it. **Consequences:** desktop ships a frozen Python (≈40–60 MB); one implementation to test. **Rejected:** Rust core (duplicated logic), Node core (weaker media/PDF library ecosystem).
@@ -54,3 +56,9 @@ Spike found a timestamp defect with HEVC/MKV on FFmpeg 4.2.2 that did not occur 
 
 ## ADR-016 Memory limits on Linux
 **Context:** `RLIMIT_AS` limits *virtual* address space. Multithreaded encoders (x264, libvpx) and Chromium (Calibre's PDF output) reserve far more than they use, and a 2 GB cap broke them. **Decision:** the virtual cap is `VM_FACTOR`=4 × `task_memory_mb` as a backstop against runaway allocations. Calibre opts out. Real (resident) memory is bounded by the worker container's cgroup on Linux and by Job Object committed-memory limits on Windows. CPU-time limits scale with cores. **Trade-off:** on a bare-metal Linux install without containers, per-task resident memory is not hard-capped. Per-task cgroups are a future option (systemd-run or cgroupfs delegation).
+
+## ADR-017 Desktop architecture
+**Decision:** the Tauri 2 shell starts the PyInstaller-frozen OpenConvert server (the same code as web/self-host) on `127.0.0.1:<random>`. It passes a 256-bit per-launch token and a Host allow-list via environment variables (never argv), injects the token with `initialization_script`, and restricts navigation to the loading page and the sidecar origin. The page gets no Tauri IPC (`withGlobalTauri: false`, no capabilities). The sidecar exits when the shell's PID disappears. Sandboxed tasks re-enter the frozen executable. **Why:** one code path for all three modes (ADR-001); no Rust re-implementation; the local API is protected against other local software and DNS rebinding. **Costs:** 145 MB installed; about 1 s per-task start in the frozen build; token mode polls instead of using SSE.
+
+## ADR-018 Suspended start on Windows
+`CREATE_SUSPENDED` → `AssignProcessToJobObject` → `NtResumeProcess`. The engine never runs a single instruction outside its memory and kill-on-close limits.

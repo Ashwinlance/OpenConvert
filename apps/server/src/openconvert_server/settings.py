@@ -27,6 +27,8 @@ class Settings:
     workers: int = 0                          # 0 = policy.concurrency
     run_workers: bool = True                  # False = API-only (conversions run in separate worker containers)
     database_url: str | None = None           # None = SQLite in data_dir; or postgresql://user:pass@host/db
+    allowed_hosts: str = ""                    # comma list; if set, other Host headers are refused (DNS rebinding)
+    desktop: bool = False                     # desktop app sidecar (local files, per-launch token)
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None, **overrides) -> "Settings":

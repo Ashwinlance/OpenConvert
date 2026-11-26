@@ -106,3 +106,37 @@ jobs:
           docker compose exec -T worker sh -c "touch /usr/local/x" && exit 1 || echo "rootfs read-only"
       - if: always()
         run: docker compose -f compose.yaml -f compose.postgres.yaml down -v
+
+  desktop-windows:
+    name: desktop app (Windows installer)
+    runs-on: windows-2022
+    needs: [web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install build deps
+        run: python -m pip install -e "packages/core[dev-ffmpeg]" -e apps/server pyinstaller==6.22.2 httpx pillow
+      - name: Build UI
+        working-directory: apps/web
+        run: npm ci && npm run build
+      - name: Build desktop installer
+        env:
+          OC_GITHUB_MIRROR: "0"
+        run: |
+          cd apps/desktop; npm ci; cd ../..
+          python apps/desktop/build.py all
+      - name: Install and check the installed app
+        shell: pwsh
+        run: |
+          Start-Process -FilePath (Get-ChildItem dist/desktop/*-setup.exe).FullName -ArgumentList "/S" -Wait
+          python tests/desktop/desktop_check.py "$env:LOCALAPPDATA\OpenConvert\openconvert.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openconvert-windows-installer
+          path: dist/desktop/*.exe

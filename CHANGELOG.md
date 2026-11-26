@@ -4,6 +4,22 @@ All notable changes are recorded in this file. The format follows Keep a Changel
 
 ## [Unreleased]
 
+### Added (M4, desktop, 2026-11-26)
+- `apps/desktop`: Tauri 2 shell (Rust) with the frozen OpenConvert server as a sidecar.
+  - Per-launch token, Host allow-list, navigation locked to the local server.
+  - Downloads saved to the Downloads folder.
+  - Branded loading screen and app icons (original two-arrow mark).
+  - The sidecar exits if the app dies.
+- Windows NSIS installer (per-user, 47 MB): `python apps/desktop/build.py all`.
+- Server: `desktop` mode, `allowed_hosts` DNS-rebinding guard (HTTP 421). Frozen worker re-entry (`--openconvert-worker`).
+- UI: token support (Authorization header, polling instead of SSE in token mode); desktop-specific wording.
+- Tests: desktop-mode API test; `tests/desktop/desktop_check.py` for the installed app (token, Host guard, conversions, network audit, close and crash cleanup); Playwright against an external server with token injection.
+- Docs: desktop guide, M4 test report, ADR-017/018.
+
+### Fixed
+- KI-003: Windows engine processes now start suspended and run only after joining their Job Object.
+
+
 ### Added (M3, self-hosting and more engines, 2026-11-25)
 - New engine adapters, all verified inside the image:
   - LibreOffice (DOCX/DOC/ODT/RTF/TXT, XLSX/XLS/ODS/CSV, PPTX/PPT/ODP ↔ PDF and office formats).

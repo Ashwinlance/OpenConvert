@@ -297,3 +297,27 @@ def test_spa_served_when_built(tmp_path, registry):
         for probe in ("/../secret.key", "/%2e%2e/secret.key", "/..%2fsecret.key", "/assets/..%2f..%2fsecret.key",
                       "/%2e%2e%5csecret.key"):
             assert b"TOP-SECRET-KEY" not in c.get(probe).content, probe
+
+
+def test_desktop_mode_host_guard_and_token(tmp_path, registry, png_rgba):
+    """Desktop sidecar: per-launch token + Host allow-list (blocks DNS rebinding from websites)."""
+    with make_client(tmp_path, registry, auth_token="launch-token", desktop=True,
+                     allowed_hosts="testserver,127.0.0.1:43210") as c:
+        auth = {"Authorization": "Bearer launch-token"}
+        assert c.get("/api/v1/health").status_code == 200
+        assert c.get("/api/v1/config", headers=auth).json()["mode"] == "desktop"
+        rebinding = c.get("/api/v1/jobs", headers={**auth, "Host": "evil.example:43210"})
+        assert rebinding.status_code == 421 and rebinding.json()["error_code"] == "bad_host"
+        assert c.get("/", headers={"Host": "attacker.test"}).status_code == 421   # even the UI page
+        assert c.get("/api/v1/jobs", headers={**auth, "Host": "127.0.0.1:43210"}).status_code == 200
+        assert c.get("/api/v1/jobs").status_code == 401                          # token still required
+        f = c.post("/api/v1/files", content=png_rgba.read_bytes(),
+                   headers={**auth, **H, "X-Filename": "a.png"}).json()
+        jid = c.post("/api/v1/jobs", json={"operation": "convert", "file_ids": [f["id"]], "target": "jpg"},
+                     headers={**auth, **H}).json()["id"]
+        for _ in range(300):
+            job = c.get(f"/api/v1/jobs/{jid}", headers=auth).json()
+            if job["status"] == "completed":
+                break
+            time.sleep(0.1)
+        assert job["status"] == "completed"

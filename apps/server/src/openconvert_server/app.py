@@ -64,6 +64,7 @@ def create_app(settings: Settings | None = None, registry: Registry | None = Non
     janitor = Janitor(store, settings.janitor_interval_s)
     signer = Signer(load_secret(data_dir))
     upload_limit = RateLimiter(settings.uploads_per_minute)
+    allowed_hosts = {h.strip().lower() for h in settings.allowed_hosts.split(",") if h.strip()}
     job_limit = RateLimiter(settings.jobs_per_minute)
 
     @asynccontextmanager
@@ -86,6 +87,9 @@ def create_app(settings: Settings | None = None, registry: Registry | None = Non
     async def guard(request: Request, call_next):
         path = request.url.path
         new_cookie = None
+        if allowed_hosts and request.headers.get("host", "").lower() not in allowed_hosts:
+            # DNS-rebinding guard: a malicious website resolving its own name to 127.0.0.1 gets nothing.
+            return _err(421, "bad_host", "unexpected Host header")
         if path.startswith("/api/") and path not in PUBLIC_API and not path.startswith("/api/v1/downloads/") \
                 and path not in ("/api/docs", "/api/openapi.json"):
             if settings.auth_token:
@@ -173,6 +177,7 @@ def create_app(settings: Settings | None = None, registry: Registry | None = Non
                 "max_upload_bytes": settings.max_upload_bytes,
                 "workers": workers if settings.run_workers else "external",
                 "auth": "token" if settings.auth_token else "session",
+                "mode": "desktop" if settings.desktop else "server",
                 "policy": {k: v for k, v in asdict(policy).items()}}
 
     @app.get("/api/v1/engines")

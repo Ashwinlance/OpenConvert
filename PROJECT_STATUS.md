@@ -1,7 +1,7 @@
 # Project Status
 
-**Phase:** M3 (self-hosting and the remaining engines) is **complete and verified** in Docker (Linux) and on Windows 11. **Next:** M4, the Tauri desktop app with offline operation.
-**Updated:** 2026-11-25
+**Phase:** M4 (desktop app) is **complete for Windows and verified on the installed app**. **Next:** M5 (format breadth) and M6 (hardening, release readiness).
+**Updated:** 2026-11-26
 
 ## Founder decisions
 | Decision | Status |
@@ -19,6 +19,7 @@
 | M1 | Core: detection, registry, sandbox, runner, CLI | `m1-test-report.md` |
 | M2 | HTTP server, SQLite queue, SSE, signed downloads, branded web UI | `m2-test-report.md` |
 | M3 | **11 engines** in a Docker image, Compose stack (API + isolated workers), PostgreSQL option, heartbeat/crash recovery, offline wheelhouse build | `m3-test-report.md`: **227 passed in-container**, 6/6 on PostgreSQL, smoke tests 6/6 on SQLite and on PostgreSQL with 3 workers, isolation probes, SIGKILL recovery |
+| M4 | **Windows desktop app**: Tauri shell, frozen server sidecar, per-launch token, offline. NSIS installer (47 MB) | `m4-test-report.md`: 13/13 installed-app checks, 12/12 e2e on the frozen server, network audit clean |
 
 ## What OpenConvert can do now (verified with real engines)
 - **Images:** JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, ICO. Resize, compress, strip metadata, animation; images → PDF.
@@ -41,17 +42,29 @@
 | Light theme, screen-reader pass | Not done |
 
 ## Known issues
-- KI-003 Windows: there is a short unconfined window before Job Object assignment (M4).
+- ~~KI-003~~ **Resolved (M4):** suspended start, then Job assignment, then resume.
 - KI-006 ~~SQLite single-node only~~. **Resolved:** a PostgreSQL store exists, and SQLite claims are atomic across processes on one host.
 - KI-007 Recovery after a hard worker crash takes about 3.5 minutes with the defaults (120 s staleness plus a 60 s janitor interval). Graceful stops re-queue immediately.
 - KI-008 On bare-metal Linux without containers, per-task *resident* memory is not hard-capped (ADR-016). In Docker the cgroup caps it.
 - KI-009 Building inside Docker needs the host wheelhouse step (ADR-014). npm inside Docker was unreliable on this machine.
 - KI-010 The image is 2.9 GB (LibreOffice and Calibre). `INCLUDE_CALIBRE=0` saves about 600 MB.
 
-## Next action: M4, desktop
-- Tauri 2 shell.
-- The Python server frozen as a sidecar on `127.0.0.1` with a per-launch token (token mode already exists).
-- Native file dialogs, writing output next to the input.
-- Engine provisioning: bundle the light engines, detect or download the heavy ones once.
-- An offline test with the network disabled.
-- Close KI-003 (suspended-process creation on Windows).
+## Known issues added in M4
+- KI-011 Desktop bundles only the light engines. Heavy ones are used if installed; there is no first-use downloader yet.
+- KI-012 The frozen desktop build starts about 1 s slower per task (worker re-entry).
+- KI-013 The installer is not code-signed (SmartScreen warning). There is no auto-update. Both need a certificate and a founder decision.
+- KI-014 macOS and Linux desktop builds are not produced or verified.
+- KI-015 A run with networking physically blocked was not performed (needs admin). It is covered by the connection audit instead.
+
+## Next action
+M5 (format breadth: HEIC, RAW, SVG, more documents) or M6 (load and performance tests, dependency and licence audit with an SBOM, release-readiness report). Both are founder's choice.
+
+## M4: planned vs delivered
+| Planned | Status |
+|---|---|
+| Tauri 2 shell + frozen server sidecar on loopback with a per-launch token | **Delivered and verified** |
+| Offline operation | **Delivered**. Verified by a connection audit, not by a run with networking physically blocked (KI-015) |
+| Close KI-003 | **Delivered** |
+| Platform packaging | **Windows NSIS installer delivered**. macOS/Linux not built (KI-014) |
+| Native file dialogs; saving output next to the input | **Not done**: the app uses the web file picker, and results go to Downloads |
+| Download heavy engines on first use | **Not done**: they are used if already installed (KI-011) |

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { api, type Capability, type Config } from "./api";
+import { api, desktop, type Capability, type Config } from "./api";
 import { Wordmark } from "./components/Logo";
 import { fmtLabel } from "./logic";
 import { AboutPage } from "./pages/About";
@@ -94,7 +94,7 @@ export default function App() {
       </main>
 
       <footer className="mx-auto max-w-5xl px-4 pb-10 text-xs text-muted">
-        OpenConvert · AGPL-3.0 · files are processed on this server and deleted automatically
+        OpenConvert · AGPL-3.0 · {desktop() ? "running on this computer — files never leave it" : "files are processed on this server and deleted automatically"}
       </footer>
     </div>
   );
