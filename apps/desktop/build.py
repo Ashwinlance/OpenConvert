@@ -116,6 +116,9 @@ def build_app() -> Path:
     if not side.exists():
         raise SystemExit("build the sidecar first: python apps/desktop/build.py sidecar")
     shutil.copytree(side, proj / "src-tauri" / "sidecar")
+    # licence texts + notices + source offer, inventoried from this exact build (M5)
+    subprocess.run([sys.executable, str(ROOT / "infrastructure" / "licenses" / "collect_desktop.py")], check=True)
+    shutil.copytree(ROOT / "build" / "licenses", proj / "src-tauri" / "licenses")
     sh(["npm", "ci", "--no-audit", "--no-fund"], cwd=proj, env=env)
     sh(["npx", "tauri", "build", "--ci"], cwd=proj, env=env)
     bundle = WORK / "target" / "release" / "bundle"

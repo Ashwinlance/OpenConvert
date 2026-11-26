@@ -1,4 +1,5 @@
 node_modules/
 src-tauri/target/
 src-tauri/sidecar/
+src-tauri/licenses/
 src-tauri/gen/

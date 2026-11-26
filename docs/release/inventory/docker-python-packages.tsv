@@ -1,0 +1,23 @@
+annotated-types	0.8.0	MIT
+anyio	4.16.0	MIT
+cffi	2.1.1	MIT-0
+click	8.5.1	BSD-3-Clause
+cryptography	44.0.0	Apache-2.0 OR BSD-3-Clause
+fastapi	0.115.6	MIT License
+h11	0.16.0	MIT
+idna	3.20	BSD-3-Clause
+openconvert-core	0.1.0.dev0	AGPL-3.0-or-later
+openconvert-server	0.1.0.dev0	AGPL-3.0-or-later
+pillow	13.0.0	MIT-CMU
+pip	25.0.1	MIT
+psycopg	3.2.3	GNU Lesser General Public License v3 (LGPLv3)
+psycopg-binary	3.2.3	GNU Lesser General Public License v3 (LGPLv3)
+pycparser	3.12	BSD-3-Clause
+pydantic	2.14.4	MIT
+pydantic_core	2.50.5	MIT
+pypdf	5.1.0	BSD License
+pypdfium2	4.30.0	(Apache-2.0 OR BSD-3-Clause) AND LicenseRef-PdfiumThirdParty
+starlette	0.41.3	BSD-3-Clause
+typing-inspection	0.4.5	MIT
+typing_extensions	4.16.0	PSF-2.0
+uvicorn	0.32.1	BSD-3-Clause

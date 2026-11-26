@@ -19,7 +19,9 @@ binaries.append((os.environ["OC_FFMPEG"], "engines"))
 a = Analysis(["oc_sidecar.py"], pathex=[], binaries=binaries, datas=datas, hiddenimports=hidden,
              # cv2/imageio*: picked up from the build machine's environment (OpenCV 138 MB; a second
              # copy of FFmpeg in the dev-only imageio_ffmpeg fallback) - the bundled engines/ffmpeg is used.
-             excludes=["tkinter", "matplotlib", "numpy", "pytest", "IPython", "cv2", "imageio", "imageio_ffmpeg"],
+             # M5 hardening: test/packaging tools and uvicorn extras that OpenConvert never uses
+             excludes=["tkinter", "matplotlib", "numpy", "pytest", "_pytest", "IPython", "cv2", "imageio", "imageio_ffmpeg",
+                       "setuptools", "pkg_resources", "dotenv", "websockets", "wsproto", "watchfiles", "more_itertools"],
              noarchive=False)
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="openconvert-sidecar", console=False,

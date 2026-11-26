@@ -1,0 +1,29 @@
+OpenConvert 0.1.0: Source code availability
+==========================================
+
+STATUS: DRAFT. Not yet legally reviewed. The download locations below do NOT exist yet,
+because nothing has been published. Before any public release they must be created and
+this notice finalised (see RELEASE_CHECKLIST.md).
+
+OpenConvert itself
+  Licence: GNU Affero General Public License v3.0 or later (see OpenConvert-LICENSE-AGPL-3.0.txt).
+  Source: the complete source of this release, including build scripts, will be published at
+  the same place as the release binaries, tagged v0.1.0.
+
+FFmpeg (bundled in the desktop app at sidecar/_internal/engines/)
+  This app ships an FFmpeg 7.1 binary ("essentials" build by gyan.dev, distributed through the
+  imageio-ffmpeg 0.6.0 Python wheel). It was configured with --enable-gpl --enable-version3,
+  so the binary is licensed under the GNU GPL version 3 (see ffmpeg/FFmpeg-COPYING.GPLv3).
+  Its exact build configuration is in ffmpeg/BUILD-CONFIGURATION.txt.
+  The Corresponding Source (FFmpeg 7.1 and every statically linked library listed in that
+  configuration, with the build scripts used) will be offered from the same place as the
+  OpenConvert binaries, for as long as the binaries are offered and at least three years.
+  Until then: upstream FFmpeg source is at https://ffmpeg.org/releases/ and the build's
+  provenance is at https://www.gyan.dev/ffmpeg/builds/.
+
+Other bundled components
+  Their licences and notices are in THIRD_PARTY_NOTICES.md and in the licenses/ folder.
+  Components under MPL-2.0 (some Rust crates used by the Tauri runtime) are unmodified; their
+  source is available from crates.io at the versions listed in the inventory.
+
+Questions: (contact address to be decided before release)
