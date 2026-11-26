@@ -66,6 +66,52 @@ fn spawn_sidecar(exe: &PathBuf, port: u16, token: &str, data: &PathBuf) -> std::
     cmd.spawn()
 }
 
+/// The window may show only the bundled loading page or the local server. Compares the parsed
+/// scheme, host and port: a string-prefix test would let `http://127.0.0.1:PORT@evil.example/`
+/// (user-info) or `http://tauri.localhost.evil.example/` through.
+fn navigation_allowed(url: &Url, port: u16) -> bool {
+    if !url.username().is_empty() || url.password().is_some() {
+        return false;
+    }
+    match (url.scheme(), url.host_str(), url.port()) {
+        ("http", Some("127.0.0.1"), Some(p)) => p == port,
+        ("http", Some("tauri.localhost"), None) | ("tauri", Some("localhost"), None) => true,
+        _ => false,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn ok(u: &str) -> bool {
+        navigation_allowed(&u.parse().unwrap(), 5000)
+    }
+
+    #[test]
+    fn allows_local_server_and_loading_page() {
+        assert!(ok("http://127.0.0.1:5000/"));
+        assert!(ok("http://127.0.0.1:5000/history?x=1"));
+        assert!(ok("http://tauri.localhost/index.html"));
+        assert!(ok("tauri://localhost/index.html"));
+    }
+
+    #[test]
+    fn rejects_lookalikes() {
+        assert!(!ok("http://127.0.0.1:5000@evil.example/"));
+        assert!(!ok("http://127.0.0.1:50001/"));
+        assert!(!ok("http://127.0.0.1:5001/"));
+        assert!(!ok("http://tauri.localhost.evil.example/"));
+        assert!(!ok("http://tauri.localhost@evil.example/"));
+        assert!(!ok("https://127.0.0.1:5000/"));
+        assert!(!ok("http://localhost:5000/"));
+        assert!(!ok("tauri://evil.example/"));
+        assert!(!ok("https://example.com/"));
+        assert!(!ok("file:///C:/Windows/win.ini"));
+        assert!(!ok("javascript:alert(1)"));
+    }
+}
+
 fn main() {
     let app = tauri::Builder::default()
         .setup(|app| {
@@ -83,7 +129,6 @@ fn main() {
             }
 
             let origin = format!("http://127.0.0.1:{port}");
-            let allowed = origin.clone();
             let init = format!(
                 "window.__OPENCONVERT__ = Object.freeze({{ token: {}, desktop: true }});",
                 serde_json::to_string(&token)?
@@ -93,10 +138,7 @@ fn main() {
                 .inner_size(1120.0, 820.0)
                 .min_inner_size(420.0, 560.0)
                 .initialization_script(&init)
-                .on_navigation(move |url: &Url| {
-                    let s = url.as_str();
-                    s.starts_with(&allowed) || url.scheme() == "tauri" || s.starts_with("http://tauri.localhost")
-                })
+                .on_navigation(move |url: &Url| navigation_allowed(url, port))
                 .on_download(|_webview, event| {
                     // Allow downloads of results; WebView2 saves them to the user's Downloads folder
                     // under the server-provided name. Only the local server can be loaded, so only

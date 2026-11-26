@@ -133,6 +133,11 @@ jobs:
         run: |
           cd apps/desktop; npm ci; cd ../..
           python apps/desktop/build.py all
+      - name: Shell unit tests (navigation lock)
+        shell: pwsh
+        run: |
+          $env:CARGO_TARGET_DIR = "$env:TEMP\ocd\target"
+          cd "$env:TEMP\ocd\app\src-tauri"; cargo test --bin openconvert
       - name: Install and check the installed app
         shell: pwsh
         run: |
