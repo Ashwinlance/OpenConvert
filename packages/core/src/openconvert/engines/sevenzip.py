@@ -25,6 +25,20 @@ from .cli import CliAdapter, find_exe, last_line
 PASSWORD = {"type": "string", "pattern": r"[\s\S]{1,128}", "description": "Archive password"}
 
 
+def rar_decoder_available(info_text: str) -> bool:
+    """True only if 7-Zip can *decompress* RAR, not merely recognise the container.
+
+    `7z i` lists formats and codecs separately. Debian's `7zip` package (DFSG) knows the RAR
+    format but ships no RAR codecs, so it can list RAR archives and extract only *stored*
+    entries ("Unsupported Method" otherwise). Found in M5 with libarchive's fixtures.
+    """
+    codecs = info_text.split("\nCodecs:", 1)
+    if len(codecs) < 2:
+        return False
+    section = codecs[1].split("\nHashers:", 1)[0]
+    return bool(re.search(r"\bRar(?:[1-3]|5)\b", section))
+
+
 class SevenZipAdapter(CliAdapter):
     id = "7zip"
     licence = "LGPL-2.1 (+ unRAR restriction for RAR)"
@@ -38,9 +52,9 @@ class SevenZipAdapter(CliAdapter):
         except (OSError, subprocess.SubprocessError) as e:
             return EngineInfo(self.id, False, reason=str(e), licence=self.licence)
         m = re.search(r"7-Zip (?:\(\w\) )?(\d+\.\d+)", info.stdout)
-        rar = bool(re.search(r"\bRar5?\b", info.stdout))
         self.exe = exe
-        return EngineInfo(self.id, bool(m), m.group(1) if m else "", licence=self.licence, features={"rar": rar})
+        return EngineInfo(self.id, bool(m), m.group(1) if m else "", licence=self.licence,
+                          features={"rar": rar_decoder_available(info.stdout)})
 
     def capabilities(self, info: EngineInfo) -> list[Capability]:
         src = ("7z", "rar") if info.features.get("rar") else ("7z",)

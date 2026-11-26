@@ -125,14 +125,22 @@ if sys.platform == "win32":
 def _posix_preexec(limits: Limits):  # pragma: no cover - exercised on POSIX CI
     def apply():
         import resource
+        def cap(kind, value):
+            # Never *raise* the hard limit, and do not abort the whole task if one limit is
+            # unsupported on this OS (e.g. RLIMIT_AS on macOS); the others still apply.
+            try:
+                _soft, hard = resource.getrlimit(kind)
+                value = value if hard == resource.RLIM_INFINITY else min(value, hard)
+                resource.setrlimit(kind, (value, value))
+            except (ValueError, OSError):
+                pass
+
         if limits.cap_virtual_memory:
-            mem = limits.memory_mb * VM_FACTOR * 1024 * 1024
-            resource.setrlimit(resource.RLIMIT_AS, (mem, mem))
+            cap(resource.RLIMIT_AS, limits.memory_mb * VM_FACTOR * 1024 * 1024)
         # CPU seconds accumulate across threads, so the budget scales with cores (wall clock is enforced separately).
-        cpu = int(limits.timeout_s * (os.cpu_count() or 1)) + 5
-        resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu + 5))
-        resource.setrlimit(resource.RLIMIT_FSIZE, (limits.max_file_bytes, limits.max_file_bytes))
-        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+        cap(resource.RLIMIT_CPU, int(limits.timeout_s * (os.cpu_count() or 1)) + 5)
+        cap(resource.RLIMIT_FSIZE, limits.max_file_bytes)
+        cap(resource.RLIMIT_CORE, 0)
     return apply
 
 
