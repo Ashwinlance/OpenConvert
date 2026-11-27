@@ -16,7 +16,7 @@ Everything here is known and not hidden. IDs match `PROJECT_STATUS.md`, the M5 r
 - Results always go to the Downloads folder. There is no "save next to the input".
 - Each task starts about 1 s slower in the frozen build (worker re-entry, KI-012).
 - Windows 10/11 x64 only. macOS and Linux desktop builds are not produced (KI-014).
-- In one of four installed-app check runs, app processes took longer than 15 s to exit after closing (M5-DESK-01). The cause is not found.
+- In one of six installed-app check runs (none on the final build), app processes took longer than 15 s to exit after closing (M5-DESK-01). The cause is not found.
 - History says "Only this browser session can see these jobs", which is web wording, shown on desktop too (cosmetic).
 
 ## Self-hosted (Docker)

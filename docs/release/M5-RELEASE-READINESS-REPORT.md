@@ -8,11 +8,11 @@ OpenConvert 0.1.0 should **not** be publicly released yet, in any binary form (W
 
 1. ⚖ **The FFmpeg GPL-3.0 Corresponding Source** for the bundled binary is not available or hosted. `SOURCE-OFFER.txt` is a draft. As we read the licence, distributing the installer without it would not meet that obligation. That reading needs confirmation by counsel.
 2. ⚖ **The codec patent policy** (ADR-010) is undecided for both the installer and the image.
-3. **The tested installer predates the M5 security fix** (M5-SEC-01). It must be rebuilt and re-verified.
+3. ~~The tested installer predates the M5 security fix~~ **Done (2026-11-27):** the installer was rebuilt with M5-SEC-01 (`0c555869…`) and re-verified with a normal install (§3.4a).
 4. **CI has never run.** The repository has never been pushed, even privately.
 5. **F** The trademark check, code signing and a contact address are open founder decisions.
 
-The release becomes **CONDITIONALLY READY** once items 3 and 4 are done and the founder has decided items 1, 2 and 5. Every item is in `RELEASE_CHECKLIST.md`.
+The release becomes **CONDITIONALLY READY** once item 4 is done and the founder has decided items 1, 2 and 5. Every item is in `RELEASE_CHECKLIST.md`.
 
 ---
 
@@ -24,16 +24,17 @@ The release becomes **CONDITIONALLY READY** once items 3 and 4 are done and the 
 | `28e7860` | **Licensing**: an inventory generated from the real desktop build (274 components). Licence files, `THIRD_PARTY_NOTICES.md`, a draft `SOURCE-OFFER.txt` and the AGPL text are **shipped in the installer**. Docker inventories cover 643 Debian and 23 Python packages, plus the FFmpeg build configuration. The sidecar excludes unused packages. CI fixes: `-rs`, a coverage gate of 75, ruff scope. |
 | `003ad5a` | Reproducible **normal-install / offline-firewall / uninstall** test scripts, plus raw evidence (`docs/release/evidence/`). |
 | `07847eb` | **M5-SEC-01 fix**: the WebView navigation lock now compares parsed URLs. Rust unit tests added and run in Windows CI. |
-| (this commit) | Release documents: `RELEASE_CHECKLIST.md`, `LICENSING-REVIEW.md`, `KNOWN-LIMITATIONS.md`, `SOURCE-DISTRIBUTION.md`, CHANGELOG, the install guide, the correction to the M3 report, and status updates. |
+| `c2bd333`, `fe602ad` | Release documents: `RELEASE_CHECKLIST.md`, `LICENSING-REVIEW.md`, `KNOWN-LIMITATIONS.md`, `SOURCE-DISTRIBUTION.md`, CHANGELOG, the install guide, the correction to the M3 report, and status updates. |
 
 **Installer checksums** (`dist/desktop/`, not in git):
 
 | Build | SHA-256 | Bytes | Notes |
 |---|---|---|---|
-| M5 (tested here) | `78f29c09f507e06dca7768cb4aff8835718183197dc8bbe389e918f696513595` | 45,417,413 | With licence files. **Without** M5-SEC-01 |
+| **M5 final (current `dist/desktop/`)** | `0c555869ed2c10d35eb1f05c8c20932cfc676f1fb63279261b3a06a32827bce0` | 45,425,509 | With licence files **and** M5-SEC-01. Re-verified (§3.4a) |
+| M5 pre-fix (kept in `dist/desktop/m5-prefix/`) | `78f29c09f507e06dca7768cb4aff8835718183197dc8bbe389e918f696513595` | 45,417,413 | With licence files, without M5-SEC-01. Tested in §3.4–3.5 |
 | M4 (kept for comparison, `dist/desktop/previous-m4/`) | `579a250855381d8bf16f743c063f35d69e0e06b0326761eb7bd7e4bc36518c75` | 47,020,166 | Original M4 installer |
 
-**Scope changes:** all were within M5's verification remit, and none adds a feature. The M5-SEC-01 fix is a security bug fix found during step 4. I made it in source only and did not rebuild the installer, so that the tested artifact and its checksum remain the ones approved for testing.
+**Scope changes:** all were within M5's verification remit, and none adds a feature. The M5-SEC-01 fix is a security bug fix found during step 4. The founder then approved the rebuild and re-test (§3.4a).
 
 ## 2. Claims inspected (Step 1)
 
@@ -85,6 +86,19 @@ Each stage was launched through `explorer.exe`, so it ran as a normal user proce
 | 6 | Reinstall | **9/9 PASS** |
 | 7 | Check after deleting app data (first-launch reproduction attempt) | **14/14 PASS**. The failure did not reproduce |
 | 8 | Final uninstall | **5/5 PASS**. 213 files left (7 user uploads/outputs) |
+
+### 3.4a Re-test of the rebuilt installer (`0c555869…`, with M5-SEC-01), 2026-11-27
+The pre-fix app data folder (test data only) was deleted first, so this was a true fresh install. Raw output: `docs/release/evidence/retest-fixed-installer-results.md`.
+
+| Run | Stage | Result |
+|---|---|---|
+| R1 | Fresh install through Explorer | **9/9 PASS** (482 licence files, 146 MB) |
+| R2 | Check run 1 | **14/14 PASS**. Exits after 0.3 s / 0.4 s |
+| R3 | Check run 2 | **14/14 PASS**. Exits after 0.4 s / 0.6 s |
+| R4 | Manual check of the window: app started normally through Explorer | **4/4 PASS**: the window leaves the loading page and shows the UI from the local server (so the stricter lock still allows it); in-app pages work; a History download saved `photo.webp` (630 B, RIFF/WEBP) to Downloads; closing with the X button left 0 processes within 1 s |
+| R5 | Uninstall | **5/5 PASS**. 234 app-data files left (14 user uploads/outputs): M5-SEC-03 unchanged |
+
+The firewall/offline test (§3.5) was **not repeated** on the rebuilt installer, because it needs a new elevated run and the change does not touch networking. Stage headers show local time with a `Z` suffix; that is a formatting bug in the script's `{0:u}` (the times are IST, not UTC).
 
 **M5-DESK-01 (open, unexplained):** in run 2 two OpenConvert processes outlived the 15-second limit, then exited later. Ruled out: the installer auto-launching the app (0 processes at 0, 3 and 8 s after install), and first-launch state (run 7 passed). They could have been a stray instance from earlier tooling, but that is not proven. `desktop_check.py` now prints the lingering processes' command lines and how long they took to exit, so a recurrence can be diagnosed.
 
@@ -153,13 +167,13 @@ Nothing is marked as passing artificially. Skips come only from `pytest.skip` wh
 
 | ID | Area | Finding | Severity | Status |
 |---|---|---|---|---|
-| **M5-SEC-01** | WebView navigation | `on_navigation` used string prefixes. It accepted `http://127.0.0.1:PORT@evil.example/` (user-info), `http://127.0.0.1:PORT1…/`, `http://tauri.localhost.evil.example/`, `http://tauri.localhost@evil.example/` and `tauri://<any host>` (**observed** against the old predicate). Exploiting it needs a way to trigger navigation from inside the window first. The UI is our own React SPA under CSP `default-src 'self'`, with no remote content and `withGlobalTauri: false`. So it is a broken defence-in-depth layer, not a known end-to-end exploit. | Medium | **Fixed in source** (`07847eb`, unit tests). **Not in the tested installer**: rebuild required |
+| **M5-SEC-01** | WebView navigation | `on_navigation` used string prefixes. It accepted `http://127.0.0.1:PORT@evil.example/` (user-info), `http://127.0.0.1:PORT1…/`, `http://tauri.localhost.evil.example/`, `http://tauri.localhost@evil.example/` and `tauri://<any host>` (**observed** against the old predicate). Exploiting it needs a way to trigger navigation from inside the window first. The UI is our own React SPA under CSP `default-src 'self'`, with no remote content and `withGlobalTauri: false`. So it is a broken defence-in-depth layer, not a known end-to-end exploit. | Medium | **Fixed** (`07847eb`, unit tests). Rebuilt installer `0c555869…` re-verified (§3.4a) |
 | M5-SEC-02 | Network | The bundled FFmpeg build includes network protocols (GnuTLS, SRT, libssh, ZMQ). Every invocation passes `-protocol_whitelist file` or `file,pipe` and a `file:` input (code). | Low | Mitigated. A self-built FFmpeg without network support is recommended (also helps L-01/L-02) |
 | M5-SEC-03 | Privacy / cleanup | The uninstaller leaves `%LOCALAPPDATA%\org.openconvert.desktop`: up to 24 h of working copies of user files and results, the database, the log and the WebView2 profile (**observed**: 283 files, 24 of them user files). The 24 h retention is enforced only while the app runs. | Medium (privacy) | Documented in the install guide and known limitations. An uninstaller "delete my data" option is a founder or engineering choice |
 | M5-SEC-04 | Desktop auth | The `OPENCONVERT_DESKTOP_TEST_HANDSHAKE` env var makes the release binary write the port and token to a file of the caller's choice (code). Using it requires controlling the app's environment, which means already running code as the user. | Low | Open. Recommend compiling it only into test builds |
 | M5-SEC-05 | Archives | RAR4 symlinks are not flagged by `7z l`. They are extracted as plain files containing the link text, and never followed (**observed**). | Info | Documented |
 | M5-SEC-06 | Distribution | The installer is unsigned. Integrity rests on published SHA-256 sums only. | Medium (release) | Founder decision (certificate) |
-| M5-DESK-01 | Process cleanup | See §3.4: processes were slow to exit in 1 of 4 runs. | Low–Medium | Open, unexplained |
+| M5-DESK-01 | Process cleanup | See §3.4: processes were slow to exit in 1 of 6 automated check runs (0 of 2 on the rebuilt installer). | Low–Medium | Open, unexplained |
 
 **Verified as working (with how):**
 - **Desktop authentication** (observed and code):
@@ -211,7 +225,7 @@ Done in M5:
 |---|---|---|
 | B1 | FFmpeg Corresponding Source plan and hosting (or a self-built / no FFmpeg) | Founder + counsel ⚖ |
 | B2 | Codec patent policy (ADR-010) | Founder + counsel ⚖ |
-| B3 | Rebuild the installer with M5-SEC-01, re-run all `normal_install_check.ps1` stages, record the new checksum | Engineering |
+| ~~B3~~ | ~~Rebuild the installer with M5-SEC-01 and re-verify~~ **Done** (`0c555869…`, §3.4a) | Engineering |
 | B4 | Add the 5 missing crate licence texts (L-05) | Engineering |
 | B5 | First CI run, all jobs green (push to a private remote, which needs founder approval) | Founder approval, then engineering |
 | B6 | Trademark check, signing certificate, contact address, final `SOURCE-OFFER.txt` | Founder |

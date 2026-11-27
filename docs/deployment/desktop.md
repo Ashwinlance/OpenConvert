@@ -5,7 +5,7 @@
    ```powershell
    Get-FileHash .\OpenConvert_0.1.0_x64-setup.exe -Algorithm SHA256
    ```
-   The M5 test build is `78f29c09f507e06dca7768cb4aff8835718183197dc8bbe389e918f696513595`, 45,417,413 bytes. Nothing has been published yet, and the release build will have a new checksum.
+   The current M5 build is `0c555869ed2c10d35eb1f05c8c20932cfc676f1fb63279261b3a06a32827bce0`, 45,425,509 bytes. Nothing has been published yet, and the release build will have a new checksum.
 2. Run `OpenConvert_0.1.0_x64-setup.exe`.
    - It installs per-user, with no admin rights, to `%LOCALAPPDATA%\OpenConvert`, and adds a Start-menu entry. About 146 MB on disk.
    - The build is not code-signed yet, so Windows SmartScreen asks you to confirm ("More info" → "Run anyway").

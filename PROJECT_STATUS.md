@@ -1,6 +1,6 @@
 # Project Status
 
-**Phase:** M5 (release readiness and independent verification) is **done**. Recommendation: **NOT READY** for public release. The blockers are founder and legal decisions plus a rebuild of the installer with the M5 security fix; see `docs/release/M5-RELEASE-READINESS-REPORT.md` and `RELEASE_CHECKLIST.md`.
+**Phase:** M5 (release readiness and independent verification) is **done**. Recommendation: **NOT READY** for public release. The blockers are founder and legal decisions plus the first CI run (the installer has been rebuilt with the M5 security fix and re-verified); see `docs/release/M5-RELEASE-READINESS-REPORT.md` and `RELEASE_CHECKLIST.md`.
 **Updated:** 2026-11-26 (M5)
 
 ## Founder decisions
@@ -38,7 +38,7 @@
 | Multi-worker on PostgreSQL, crash recovery | CONFIRMED (12-claimer race, 10/10/10 split, SIGKILL recovered) |
 | RAR extraction with real RAR files | **CONFIRMED in M5** with libarchive fixtures (26/26) using non-free `7zip-rar`. The default image has no RAR codec, so RAR is not offered there |
 | CI (GitHub Actions) | Written and linted (actionlint). **Not run** (repository not pushed). Every job's commands were run locally in M5 |
-| Normal Windows install/uninstall (outside the dev environment) | **CONFIRMED in M5** through Explorer. 1 of 4 check runs failed (M5-DESK-01, processes slow to exit) |
+| Normal Windows install/uninstall (outside the dev environment) | **CONFIRMED in M5** through Explorer. 1 of 6 check runs failed (M5-DESK-01, none on the rebuilt installer, processes slow to exit) |
 | arm64 image, macOS desktop | Not done |
 | Load testing beyond the 30-job burst | Not done (M6) |
 | Light theme, screen-reader pass | Not done |
@@ -59,14 +59,14 @@
 - ~~KI-015~~ **Resolved (M5):** the offline run with outbound firewall rules for both executables passed. The rules were removed and the removal verified.
 
 ## Known issues added in M5
-- M5-SEC-01 Navigation-lock prefix bypass. **Fixed in source** (`07847eb`). The M5 installer predates the fix, so a rebuild is needed.
+- ~~M5-SEC-01~~ Navigation-lock prefix bypass. **Fixed** (`07847eb`). The installer was rebuilt (`0c555869…`) and re-verified.
 - M5-SEC-03 The uninstaller keeps `%LOCALAPPDATA%\org.openconvert.desktop`, including recent working copies of user files. This is documented.
-- M5-DESK-01 In 1 of 4 installed-app runs, processes exited more than 15 s after close. The cause is unexplained.
+- M5-DESK-01 In 1 of 6 installed-app check runs, processes exited more than 15 s after close. The cause is unexplained.
 - M5-LIC-05 5 Rust crates have no licence file in the installer.
 - RAR is not available in the default image (see above).
 
 ## Next action
-Work through `RELEASE_CHECKLIST.md` section A (founder and legal decisions) and section B (rebuild with the fix, missing licence texts, first CI run on a private remote).
+Work through `RELEASE_CHECKLIST.md` section A (founder and legal decisions) and section B (missing licence texts, first CI run on a private remote).
 
 ## M4: planned vs delivered
 | Planned | Status |

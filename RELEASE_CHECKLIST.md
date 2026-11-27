@@ -15,10 +15,10 @@ Tick an item only when its evidence exists, and link the evidence. State as of t
 
 ## B. Engineering (blocking)
 - [x] Navigation-lock bypass fixed in source (M5-SEC-01, commit `07847eb`, Rust unit tests).
-- [ ] **Rebuild the installer with the M5-SEC-01 fix** and re-run `tests/desktop/normal_install_check.ps1`, all stages. The installer tested in M5 (`78f29c09…`) predates the fix.
+- [x] Rebuilt the installer with the M5-SEC-01 fix (`0c555869…`). Re-ran install, check ×2, a manual window check and uninstall: all PASS (`docs/release/evidence/retest-fixed-installer-results.md`). The firewall test was not repeated.
 - [ ] Add the 5 missing crate licence texts (L-05), regenerate the inventory, rebuild.
 - [ ] Push to a private remote first and get **every CI job green**. CI has never run.
-- [ ] Investigate M5-DESK-01: processes lingered for more than 15 s after close in 1 of 4 runs.
+- [ ] Investigate M5-DESK-01: processes lingered for more than 15 s after close in 1 of 6 check runs.
 - [ ] Decide on and document uninstall data removal (M5-SEC-03): an "also delete my data" option in the uninstaller, or clear documentation (documentation done).
 - [ ] Finalise `SOURCE-OFFER.txt` (remove DRAFT, real URL).
 - [ ] Tag `v0.1.0`, produce the source archive (`docs/release/SOURCE-DISTRIBUTION.md`).

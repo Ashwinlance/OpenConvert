@@ -7,7 +7,7 @@ All notable changes are recorded in this file. The format follows Keep a Changel
 Planned as **0.1.0**. Not released: see `RELEASE_CHECKLIST.md` and `docs/release/M5-RELEASE-READINESS-REPORT.md`.
 
 ### Security (M5, 2026-11-26)
-- **M5-SEC-01, desktop:** the window's navigation lock compared URL string prefixes. It accepted `http://127.0.0.1:PORT@evil.example/`, other ports that start with the same digits, `http://tauri.localhost.evil.example/` and `tauri://<any host>`. It now compares the parsed scheme, host and port, and rejects user-info. Rust unit tests added. *The M5 test installer predates this fix.*
+- **M5-SEC-01, desktop:** the window's navigation lock compared URL string prefixes. It accepted `http://127.0.0.1:PORT@evil.example/`, other ports that start with the same digits, `http://tauri.localhost.evil.example/` and `tauri://<any host>`. It now compares the parsed scheme, host and port, and rejects user-info. Rust unit tests added. The installer was rebuilt with the fix and re-verified on a normal install.
 
 ### Fixed (M5)
 - **RAR support was claimed but did not work in the default image.** Debian's DFSG 7-Zip has no RAR codecs. The 7-Zip probe now offers RAR only when a RAR decoder is present. With one (non-free `7zip-rar`), real RAR/RAR5/encrypted-RAR extraction is verified: 26/26 tests with libarchive fixtures. The 7-Zip error mapping now detects wrong and missing passwords from the full output.

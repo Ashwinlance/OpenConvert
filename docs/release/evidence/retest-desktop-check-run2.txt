@@ -1,0 +1,17 @@
+[PASS] sidecar up in 1.0s on port 52849
+[PASS] token required
+[PASS] DNS-rebinding guard
+[PASS] desktop mode
+[PASS] UI served
+[PASS] bundled engines ['ffmpeg', 'pdfium', 'pillow', 'pypdf', 'stdlib-archive']
+[PASS] photo.png convert -> webp completed
+[PASS] tone.wav convert -> mp3 completed
+[PASS] a.pdf merge -> pdf completed
+[PASS] per-job scratch cleaned after conversions 0 entries in scratch/
+       6 result files retained in outputs/ (deleted by the janitor after the retention period)
+       7 TCP endpoints owned by OpenConvert processes
+[PASS] no non-loopback connections from OpenConvert processes (2 processes checked)
+[PASS] close leaves no background processes (within 15 s) all exited after 0.4s
+[PASS] crash of the app leaves no orphan sidecar (within 15 s) all exited after 0.6s
+
+ALL PASSED
