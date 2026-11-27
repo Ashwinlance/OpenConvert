@@ -3,7 +3,7 @@
 Everything here is known and not hidden. IDs match `PROJECT_STATUS.md`, the M5 report and the security findings.
 
 ## All modes
-- **RAR extraction is not available in the default Docker image or with Debian/Ubuntu's DFSG 7-Zip.** Those 7-Zip builds have no RAR codecs, so OpenConvert does not offer RAR. With a 7-Zip that has the codecs (non-free `7zip-rar`, or upstream 7-Zip on Windows), RAR and RAR5 extraction works and is tested: 26/26 tests with real libarchive fixtures. Encrypted RAR asks for a password, and a wrong password is reported as such. Successful extraction of an encrypted RAR with the right password has not been tested.
+- **RAR extraction is not available in the default Docker image or with Debian/Ubuntu's DFSG 7-Zip.** Those 7-Zip builds have no RAR codecs, so OpenConvert does not offer RAR. With a 7-Zip that has the codecs, RAR and RAR5 extraction works: 26/26 tests with real libarchive fixtures in a Linux image with non-free `7zip-rar`. Upstream 7-Zip for Windows includes the codec but was **not tested** (7-Zip is not installed on the test PC). Encrypted RAR asks for a password, and a wrong password is reported as such. Successful extraction of an encrypted RAR with the right password has not been tested.
 - **RAR4 symbolic links are extracted as small plain files** containing the link target, because `7z l` does not flag them. They are never followed. RAR5 symlinks and hardlinks are rejected.
 - Nested archives are not extracted recursively. That is intentional.
 - No HEIC, camera RAW or SVG input yet. There is no format-breadth milestone.
