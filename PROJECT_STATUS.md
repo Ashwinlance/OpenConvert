@@ -1,7 +1,7 @@
 # Project Status
 
-**Phase:** M4 (desktop app) is **complete for Windows and verified on the installed app**. **Next:** M5 (format breadth) and M6 (hardening, release readiness).
-**Updated:** 2026-11-26
+**Phase:** M5 (release readiness and independent verification) is **done**. Recommendation: **NOT READY** for public release. The blockers are founder and legal decisions plus a rebuild of the installer with the M5 security fix; see `docs/release/M5-RELEASE-READINESS-REPORT.md` and `RELEASE_CHECKLIST.md`.
+**Updated:** 2026-11-26 (M5)
 
 ## Founder decisions
 | Decision | Status |
@@ -19,6 +19,7 @@
 | M1 | Core: detection, registry, sandbox, runner, CLI | `m1-test-report.md` |
 | M2 | HTTP server, SQLite queue, SSE, signed downloads, branded web UI | `m2-test-report.md` |
 | M3 | **11 engines** in a Docker image, Compose stack (API + isolated workers), PostgreSQL option, heartbeat/crash recovery, offline wheelhouse build | `m3-test-report.md`: **227 passed in-container**, 6/6 on PostgreSQL, smoke tests 6/6 on SQLite and on PostgreSQL with 3 workers, isolation probes, SIGKILL recovery |
+| M5 | Release readiness: normal Windows install/uninstall test, offline firewall test, real RAR fixtures, licence inventory and notices in the installer, navigation-lock fix, release docs | `docs/release/M5-RELEASE-READINESS-REPORT.md`, `docs/release/evidence/` |
 | M4 | **Windows desktop app**: Tauri shell, frozen server sidecar, per-launch token, offline. NSIS installer (47 MB) | `m4-test-report.md`: 13/13 installed-app checks, 12/12 e2e on the frozen server, network audit clean |
 
 ## What OpenConvert can do now (verified with real engines)
@@ -27,7 +28,7 @@
 - **PDF:** merge, split, rotate, extract and remove pages, protect and unlock, **compress** (Ghostscript), **repair** (qpdf), **PDF → PNG/JPG** (PDFium), **OCR** (searchable PDFs).
 - **Documents:** Word, Excel, PowerPoint (modern and 97-2003), ODF, RTF, TXT, CSV ↔ each other and PDF (LibreOffice).
 - **E-books:** EPUB, MOBI, AZW3, FB2 ↔ each other, plus PDF, DOCX and TXT (Calibre; never DRM).
-- **Archives:** ZIP, TAR, TAR.GZ, 7z (create and extract), RAR (extract only), password-protected ZIP and 7z.
+- **Archives:** ZIP, TAR, TAR.GZ, 7z (create and extract), password-protected ZIP and 7z. RAR extraction only where 7-Zip has the RAR codec. That is **not** the case in the default Docker image (Debian DFSG 7-Zip).
 
 ## Verified vs not verified
 | Item | Status |
@@ -35,8 +36,9 @@
 | All engines plus the full suite inside the image | CONFIRMED (227 passed) |
 | Worker isolation (no egress, read-only, no capabilities, cgroups) | CONFIRMED by in-container probes |
 | Multi-worker on PostgreSQL, crash recovery | CONFIRMED (12-claimer race, 10/10/10 split, SIGKILL recovered) |
-| RAR extraction with a real RAR file | **Not tested.** No open-source RAR creator; needs a CC0 sample |
-| CI (GitHub Actions) | Written, **not run** (repository not pushed) |
+| RAR extraction with real RAR files | **CONFIRMED in M5** with libarchive fixtures (26/26) using non-free `7zip-rar`. The default image has no RAR codec, so RAR is not offered there |
+| CI (GitHub Actions) | Written and linted (actionlint). **Not run** (repository not pushed). Every job's commands were run locally in M5 |
+| Normal Windows install/uninstall (outside the dev environment) | **CONFIRMED in M5** through Explorer. 1 of 4 check runs failed (M5-DESK-01, processes slow to exit) |
 | arm64 image, macOS desktop | Not done |
 | Load testing beyond the 30-job burst | Not done (M6) |
 | Light theme, screen-reader pass | Not done |
@@ -54,10 +56,17 @@
 - KI-012 The frozen desktop build starts about 1 s slower per task (worker re-entry).
 - KI-013 The installer is not code-signed (SmartScreen warning). There is no auto-update. Both need a certificate and a founder decision.
 - KI-014 macOS and Linux desktop builds are not produced or verified.
-- KI-015 A run with networking physically blocked was not performed (needs admin). It is covered by the connection audit instead.
+- ~~KI-015~~ **Resolved (M5):** the offline run with outbound firewall rules for both executables passed. The rules were removed and the removal verified.
+
+## Known issues added in M5
+- M5-SEC-01 Navigation-lock prefix bypass. **Fixed in source** (`07847eb`). The M5 installer predates the fix, so a rebuild is needed.
+- M5-SEC-03 The uninstaller keeps `%LOCALAPPDATA%\org.openconvert.desktop`, including recent working copies of user files. This is documented.
+- M5-DESK-01 In 1 of 4 installed-app runs, processes exited more than 15 s after close. The cause is unexplained.
+- M5-LIC-05 5 Rust crates have no licence file in the installer.
+- RAR is not available in the default image (see above).
 
 ## Next action
-M5 (format breadth: HEIC, RAW, SVG, more documents) or M6 (load and performance tests, dependency and licence audit with an SBOM, release-readiness report). Both are founder's choice.
+Work through `RELEASE_CHECKLIST.md` section A (founder and legal decisions) and section B (rebuild with the fix, missing licence texts, first CI run on a private remote).
 
 ## M4: planned vs delivered
 | Planned | Status |

@@ -6,14 +6,14 @@ OpenConvert is licensed under **AGPL-3.0-or-later** (see `LICENSE`). It includes
 
 ## 1. Windows desktop app (`OpenConvert_0.1.0_x64-setup.exe`)
 
-The full machine-generated list of **280 components** with versions and declared licences is in `docs/release/inventory/desktop-components.md` (and `.json`). The installer ships the corresponding licence files under `licenses\` in the install folder, together with this file and `SOURCE-OFFER.txt`.
+The full machine-generated list of **274 components** with versions and declared licences is in `docs/release/inventory/desktop-components.md` (and `.json`). The installer ships the corresponding licence files under `licenses\` in the install folder, together with this file and `SOURCE-OFFER.txt`.
 
 | Component | Version | Licence | Notes |
 |---|---|---|---|
 | **FFmpeg** (gyan.dev "essentials" build via imageio-ffmpeg 0.6.0) | 7.1 | **GPL-3.0-or-later** (`--enable-gpl --enable-version3`) | ⚖ Statically links x264, x265, libaom, dav1d, SVT-AV1, libvpx, LAME, Opus, Vorbis, GnuTLS and others (full list in `licenses/ffmpeg/BUILD-CONFIGURATION.txt`). Corresponding Source must be offered: see `SOURCE-OFFER.txt`. ⚖ H.264/HEVC/AAC patent questions (ADR-010) |
 | CPython runtime | 3.12.1 | PSF-2.0 | Bundles OpenSSL (Apache-2.0), SQLite (public domain), libffi, zlib, bzip2, xz, expat |
 | PyInstaller bootloader | 6.22.2 | GPL-2.0-or-later WITH Bootloader exception | The exception permits distribution with non-GPL programs |
-| Python packages (25): Pillow, pypdf, pypdfium2 (+ PDFium), cryptography, FastAPI, Starlette, Pydantic, uvicorn and others | see inventory | MIT, BSD, Apache-2.0, HPND, PSF | PDFium's own third-party licences ship with pypdfium2 |
+| Python packages (19): Pillow, pypdf, pypdfium2 (+ PDFium), cryptography, FastAPI, Starlette, Pydantic, uvicorn and others | see inventory | MIT, BSD, Apache-2.0, HPND, PSF | PDFium's own third-party licences ship with pypdfium2 |
 | Rust crates (245) for the Tauri 2 shell | see inventory | mostly MIT / Apache-2.0; **MPL-2.0** (cssparser, cssparser-macros, dtoa-short, option-ext, selectors); **Unicode-3.0** (ICU4X crates); BSD-3, Zlib, Unlicense | MPL-2.0 files are unmodified; source on crates.io |
 | Web UI: React, React DOM, scheduler, loose-envify, js-tokens | 18.3.1 … | MIT | |
 | Inter font (@fontsource-variable/inter) | 5.1.0 | **OFL-1.1** | The font may be bundled; it may not be sold on its own |

@@ -5,6 +5,8 @@
 OpenConvert is a planned open-source file conversion platform for images, audio, video, PDFs, documents, archives and e-books. You can run it as a desktop app that works offline, host it yourself, or use it as a web app. There are no paid tiers, no quotas and no trackers. The only limits are your hardware and the settings you choose.
 
 > **Status: M3 complete.** The core, CLI, server, web UI and a **self-hosted Docker stack with 11 conversion engines** (FFmpeg, LibreOffice, Ghostscript, qpdf, PDFium, Calibre, OCRmyPDF/Tesseract, 7-Zip, Pillow, pypdf, archives) are built and tested: 227 tests pass inside the container, plus Compose, PostgreSQL, isolation and crash-recovery checks. **M4:** a Windows desktop app (Tauri) that converts entirely on your computer is built and tested; see [docs/deployment/desktop.md](docs/deployment/desktop.md). See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+>
+> **M5 (release readiness):** not released yet. The release recommendation, test evidence, licensing review and known limitations are in [docs/release/](docs/release/M5-RELEASE-READINESS-REPORT.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
 ## Self-host with Docker
 

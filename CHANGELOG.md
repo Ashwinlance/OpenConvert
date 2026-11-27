@@ -4,6 +4,30 @@ All notable changes are recorded in this file. The format follows Keep a Changel
 
 ## [Unreleased]
 
+Planned as **0.1.0**. Not released: see `RELEASE_CHECKLIST.md` and `docs/release/M5-RELEASE-READINESS-REPORT.md`.
+
+### Security (M5, 2026-11-26)
+- **M5-SEC-01, desktop:** the window's navigation lock compared URL string prefixes. It accepted `http://127.0.0.1:PORT@evil.example/`, other ports that start with the same digits, `http://tauri.localhost.evil.example/` and `tauri://<any host>`. It now compares the parsed scheme, host and port, and rejects user-info. Rust unit tests added. *The M5 test installer predates this fix.*
+
+### Fixed (M5)
+- **RAR support was claimed but did not work in the default image.** Debian's DFSG 7-Zip has no RAR codecs. The 7-Zip probe now offers RAR only when a RAR decoder is present. With one (non-free `7zip-rar`), real RAR/RAR5/encrypted-RAR extraction is verified: 26/26 tests with libarchive fixtures. The 7-Zip error mapping now detects wrong and missing passwords from the full output.
+- POSIX sandbox: each resource limit is applied on its own and never raises a hard limit. One limit that can't be set no longer aborts the task.
+- Licence inventory: `cargo metadata` output is decoded as UTF-8 (it was lost on cp1252 consoles).
+
+### Added (M5, release readiness)
+- **Licence notices in the installer:** `licenses\` holds the AGPL text, `THIRD_PARTY_NOTICES.md`, a draft `SOURCE-OFFER.txt`, the FFmpeg GPLv3 text and build configuration, NSIS COPYING and the collected component licence files (482 files in total). The inventory is generated from the real build (`infrastructure/licenses/collect_desktop.py`), with 274 components. Docker inventories cover 643 Debian and 23 Python packages.
+- Tests:
+  - real RAR fixtures (libarchive 3.7.7, BSD-2) with malformed, truncated, wrong-password, traversal, symlink/hardlink, nested and duplicate-name cases;
+  - `tests/desktop/normal_install_check.ps1` (install, check, uninstall);
+  - `tests/desktop/firewall_offline_test.ps1` (temporary outbound block);
+  - `desktop_check.py` now checks scratch cleanup and reports slow process exits.
+- CI: pytest `-rs` (skip reasons in logs), a coverage gate of 75%, ruff over all Python, the in-image suite with skip reasons, and desktop shell unit tests.
+- Docs: `RELEASE_CHECKLIST.md`, `docs/release/LICENSING-REVIEW.md`, `KNOWN-LIMITATIONS.md`, `SOURCE-DISTRIBUTION.md` and `evidence/`. The desktop install guide now covers checksums, silent install, and the data the uninstaller leaves.
+
+### Changed (M5)
+- The sidecar excludes unused packages (`_pytest`, setuptools, dotenv, websockets, watchfiles and others). The installer is 45.4 MB, down from 47.0 MB.
+- The M3 test report now carries a correction of its RAR claim.
+
 ### Added (M4, desktop, 2026-11-26)
 - `apps/desktop`: Tauri 2 shell (Rust) with the frozen OpenConvert server as a sidecar.
   - Per-launch token, Host allow-list, navigation locked to the local server.

@@ -15,7 +15,7 @@
 | PDFium (pypdfium2) | 4.30.0 / 6462 | Apache-2.0 / BSD |
 | Calibre | 8.5.0 | GPL-3.0 |
 | OCRmyPDF and Tesseract | 16.7.0 / 5.x (eng) | MPL-2.0 / Apache-2.0 |
-| 7-Zip | 25.01 (with RAR extraction) | LGPL-2.1, unRAR restriction |
+| 7-Zip | 25.01 (DFSG build: **no RAR codec**, see the M5 correction below) | LGPL-2.1, unRAR restriction |
 | Pillow (with AVIF), pypdf, Python archive modules | 13.0.0, 5.1.0 | permissive |
 
 The image is 2.9 GB. The capability registry exposes 34 capabilities on this image.
@@ -88,7 +88,8 @@ The image is 2.9 GB. The capability registry exposes 34 capabilities on this ima
 | 11 | **Test-design flaw:** the PostgreSQL tests ran `DELETE FROM jobs` on, and raced against, the live stack's database | Every test gets a throwaway schema, which is dropped afterwards. The live table count was unchanged (60 before and after) |
 
 ## Not verified in M3 (honest gaps)
-- **RAR extraction** is offered (Debian's 7-Zip has the codec) but was **not tested with a real RAR file**. No open-source tool can create one, so it needs a CC0 sample.
+- **RAR extraction** was believed to be offered but was **not tested with a real RAR file**.
+  > **M5 correction (2026-11-26):** this claim was wrong. Debian's DFSG `7zip` package lists the RAR *format* but has **no RAR decompression codecs**, so real (compressed) RAR files failed. Since commit `7efe058` the 7-Zip probe requires a RAR codec, so the default image no longer offers RAR. With the non-free `7zip-rar` plugin, the RAR suite passes 26/26 with real libarchive fixtures. See `docs/release/M5-RELEASE-READINESS-REPORT.md`.
 - **Recovery latency:** about 3.5 minutes after a hard worker crash with the defaults (120 s staleness plus a 60 s janitor interval). Tuning is documented. A graceful stop re-queues immediately; that is covered by a unit test, not measured against the live stack.
 - **CI:** the Docker job is written but has not run (the repository has not been pushed).
 - **Linux arm64 image:** not built.
