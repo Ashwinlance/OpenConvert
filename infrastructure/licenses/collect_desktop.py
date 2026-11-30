@@ -30,17 +30,24 @@ TEXTS = Path(__file__).resolve().parent / "texts"
 LICENSE_NAMES = re.compile(r"^(licen[cs]e|copying|notice|authors|copyright|unlicense|patents)", re.I)
 
 
+def _x(p: Path) -> str:
+    """Extended-length path on Windows: deep checkouts exceed the 260-character limit, and Python would
+    otherwise report such files as missing (a licence file was once dropped silently this way)."""
+    s = str(Path(p).resolve())
+    return "\\\\?\\" + s if os.name == "nt" and not s.startswith("\\\\?\\") else s
+
+
 def copy_license_files(files: list[Path], dest: Path) -> list[str]:
-    dest.mkdir(parents=True, exist_ok=True)
+    os.makedirs(_x(dest), exist_ok=True)
     names = []
     for f in files:
-        if f.is_file():
+        if os.path.isfile(_x(f)):
             target = dest / f.name
             i = 1
-            while target.exists():
+            while os.path.exists(_x(target)):
                 target = dest / f"{f.stem}-{i}{f.suffix}"
                 i += 1
-            shutil.copyfile(f, target)
+            shutil.copyfile(_x(f), _x(target))
             names.append(target.name)
     return names
 
@@ -107,9 +114,11 @@ def rust_components() -> list[dict]:
             # The published crate has no licence file: use the text taken from the upstream repository
             # at the exact published commit, stored with its provenance (SOURCE.txt) in the repo.
             supplied = TEXTS / "crates" / f"{p['name']}-{p['version']}"
-            files = sorted(supplied.iterdir()) if supplied.is_dir() else []
+            files = sorted(supplied / n for n in os.listdir(_x(supplied))) if os.path.isdir(_x(supplied)) else []
             origin = "upstream repository text (see SOURCE.txt)" if files else "none"
         shipped = copy_license_files(files, OUT / "rust" / f"{p['name']}-{p['version']}")
+        if origin.startswith("upstream") and len(shipped) != len(files):
+            raise SystemExit(f"{p['name']} {p['version']}: only {shipped} of {[f.name for f in files]} were copied")
         out.append({"ecosystem": "rust", "name": p["name"], "version": p["version"],
                     "license": p.get("license") or ("see " + p["license_file"] if p.get("license_file") else "UNKNOWN"),
                     "license_files": shipped, "license_origin": origin, "source": p.get("repository") or ""})
@@ -182,14 +191,14 @@ def ffmpeg_component() -> dict:
         got = hashlib.sha256(exe.read_bytes()).hexdigest()
         if got != want:
             raise SystemExit(f"bundled FFmpeg {got} is not the binary described by {build / 'BUILDINFO.txt'} ({want})")
-        shutil.copyfile(build / "BUILDINFO.txt", OUT / "ffmpeg" / "BUILDINFO.txt")
+        shutil.copyfile(_x(build / "BUILDINFO.txt"), _x(OUT / "ffmpeg" / "BUILDINFO.txt"))
         # one flat folder, "<component>__<file>": keeps paths short (Windows 260-character limit in deep checkouts)
-        (OUT / "ffmpeg" / "licenses").mkdir()
+        os.makedirs(_x(OUT / "ffmpeg" / "licenses"))
         shipped = ["BUILD-CONFIGURATION.txt", "BUILDINFO.txt"]
         for p in sorted((build / "licenses").rglob("*")):
             if p.is_file():
                 flat = p.relative_to(build / "licenses").as_posix().replace("toolchain-runtime/", "rt-").replace("/", "__")
-                shutil.copyfile(p, OUT / "ffmpeg" / "licenses" / flat)
+                shutil.copyfile(_x(p), _x(OUT / "ffmpeg" / "licenses" / flat))
                 shipped.append(f"licenses/{flat}")
         return {"ecosystem": "binary", "name": "FFmpeg (OpenConvert build)", "version": version,
                 "license": "GPL-2.0-or-later (--enable-gpl; x264/x265 GPL-2.0-or-later, LAME LGPL-2.0-or-later, "
