@@ -53,7 +53,6 @@ def no_links(root: Path) -> bool:
     ("test_read_format_rar5_multiple_files_solid.rar", None),
     ("test_read_format_rar5_stored_manyfiles.rar", None),
     ("test_read_format_rar5_win32.rar", None),
-    ("test_read_format_rar_unicode.rar", None),
     ("test_read_format_rar_subblock.rar", {"test.txt": 20}),
 ])
 def test_rar_extracts(rar, run, name, expected):
@@ -94,6 +93,21 @@ def test_rar5_links_rejected_before_extraction(rar, run, name):
     assert job.state == State.FAILED and job.error_code == E.UNSAFE_ARCHIVE and not job.outputs
 
 
+def test_rar4_unicode_fixture_with_unix_symlink(rar, run):
+    """libarchive's Unicode fixture contains a Unix symlink member ('表だよ/ファイル', mode lrwxr-xr-x).
+    Windows 7-Zip 26.06 reports that mode, so the archive is rejected before extraction; Debian's
+    7-Zip 25.00 leaves RAR4 Unix attributes blank, so the member arrives as a 54-byte plain file
+    (M5-SEC-05). Both outcomes are safe; a real link on disk is never acceptable."""
+    job = run("extract", FIX / "test_read_format_rar_unicode.rar", "directory")
+    if job.state == State.COMPLETED:
+        out = job.outputs[0].path
+        assert no_links(out)
+        assert (out / "表だよ" / "ファイル").is_file()
+        assert out.joinpath("表だよ", "漢字長いファイル名long-filename-in-漢字.txt").stat().st_size == 5
+    else:
+        assert job.error_code == E.UNSAFE_ARCHIVE and "ファイル" in job.error and not job.outputs
+
+
 def test_rar4_unflagged_symlink_never_becomes_a_link(rar, run):
     """7-Zip's listing does NOT mark the RAR4 'testlink' entry as a link (verified in M5).
     Whatever 7-Zip does on extraction, no symlink may survive into the output."""
@@ -116,6 +130,54 @@ def test_rar_encryption(rar, run, name):
     job = run("extract", FIX / name, "directory", password="definitely-wrong")
     assert job.error_code == E.WRONG_PASSWORD and not job.outputs
     assert "definitely-wrong" not in str(job.summary())
+
+
+# Encrypted fixtures with a KNOWN password (rarfile test suite, ISC; see encrypted/PROVENANCE.md).
+ENC = FIX / "encrypted"
+PASSWORD = "password"
+STEST = "2eaebb4c18cdef7f20089f8a2fa3475bc59c2a193f66e2f1513609a4bef13e22"  # decrypted stest*.txt (7-Zip)
+EMPTY = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ENCRYPTED = {
+    "rar5-psw.rar": {"stest1.txt": STEST, "stest2.txt": STEST},
+    "rar5-hpsw.rar": {"stest1.txt": STEST, "stest2.txt": STEST},
+    "rar5-psw-blake.rar": {"stest1.txt": STEST, "stest2.txt": STEST},
+    "rar3-comment-psw.rar": {"file1.txt": EMPTY, "file2.txt": EMPTY},
+    "rar3-comment-hpsw.rar": {"file1.txt": EMPTY, "file2.txt": EMPTY},
+}
+
+
+def digests(root: Path) -> dict[str, str]:
+    import hashlib
+    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file()}
+
+
+@pytest.mark.parametrize("name", sorted(ENCRYPTED))
+def test_encrypted_rar_correct_password(rar, run, name):
+    out = ok(run("extract", ENC / name, "directory", password=PASSWORD))
+    assert digests(out.path) == ENCRYPTED[name]
+
+
+@pytest.mark.parametrize("name", sorted(ENCRYPTED))
+def test_encrypted_rar_missing_and_wrong_password(rar, run, name):
+    job = run("extract", ENC / name, "directory")
+    assert job.state == State.FAILED and job.error_code == E.PASSWORD_REQUIRED and not job.outputs
+    job = run("extract", ENC / name, "directory", password="not-the-password")
+    assert job.state == State.FAILED and job.error_code == E.WRONG_PASSWORD and not job.outputs
+    assert "not-the-password" not in str(job.summary())
+
+
+@pytest.mark.parametrize("name", ["rar5-psw.rar", "rar5-hpsw.rar"])
+def test_corrupted_encrypted_rar_fails_cleanly(rar, run, name, tmp_path):
+    """Damage inside the encrypted region: with the RIGHT password it must fail without output.
+    RAR cannot tell damage from a wrong key in encrypted data, so either error code is acceptable."""
+    data = bytearray((ENC / name).read_bytes())
+    for i in range(len(data) // 2, len(data) // 2 + 64):
+        data[i] ^= 0xFF
+    bad = tmp_path / name
+    bad.write_bytes(bytes(data))
+    job = run("extract", bad, "directory", password=PASSWORD)
+    assert job.state == State.FAILED and not job.outputs
+    assert job.error_code in (E.WRONG_PASSWORD, E.INPUT_CORRUPT), job.error_code
 
 
 # ------------------------------------------------------------------ malformed
