@@ -1,29 +1,37 @@
 OpenConvert 0.1.0: Source code availability
 ==========================================
 
-STATUS: DRAFT. Not yet legally reviewed. The download locations below do NOT exist yet,
-because nothing has been published. Before any public release they must be created and
-this notice finalised (see RELEASE_CHECKLIST.md).
+STATUS: DRAFT. Not yet legally reviewed. The download location and the contact address
+below are PLACEHOLDERS: nothing has been published yet. Before any public release they
+must be created and this notice finalised (see RELEASE_CHECKLIST.md).
 
 OpenConvert itself
   Licence: GNU Affero General Public License v3.0 or later (see OpenConvert-LICENSE-AGPL-3.0.txt).
   Source: the complete source of this release, including build scripts, will be published at
   the same place as the release binaries, tagged v0.1.0.
 
-FFmpeg (bundled in the desktop app at sidecar/_internal/engines/)
-  This app ships an FFmpeg 7.1 binary ("essentials" build by gyan.dev, distributed through the
-  imageio-ffmpeg 0.6.0 Python wheel). It was configured with --enable-gpl --enable-version3,
-  so the binary is licensed under the GNU GPL version 3 (see ffmpeg/FFmpeg-COPYING.GPLv3).
-  Its exact build configuration is in ffmpeg/BUILD-CONFIGURATION.txt.
-  The Corresponding Source (FFmpeg 7.1 and every statically linked library listed in that
-  configuration, with the build scripts used) will be offered from the same place as the
-  OpenConvert binaries, for as long as the binaries are offered and at least three years.
-  Until then: upstream FFmpeg source is at https://ffmpeg.org/releases/ and the build's
-  provenance is at https://www.gyan.dev/ffmpeg/builds/.
+FFmpeg (bundled in the desktop app as sidecar/_internal/engines/ffmpeg.exe)
+  This app ships an FFmpeg 7.1.5 binary built by the OpenConvert project from unmodified
+  upstream sources ("7.1.5-openconvert"). It is configured with --enable-gpl and linked with
+  x264 and x265, so the binary is licensed under the GNU GPL version 2 or later
+  (see ffmpeg/licenses/ffmpeg/COPYING.GPLv2). Its configuration, toolchain and SHA-256 are
+  in ffmpeg/BUILDINFO.txt.
+
+  Its complete Corresponding Source is the archive
+      openconvert-ffmpeg-7.1.5-win64-source.tar
+  It contains every upstream source archive used (FFmpeg, x264, x265, libvpx, libaom, LAME,
+  Opus, libogg, libvorbis, zlib, bzip2, xz), the exact build scripts, the build record and
+  the licence texts. Rebuilding it reproduces the shipped ffmpeg.exe byte for byte.
+  Its SHA-256 is published next to it.
+
+  It will be offered from the same place as the OpenConvert binaries, for as long as the
+  binaries are offered:
+      <SOURCE-DOWNLOAD-LOCATION: to be decided before release>
+  On request, we will also provide it for at least three years from the last distribution
+  of this binary, at no more than the cost of physically performing the distribution:
+      <PROJECT-CONTACT: to be created before release>
 
 Other bundled components
   Their licences and notices are in THIRD_PARTY_NOTICES.md and in the licenses/ folder.
   Components under MPL-2.0 (some Rust crates used by the Tauri runtime) are unmodified; their
   source is available from crates.io at the versions listed in the inventory.
-
-Questions: (contact address to be decided before release)
