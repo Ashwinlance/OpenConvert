@@ -5,6 +5,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import shutil
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -55,13 +56,22 @@ def create_app(settings: Settings | None = None, registry: Registry | None = Non
     data_dir = settings.data_dir
     (data_dir / "uploads").mkdir(parents=True, exist_ok=True)
     (data_dir / "scratch").mkdir(parents=True, exist_ok=True)
+    if settings.desktop:
+        # The desktop sidecar is the only process using this folder and no task has started yet:
+        # anything here is left over from a killed run (working copies of user files).
+        for leftover in (data_dir / "scratch").iterdir():
+            if leftover.is_dir():
+                shutil.rmtree(leftover, ignore_errors=True)
+            else:
+                leftover.unlink(missing_ok=True)
     store = open_store(data_dir, settings.database_url)
     policy = replace(Policy.from_env(), max_input_bytes=settings.max_upload_bytes)
     registry = registry or Registry.build()
     runner = Runner(registry, policy, scratch_root=data_dir / "scratch")
     workers = settings.workers or policy.concurrency
     pool = WorkerPool(store, runner, data_dir, settings.retention_s, workers)
-    janitor = Janitor(store, settings.janitor_interval_s)
+    janitor = Janitor(store, settings.janitor_interval_s, scratch_root=data_dir / "scratch",
+                      scratch_max_age_s=max(2 * policy.task_timeout_s, 6 * 3600))
     signer = Signer(load_secret(data_dir))
     upload_limit = RateLimiter(settings.uploads_per_minute)
     allowed_hosts = {h.strip().lower() for h in settings.allowed_hosts.split(",") if h.strip()}

@@ -174,8 +174,12 @@ class WorkerPool:
 class Janitor:
     """Deletes expired uploads/outputs and marks expired jobs. Privacy by default."""
 
-    def __init__(self, store: Store, interval_s: float):
+    def __init__(self, store: Store, interval_s: float, scratch_root: Path | None = None,
+                 scratch_max_age_s: float = 6 * 3600):
         self.store, self.interval_s = store, interval_s
+        # Per-job scratch folders are removed by the runner when a task ends; a killed process cannot
+        # do that, so orphans older than any possible live task are swept here.
+        self.scratch_root, self.scratch_max_age_s = scratch_root, scratch_max_age_s
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
 
@@ -217,7 +221,19 @@ class Janitor:
                 continue  # never expire work in flight
             self.store.update_job(j["id"], status="expired", options_json="{}")
             jobs += 1
-        return {"files": removed, "jobs": jobs, "requeued": requeued}
+        scratch = 0
+        if self.scratch_root is not None and self.scratch_root.is_dir():
+            for d in self.scratch_root.iterdir():
+                try:
+                    if now - d.stat().st_mtime > self.scratch_max_age_s:
+                        if d.is_dir():
+                            shutil.rmtree(d, ignore_errors=True)
+                        else:
+                            d.unlink(missing_ok=True)
+                        scratch += 1
+                except OSError:
+                    continue
+        return {"files": removed, "jobs": jobs, "requeued": requeued, "scratch": scratch}
 
 
 def display_name(raw: str) -> str:

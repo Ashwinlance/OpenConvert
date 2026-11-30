@@ -258,6 +258,28 @@ def test_janitor_purges_expired(client, png_rgba):
     assert not [p for p in (data / "outputs").rglob("*") if p.is_file()]
 
 
+def test_janitor_sweeps_orphaned_scratch(client):
+    """A killed process cannot run the runner's cleanup: orphaned per-job scratch folders (working
+    copies of user files) are removed once older than any live task could be."""
+    scratch = Path(client.app.state.settings.data_dir) / "scratch"
+    orphan = scratch / "oc-deadbeef-x"
+    (orphan / "in").mkdir(parents=True)
+    (orphan / "in" / "input.bin").write_bytes(b"user data")
+    assert client.app.state.janitor.sweep()["scratch"] == 0          # recent: may belong to a live task
+    assert orphan.exists()
+    assert client.app.state.janitor.sweep(now=time.time() + 7 * 3600)["scratch"] == 1
+    assert not orphan.exists()
+
+
+def test_desktop_startup_clears_leftover_scratch(tmp_path, registry):
+    left = tmp_path / "scratch" / "oc-deadbeef-y"
+    left.mkdir(parents=True)
+    (left / "copy-of-user-file").write_bytes(b"x")
+    settings = Settings(data_dir=tmp_path, desktop=True, auth_token="t" * 32, run_workers=False)
+    create_app(settings, registry)
+    assert not left.exists() and (tmp_path / "scratch").is_dir()
+
+
 def test_cancel_queued_job(tmp_path, registry, png_rgba):
     with make_client(tmp_path, registry) as c:
         c.app.state.pool.stop()  # no workers: job stays queued
