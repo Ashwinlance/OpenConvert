@@ -183,9 +183,14 @@ def ffmpeg_component() -> dict:
         if got != want:
             raise SystemExit(f"bundled FFmpeg {got} is not the binary described by {build / 'BUILDINFO.txt'} ({want})")
         shutil.copyfile(build / "BUILDINFO.txt", OUT / "ffmpeg" / "BUILDINFO.txt")
-        shutil.copytree(build / "licenses", OUT / "ffmpeg" / "licenses")
-        shipped = ["BUILD-CONFIGURATION.txt", "BUILDINFO.txt"] + sorted(
-            str(p.relative_to(OUT / "ffmpeg")).replace("\\", "/") for p in (OUT / "ffmpeg" / "licenses").rglob("*") if p.is_file())
+        # one flat folder, "<component>__<file>": keeps paths short (Windows 260-character limit in deep checkouts)
+        (OUT / "ffmpeg" / "licenses").mkdir()
+        shipped = ["BUILD-CONFIGURATION.txt", "BUILDINFO.txt"]
+        for p in sorted((build / "licenses").rglob("*")):
+            if p.is_file():
+                flat = p.relative_to(build / "licenses").as_posix().replace("toolchain-runtime/", "rt-").replace("/", "__")
+                shutil.copyfile(p, OUT / "ffmpeg" / "licenses" / flat)
+                shipped.append(f"licenses/{flat}")
         return {"ecosystem": "binary", "name": "FFmpeg (OpenConvert build)", "version": version,
                 "license": "GPL-2.0-or-later (--enable-gpl; x264/x265 GPL-2.0-or-later, LAME LGPL-2.0-or-later, "
                            "libvpx/libaom/Opus/Ogg/Vorbis BSD, zlib Zlib, bzip2, liblzma 0BSD)",
