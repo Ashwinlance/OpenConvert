@@ -26,6 +26,7 @@ import httpx
 from PIL import Image
 
 OURS = ("openconvert.exe", "openconvert-sidecar.exe")
+INSTALL_DIR: Path | None = None  # set in main(): processes are "ours" only if their image lives here
 failures = 0
 
 
@@ -40,8 +41,13 @@ def ps(cmd: str) -> str:
 
 
 def our_pids() -> list[int]:
-    out = ps("Get-Process -Name openconvert,openconvert-sidecar,ffmpeg* -ErrorAction SilentlyContinue | "
-             "ForEach-Object { $_.Id }")
+    """Processes whose executable lives inside the installed app folder: the shell, the sidecar, its
+    workers and the bundled FFmpeg. Matching by path (not by name) keeps other programs' ffmpeg.exe
+    out of the count: the M5 run-1 failure most likely counted processes this test never started."""
+    root = str(INSTALL_DIR).replace("'", "''")
+    out = ps("Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -and "
+             f"$_.ExecutablePath.StartsWith('{root}\\', [StringComparison]::OrdinalIgnoreCase) }} | "
+             "ForEach-Object { $_.ProcessId }")
     return [int(x) for x in out.split()]
 
 
@@ -98,6 +104,12 @@ def wait_gone(seconds: float, grace: float = 90) -> tuple[list[int], float | Non
 
 
 def main(exe: Path, data_dir: Path | None = None) -> int:
+    global INSTALL_DIR
+    INSTALL_DIR = exe.resolve().parent
+    already = our_pids()
+    if already:  # a precondition, not a product failure: the cleanup checks would be meaningless
+        print(f"[FAIL] precondition: OpenConvert is already running ({describe(already)}); close it and re-run")
+        return 2
     tmp = Path(tempfile.mkdtemp(prefix="ocdesk-"))
     hs = tmp / "handshake.json"
     app = launch(exe, hs)
