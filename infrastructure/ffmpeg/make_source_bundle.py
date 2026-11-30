@@ -100,7 +100,8 @@ def main() -> int:
             members[f"sources/{f}"] = data
             expected[f"sources/{f}"] = want
     for f in BUILD_FILES:
-        members[f"build/{f}"] = (HERE / f).read_bytes()
+        # text files: LF only, so the archive does not depend on how git checked them out
+        members[f"build/{f}"] = (HERE / f).read_bytes().replace(b"\r\n", b"\n")
     for p in sorted((a.build / "licenses").rglob("*")):
         if p.is_file():
             members["licenses/" + p.relative_to(a.build / "licenses").as_posix()] = p.read_bytes()
