@@ -1,0 +1,6 @@
+Crate: webview2-com-sys-0.39.1
+Declared licence (Cargo.toml): MIT
+Licence text source: https://github.com/wravery/webview2-rs/blob/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE (crate published from commit edc2caf886175ccaebe86078c9cfe1ae2a187328, path crates/bindings)
+SHA-256 of this text: \0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73
+Why it is here: the published crate package contains no licence file; the text comes from the upstream repository at the exact commit recorded in the crate's .cargo_vcs_info.json (or, for MPL-2.0, the canonical licence named in every source file header).
+Retrieved: 2026-11-30

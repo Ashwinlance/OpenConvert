@@ -30,12 +30,43 @@ def sh(cmd: list[str], cwd: Path | None = None, env: dict | None = None) -> None
     subprocess.run(cmd, cwd=cwd, env={**os.environ, **(env or {})}, check=True, shell=(os.name == "nt" and cmd[0] in ("npm", "npx")))
 
 
+def ffmpeg_dir() -> Path:
+    return Path(os.environ.get("OC_FFMPEG_DIR", ROOT / "build" / "ffmpeg-win64"))
+
+
+def bundled_ffmpeg() -> str:
+    """The FFmpeg binary to bundle.
+
+    Default: our reproducible source build (infrastructure/ffmpeg), whose complete Corresponding
+    Source we can publish. Its SHA-256 must match the BUILDINFO.txt written by that build.
+    OC_FFMPEG_SOURCE=imageio bundles the third-party imageio-ffmpeg/gyan.dev binary instead: for
+    development only, because its Corresponding Source is not available
+    (docs/release/FFMPEG_SOURCE_DISTRIBUTION.md).
+    """
+    if os.environ.get("OC_FFMPEG_SOURCE", "selfbuilt") == "imageio":
+        import imageio_ffmpeg
+        print("WARNING: bundling the third-party imageio-ffmpeg binary: NOT for distribution "
+              "(Corresponding Source unavailable)", flush=True)
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    import hashlib
+    exe = ffmpeg_dir() / "ffmpeg.exe"
+    info = ffmpeg_dir() / "BUILDINFO.txt"
+    if not (exe.exists() and info.exists()):
+        raise SystemExit(f"{exe} not found: build it first (infrastructure/ffmpeg/README.md), "
+                         "or set OC_FFMPEG_SOURCE=imageio for a development build")
+    want = next(line.split(":", 1)[1].strip() for line in info.read_text(encoding="utf-8").splitlines()
+                if line.startswith("ffmpeg.exe sha256:"))
+    got = hashlib.sha256(exe.read_bytes()).hexdigest()
+    if got != want:
+        raise SystemExit(f"{exe} does not match its BUILDINFO.txt ({got} != {want})")
+    return str(exe)
+
+
 def build_sidecar() -> Path:
     web = ROOT / "apps" / "web" / "dist"
     if not (web / "index.html").exists():
         sh(["npm", "run", "build"], cwd=ROOT / "apps" / "web")
-    import imageio_ffmpeg  # pinned dev FFmpeg (7.1); distributions may substitute their own build
-    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    ffmpeg = bundled_ffmpeg()
     src = WORK / "sidecar-src"
     shutil.rmtree(src, ignore_errors=True)
     shutil.copytree(DESKTOP / "sidecar", src)

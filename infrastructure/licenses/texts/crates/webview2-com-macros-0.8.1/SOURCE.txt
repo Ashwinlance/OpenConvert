@@ -1,0 +1,6 @@
+Crate: webview2-com-macros-0.8.1
+Declared licence (Cargo.toml): MIT
+Licence text source: https://github.com/wravery/webview2-rs/blob/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE (crate published from commit dffa41a8a46d3f5565eefbff2de57d38d399f158, path crates/callback-macros)
+SHA-256 of this text: \0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73
+Why it is here: the published crate package contains no licence file; the text comes from the upstream repository at the exact commit recorded in the crate's .cargo_vcs_info.json (or, for MPL-2.0, the canonical licence named in every source file header).
+Retrieved: 2026-11-30

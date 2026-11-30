@@ -1,0 +1,6 @@
+Component: Microsoft Edge WebView2 SDK loader 1.0.3800.47 (WebView2LoaderStatic.lib, statically linked into openconvert.exe through the webview2-com-sys 0.39.1 crate on the x86_64-pc-windows-msvc target)
+Licence text source: LICENSE.txt and NOTICE.txt from the NuGet package Microsoft.Web.WebView2 1.0.3800.47 (https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3800.47/microsoft.web.webview2.1.0.3800.47.nupkg)
+Verification: the crate's x64/WebView2LoaderStatic.lib and x64/WebView2Loader.dll are byte-identical to build/native/x64/ in that package; WebView2Loader.dll carries a valid Microsoft Authenticode signature, version 1.0.3800.47.
+SHA-256 LICENSE.txt: \0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55
+SHA-256 NOTICE.txt: \106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90
+Retrieved: 2026-11-30

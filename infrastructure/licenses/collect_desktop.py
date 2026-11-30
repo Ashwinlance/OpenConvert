@@ -102,11 +102,40 @@ def rust_components() -> list[dict]:
             continue
         pkg_dir = Path(p["manifest_path"]).parent
         files = [f for f in pkg_dir.iterdir() if f.is_file() and LICENSE_NAMES.match(f.name)]
+        origin = "crate package"
+        if not files:
+            # The published crate has no licence file: use the text taken from the upstream repository
+            # at the exact published commit, stored with its provenance (SOURCE.txt) in the repo.
+            supplied = TEXTS / "crates" / f"{p['name']}-{p['version']}"
+            files = sorted(supplied.iterdir()) if supplied.is_dir() else []
+            origin = "upstream repository text (see SOURCE.txt)" if files else "none"
         shipped = copy_license_files(files, OUT / "rust" / f"{p['name']}-{p['version']}")
         out.append({"ecosystem": "rust", "name": p["name"], "version": p["version"],
                     "license": p.get("license") or ("see " + p["license_file"] if p.get("license_file") else "UNKNOWN"),
-                    "license_files": shipped, "source": p.get("repository") or ""})
+                    "license_files": shipped, "license_origin": origin, "source": p.get("repository") or ""})
     return out
+
+
+def webview2_sdk_component(rust: list[dict]) -> list[dict]:
+    """Microsoft's WebView2 loader is statically linked (WebView2LoaderStatic.lib via webview2-com-sys, MSVC target)."""
+    sys_crate = next((c for c in rust if c["name"] == "webview2-com-sys"), None)
+    if sys_crate is None:
+        return []
+    texts = sorted(TEXTS.glob("webview2-sdk-*"))
+    sdk = texts[-1].name.removeprefix("webview2-sdk-") if texts else "UNKNOWN"
+    registry = Path.home() / ".cargo" / "registry" / "src"
+    loader = next(registry.glob(f"*/webview2-com-sys-{sys_crate['version']}/x64/WebView2Loader.dll"), None)
+    if loader is not None and os.name == "nt":  # the DLL shipped beside the static library carries the SDK version
+        found = subprocess.run(["powershell", "-NoProfile", "-Command", f"(Get-Item '{loader}').VersionInfo.FileVersion"],
+                               capture_output=True, text=True).stdout.strip()
+        if found and found != sdk:
+            raise SystemExit(f"webview2-com-sys {sys_crate['version']} bundles WebView2 SDK {found}, but licence texts are for {sdk}")
+    files = copy_license_files([f for t in texts[-1:] for f in sorted(t.iterdir())], OUT / "microsoft" / f"webview2-sdk-{sdk}")
+    return [{"ecosystem": "binary", "name": "Microsoft Edge WebView2 SDK loader (WebView2LoaderStatic.lib)", "version": sdk,
+             "license": "BSD-3-Clause-style Microsoft licence (LICENSE.txt) + NOTICE.txt", "license_files": files,
+             "license_origin": "NuGet package Microsoft.Web.WebView2 (see SOURCE.txt)",
+             "source": "https://www.nuget.org/packages/Microsoft.Web.WebView2/",
+             "notes": f"statically linked into openconvert.exe through webview2-com-sys {sys_crate['version']}"}]
 
 
 # ------------------------------------------------------------------ JavaScript (web UI bundle)
@@ -134,22 +163,48 @@ def js_components() -> list[dict]:
 
 
 # ------------------------------------------------------------------ binaries
-def binary_components() -> list[dict]:
+def ffmpeg_component() -> dict:
+    import hashlib
     exe = next((WORK / "sidecar-dist" / "openconvert-sidecar" / "_internal" / "engines").glob("ffmpeg*"))
     banner = subprocess.run([str(exe), "-hide_banner", "-version"], capture_output=True, text=True, encoding="utf-8").stdout
     version = re.search(r"ffmpeg version (\S+)", banner).group(1)
     config = re.search(r"configuration: (.*)", banner).group(1)
+    libs = sorted(set(re.findall(r"--enable-(lib\w+|zlib|bzlib|lzma)", config)))
     (OUT / "ffmpeg").mkdir(parents=True, exist_ok=True)
     (OUT / "ffmpeg" / "BUILD-CONFIGURATION.txt").write_text(banner, encoding="utf-8")
+    if version.endswith("-openconvert"):
+        # Our reproducible build (infrastructure/ffmpeg): ship its BUILDINFO and every licence text it
+        # collected from the unmodified sources; refuse to continue if the bundled binary is not the
+        # one that BUILDINFO describes (binary/source correspondence).
+        build = Path(os.environ.get("OC_FFMPEG_DIR", ROOT / "build" / "ffmpeg-win64"))
+        info = (build / "BUILDINFO.txt").read_text(encoding="utf-8")
+        want = re.search(r"ffmpeg\.exe sha256: (\w+)", info).group(1)
+        got = hashlib.sha256(exe.read_bytes()).hexdigest()
+        if got != want:
+            raise SystemExit(f"bundled FFmpeg {got} is not the binary described by {build / 'BUILDINFO.txt'} ({want})")
+        shutil.copyfile(build / "BUILDINFO.txt", OUT / "ffmpeg" / "BUILDINFO.txt")
+        shutil.copytree(build / "licenses", OUT / "ffmpeg" / "licenses")
+        shipped = ["BUILD-CONFIGURATION.txt", "BUILDINFO.txt"] + sorted(
+            str(p.relative_to(OUT / "ffmpeg")).replace("\\", "/") for p in (OUT / "ffmpeg" / "licenses").rglob("*") if p.is_file())
+        return {"ecosystem": "binary", "name": "FFmpeg (OpenConvert build)", "version": version,
+                "license": "GPL-2.0-or-later (--enable-gpl; x264/x265 GPL-2.0-or-later, LAME LGPL-2.0-or-later, "
+                           "libvpx/libaom/Opus/Ogg/Vorbis BSD, zlib Zlib, bzip2, liblzma 0BSD)",
+                "license_files": shipped, "license_origin": "unmodified upstream sources (infrastructure/ffmpeg/sources.lock.json)",
+                "source": "Corresponding Source: openconvert-ffmpeg-<version>-win64-source.tar "
+                          "(docs/release/FFMPEG_SOURCE_DISTRIBUTION.md)",
+                "sha256": got, "notes": "statically linked: " + ", ".join(libs)}
     ff_files = copy_license_files([TEXTS / "FFmpeg-COPYING.GPLv3", TEXTS / "FFmpeg-LICENSE.md"], OUT / "ffmpeg")
+    return {"ecosystem": "binary", "name": "FFmpeg (third-party gyan.dev build, NOT for distribution)", "version": version,
+            "license": "GPL-3.0-or-later (build uses --enable-gpl --enable-version3)",
+            "license_files": ["BUILD-CONFIGURATION.txt", *ff_files],
+            "source": "Corresponding Source NOT available (docs/release/FFMPEG_SOURCE_DISTRIBUTION.md)",
+            "notes": "statically linked third-party libraries: " + ", ".join(libs)}
+
+
+def binary_components() -> list[dict]:
     nsis_files = copy_license_files([TEXTS / "NSIS-COPYING.txt"], OUT / "nsis")
-    libs = sorted(set(re.findall(r"--enable-(lib\w+)", config)))
     return [
-        {"ecosystem": "binary", "name": "FFmpeg", "version": version,
-         "license": "GPL-3.0-or-later (build uses --enable-gpl --enable-version3)",
-         "license_files": ["BUILD-CONFIGURATION.txt", *ff_files],
-         "source": "https://ffmpeg.org/releases/ (7.1) + https://www.gyan.dev/ffmpeg/builds/ (build scripts/sources)",
-         "notes": "statically linked third-party libraries: " + ", ".join(libs)},
+        ffmpeg_component(),
         {"ecosystem": "binary", "name": "NSIS (installer stub) + nsis_tauri_utils", "version": "3.08 / 0.4.1",
          "license": "zlib/libpng and others per NSIS COPYING (NSIS); MIT OR Apache-2.0 (nsis_tauri_utils)",
          "license_files": nsis_files,
@@ -160,23 +215,33 @@ def binary_components() -> list[dict]:
 def main() -> None:
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
-    comps = binary_components() + python_components() + rust_components() + js_components()
+    rust = rust_components()
+    comps = binary_components() + webview2_sdk_component(rust) + python_components() + rust + js_components()
     shutil.copyfile(ROOT / "LICENSE", OUT / "OpenConvert-LICENSE-AGPL-3.0.txt")
     for name in ("THIRD_PARTY_NOTICES.md", "SOURCE-OFFER.txt"):
         shutil.copyfile(ROOT / name, OUT / name)
     INV.mkdir(parents=True, exist_ok=True)
     (INV / "desktop-components.json").write_text(json.dumps(comps, indent=1), encoding="utf-8")
-    rows = [f"| {c['ecosystem']} | {c['name']} | {c['version']} | {c['license']} | {len(c['license_files'])} |" for c in comps]
+    rows = [f"| {c['ecosystem']} | {c['name']} | {c['version']} | {c['license']} | {len(c['license_files'])} | "
+            f"{c.get('license_origin', 'package')} |" for c in comps]
     unknown = [c for c in comps if c["license"] in ("UNKNOWN", "") or not c["license_files"]]
+    # Dual/multi-licensed crates: we never pick one alternative; every licence file in the package is shipped.
+    multi = [c for c in comps if c["ecosystem"] == "rust" and re.search(r" OR |/", c["license"])]
     (INV / "desktop-components.md").write_text(
         "# Desktop build: component inventory (generated)\n\n"
         "Generated by `infrastructure/licenses/collect_desktop.py` from the actual build. Licence files are shipped in the "
         "installer under `licenses/`.\n\n"
-        f"Components: {len(comps)}. Needing manual review (unknown licence, or no licence file found in the package): {len(unknown)}.\n\n"
-        "| Ecosystem | Component | Version | Declared licence | Licence files shipped |\n|---|---|---|---|---|\n"
+        f"Components: {len(comps)}. Needing manual review (unknown licence, or no licence file found): {len(unknown)}.\n\n"
+        "| Ecosystem | Component | Version | Declared licence | Licence files shipped | Licence text origin |\n"
+        "|---|---|---|---|---|---|\n"
         + "\n".join(rows) + "\n\n## Needs manual review\n\n"
         + ("\n".join(f"- {c['ecosystem']} {c['name']} {c['version']}: licence `{c['license']}`, files: {c['license_files'] or 'none found'}"
-                     for c in unknown) or "- none") + "\n", encoding="utf-8")
+                     for c in unknown) or "- none")
+        + f"\n\n## Dual- or multi-licensed crates ({len(multi)})\n\n"
+        "No alternative is selected: every licence file the crate package contains is shipped.\n\n"
+        "| Crate | Version | Licence expression | Files shipped |\n|---|---|---|---|\n"
+        + "\n".join(f"| {c['name']} | {c['version']} | {c['license']} | {', '.join(c['license_files'])} |" for c in multi)
+        + "\n", encoding="utf-8")
     from collections import Counter
     print(f"{len(comps)} components; by ecosystem: {dict(Counter(c['ecosystem'] for c in comps))}; review needed: {len(unknown)}")
     print("licences:", Counter(c["license"] for c in comps).most_common(12))

@@ -1,0 +1,6 @@
+Crate: alloc-stdlib-0.3.0
+Declared licence (Cargo.toml): BSD-3-Clause
+Licence text source: https://github.com/dropbox/rust-alloc-no-stdlib/blob/0a81fd6928ea3b33c8cd484aa4575d50ffb98012/LICENSE (crate published from commit 0a81fd6928ea3b33c8cd484aa4575d50ffb98012, path alloc-stdlib)
+SHA-256 of this text: \c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae
+Why it is here: the published crate package contains no licence file; the text comes from the upstream repository at the exact commit recorded in the crate's .cargo_vcs_info.json (or, for MPL-2.0, the canonical licence named in every source file header).
+Retrieved: 2026-11-30
