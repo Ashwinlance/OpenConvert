@@ -1,11 +1,21 @@
 name: ci
 
+# Toolchains are pinned to the versions verified locally in M5; every action is pinned to a commit
+# SHA (the tag is in the comment). No secrets are used anywhere in this workflow. Test reports are
+# kept as artifacts. Manual, platform-specific checks that CI cannot do are listed in
+# docs/release/CI_VERIFICATION_REPORT.md.
 on:
   push:
   pull_request:
 
 permissions:
   contents: read
+
+env:
+  PYTHON_VERSION: "3.12.1"
+  NODE_VERSION: "24.20.0"
+  RUST_VERSION: "1.100.0"
+  PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
 
 jobs:
   python:
@@ -16,24 +26,60 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-2022, macos-14]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
-      - name: Install core + server + test deps (pinned FFmpeg 7.1 via imageio-ffmpeg wheel)
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install core + server + pinned test deps (FFmpeg 7.1 via imageio-ffmpeg wheel)
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e "packages/core[test,dev-ffmpeg]" -e apps/server httpx==0.28.1 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+          python -m pip install -e "packages/core[test,dev-ffmpeg]" -e apps/server ${{ env.PY_TEST_DEPS }}
       - name: Lint (includes shell-invocation bans)
         run: ruff check packages apps/server tests spikes infrastructure apps/desktop/build.py apps/desktop/sidecar
       - name: Engines available
         run: openconvert engines
       - name: Tests
         # Gate = measured level without the heavy engines (77% on Windows, M5). Their adapters are
-        # exercised in the docker job, where every engine is installed. -rs lists every skip reason.
-        run: python -m pytest -q -rs --cov=openconvert --cov=openconvert_server --cov-report=term --cov-fail-under=75
+        # exercised in the docker job, where every engine is installed. -rs lists every skip reason;
+        # skipped tests are reported as skipped, never as passed.
+        run: >
+          python -m pytest -q -rs --cov=openconvert --cov=openconvert_server --cov-report=term
+          --cov-report=xml:reports/coverage.xml --junitxml=reports/pytest.xml --cov-fail-under=75
       - name: Engine verification spike
         run: python spikes/engine_verification.py ${{ runner.temp }}/spike
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reports-python-${{ matrix.os }}
+          path: reports/
+
+  postgres:
+    name: PostgreSQL store (isolated throwaway database)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17.2-alpine
+        env:
+          POSTGRES_USER: oc
+          POSTGRES_PASSWORD: ci-throwaway   # ephemeral service container, not a secret
+          POSTGRES_DB: oc_ci
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U oc" --health-interval 2s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: python -m pip install -e "packages/core[test,dev-ffmpeg]" -e "apps/server" "psycopg[binary]==3.2.3" ${{ env.PY_TEST_DEPS }}
+      - name: Multi-worker tests (each test uses its own throwaway schema)
+        env:
+          OPENCONVERT_TEST_PG_URL: postgresql://oc:ci-throwaway@127.0.0.1:5432/oc_ci
+        run: python -m pytest -q -rs tests/server/test_multiworker.py --junitxml=reports/postgres.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reports-postgres
+          path: reports/
 
   web:
     name: web UI + end-to-end
@@ -42,13 +88,13 @@ jobs:
       run:
         working-directory: apps/web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v4
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
       - name: Install server for e2e
@@ -58,29 +104,35 @@ jobs:
       - name: Type-check + build
         run: npm run build
       - name: Unit tests (Vitest)
-        run: npm test
-      - name: End-to-end (Playwright, real server + engines)
+        run: npx vitest run --reporter=default --reporter=junit --outputFile=reports/vitest.xml
+      - name: End-to-end (Playwright 1.49.1 from package-lock, real server + engines)
         run: |
           npx playwright install --with-deps chromium
-          npm run e2e
-      - uses: actions/upload-artifact@v4
-        if: failure()
+          npx playwright test --reporter=list,junit,html
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: reports/playwright.xml
+          PLAYWRIGHT_HTML_OPEN: never
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
         with:
-          name: playwright-traces
-          path: apps/web/test-results
+          name: reports-web
+          path: |
+            apps/web/reports/
+            apps/web/playwright-report/
+            apps/web/test-results/
 
   docker:
     name: self-host image (all engines) + compose smoke test
     runs-on: ubuntu-24.04
     needs: [web]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v4
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
       - name: Build web UI
@@ -92,8 +144,10 @@ jobs:
         run: |
           docker build --build-context wheels=build/wheels -f infrastructure/docker/Dockerfile --target runtime -t openconvert:dev .
           docker build --build-context wheels=build/wheels -f infrastructure/docker/Dockerfile --target test -t openconvert:test .
-      - name: Full test suite inside the image (every engine present)
-        run: docker run --rm openconvert:test python -m pytest -q -rs -p no:cacheprovider
+      - name: Full test suite inside the image (every engine present; RAR skips without non-free 7zip-rar)
+        run: |
+          mkdir -p reports && chmod 777 reports
+          docker run --rm -v "$PWD/reports:/reports" openconvert:test python -m pytest -q -rs -p no:cacheprovider --junitxml=/reports/container.xml
       - name: Compose stack on PostgreSQL with 3 workers + smoke test
         run: |
           python -m pip install httpx pillow
@@ -101,6 +155,7 @@ jobs:
           docker compose -f compose.yaml -f compose.postgres.yaml up -d --no-build --scale worker=3 --wait
           python infrastructure/compose/smoke_test.py http://127.0.0.1:8765
           PW=$(sed -n 's/^OPENCONVERT_PG_PASSWORD=//p' .env)
+          echo "::add-mask::$PW"
           docker run --rm --network openconvert_backend -e OPENCONVERT_TEST_PG_URL="postgresql://openconvert:${PW}@postgres:5432/openconvert" openconvert:test python -m pytest -q tests/server/test_multiworker.py
       - name: Worker isolation probe
         run: |
@@ -108,26 +163,66 @@ jobs:
           docker compose exec -T worker sh -c "touch /usr/local/x" && exit 1 || echo "rootfs read-only"
       - if: always()
         run: docker compose -f compose.yaml -f compose.postgres.yaml down -v
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reports-docker
+          path: reports/
+
+  ffmpeg-win64:
+    name: FFmpeg for Windows from source (reproducible) + Corresponding Source
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Fetch and verify the pinned sources
+        run: python infrastructure/ffmpeg/fetch_sources.py --dest build/ffmpeg-sources
+      - name: Build (pinned Debian snapshot toolchain)
+        run: >
+          docker build --build-context sources=build/ffmpeg-sources -f infrastructure/ffmpeg/Dockerfile
+          --output type=local,dest=build/ffmpeg-win64 infrastructure/ffmpeg
+      - name: Reproducibility - must match the binary recorded in the repository
+        run: |
+          cat build/ffmpeg-win64/BUILDINFO.txt
+          echo "$(cut -d' ' -f1 infrastructure/ffmpeg/ffmpeg.exe.sha256)  build/ffmpeg-win64/ffmpeg.exe" | sha256sum -c -
+      - name: Corresponding Source archive
+        run: python infrastructure/ffmpeg/make_source_bundle.py --sources build/ffmpeg-sources --build build/ffmpeg-win64 --out dist/source
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ffmpeg-win64
+          path: build/ffmpeg-win64/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ffmpeg-corresponding-source
+          path: dist/source/
 
   desktop-windows:
     name: desktop app (Windows installer)
     runs-on: windows-2022
-    needs: [web]
+    needs: [web, ffmpeg-win64]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v4
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"
-      - uses: dtolnay/rust-toolchain@stable
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ffmpeg-win64
+          path: build/ffmpeg-win64
       - name: Install build deps
-        run: python -m pip install -e "packages/core[dev-ffmpeg]" -e apps/server pyinstaller==6.22.2 httpx pillow
+        run: python -m pip install -e "packages/core[dev-ffmpeg]" -e apps/server pyinstaller==6.22.2 httpx==0.28.1 pillow
       - name: Build UI
         working-directory: apps/web
         run: npm ci && npm run build
-      - name: Build desktop installer
+      - name: Build desktop installer (bundles build/ffmpeg-win64, verified against its BUILDINFO)
         env:
           OC_GITHUB_MIRROR: "0"
         run: |
@@ -138,12 +233,21 @@ jobs:
         run: |
           $env:CARGO_TARGET_DIR = "$env:TEMP\ocd\target"
           cd "$env:TEMP\ocd\app\src-tauri"; cargo test --bin openconvert
-      - name: Install and check the installed app
+      - name: Install, check and uninstall the installed app (per-user, ephemeral runner)
         shell: pwsh
         run: |
-          Start-Process -FilePath (Get-ChildItem dist/desktop/*-setup.exe).FullName -ArgumentList "/S" -Wait
-          python tests/desktop/desktop_check.py "$env:LOCALAPPDATA\OpenConvert\openconvert.exe"
-      - uses: actions/upload-artifact@v4
+          $out = "$env:RUNNER_TEMP\install-check"
+          $setup = (Get-ChildItem dist/desktop/*-setup.exe).FullName
+          powershell -ExecutionPolicy Bypass -File tests/desktop/normal_install_check.ps1 -Stage install -Installer $setup -Out $out
+          powershell -ExecutionPolicy Bypass -File tests/desktop/normal_install_check.ps1 -Stage check -Out $out -Repo $PWD
+          powershell -ExecutionPolicy Bypass -File tests/desktop/normal_install_check.ps1 -Stage uninstall -Out $out
+          Get-Content "$out\results.md"
+          foreach ($s in "install", "check", "uninstall") { if ((Get-Content "$out\$s.done") -ne "0") { throw "stage $s failed" } }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
         with:
           name: openconvert-windows-installer
-          path: dist/desktop/*.exe
+          path: |
+            dist/desktop/*.exe
+            build/licenses/
+            ${{ runner.temp }}/install-check/
