@@ -50,11 +50,20 @@ switch ($Stage) {
     Check "silent per-user install exits 0" ($p.ExitCode -eq 0) ("exit {0}, {1:N1}s, no elevation requested" -f $p.ExitCode, ((Get-Date) - $t).TotalSeconds)
     Check "app installed in %LOCALAPPDATA%\OpenConvert" (Test-Path (Join-Path $installDir "openconvert.exe"))
     Check "sidecar present" (Test-Path (Join-Path $installDir "sidecar\openconvert-sidecar.exe"))
-    Check "licences shipped (THIRD_PARTY_NOTICES, SOURCE-OFFER, AGPL, FFmpeg GPLv3)" (
-      (Test-Path (Join-Path $installDir "licenses\THIRD_PARTY_NOTICES.md")) -and
-      (Test-Path (Join-Path $installDir "licenses\SOURCE-OFFER.txt")) -and
-      (Test-Path (Join-Path $installDir "licenses\OpenConvert-LICENSE-AGPL-3.0.txt")) -and
-      (Test-Path (Join-Path $installDir "licenses\ffmpeg\FFmpeg-COPYING.GPLv3")))
+    $lic = Join-Path $installDir "licenses"
+    Check "licences shipped (notices, source offer, AGPL, FFmpeg GPLv2 + BUILDINFO, WebView2 SDK, crate texts)" (
+      (Test-Path (Join-Path $lic "THIRD_PARTY_NOTICES.md")) -and
+      (Test-Path (Join-Path $lic "SOURCE-OFFER.txt")) -and
+      (Test-Path (Join-Path $lic "OpenConvert-LICENSE-AGPL-3.0.txt")) -and
+      (Test-Path (Join-Path $lic "ffmpeg\licenses\ffmpeg__COPYING.GPLv2")) -and
+      (Test-Path (Join-Path $lic "ffmpeg\BUILDINFO.txt")) -and
+      ((Get-ChildItem (Join-Path $lic "microsoft") -Recurse -Filter LICENSE.txt -ErrorAction SilentlyContinue).Count -ge 1) -and
+      (Test-Path (Join-Path $lic "rust\webview2-com-macros-0.8.1\SOURCE.txt")))
+    # binary/source correspondence after installation: the installed FFmpeg is the one BUILDINFO describes
+    $ff = Join-Path $installDir "sidecar\_internal\engines\ffmpeg.exe"
+    $want = ((Get-Content (Join-Path $lic "ffmpeg\BUILDINFO.txt") | Select-String "ffmpeg.exe sha256:") -split ": ")[1]
+    $got = if (Test-Path $ff) { (Get-FileHash $ff -Algorithm SHA256).Hash.ToLower() } else { "missing" }
+    Check "installed FFmpeg matches its BUILDINFO" ($got -eq $want) $got
     $licCount = @(Get-ChildItem (Join-Path $installDir "licenses") -Recurse -File -ErrorAction SilentlyContinue).Count
     Note "| licence files installed | info | $licCount |"
     Check "Start-menu shortcut created" (Test-Path $shortcut)
