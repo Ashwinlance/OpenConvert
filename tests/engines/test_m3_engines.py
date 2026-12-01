@@ -288,8 +288,10 @@ def _7z(info, *args, cwd):
 @pytest.fixture()
 def sevenzip(registry):
     info = need(registry, "7zip")
-    import shutil
-    info.features["exe"] = shutil.which("7z") or shutil.which("7zz")
+    # Same lookup as the engine (OPENCONVERT_7Z, PATH, Program Files): a 7-Zip that is not on PATH
+    # (e.g. official Windows 7-Zip via OPENCONVERT_7Z) must be found by the test helpers too.
+    from openconvert.engines.cli import find_exe
+    info.features["exe"] = find_exe("OPENCONVERT_7Z", ("7z", "7zz", "7za"), (r"%ProgramFiles%\7-Zip\7z.exe",))
     return info
 
 
