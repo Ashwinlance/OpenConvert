@@ -77,7 +77,7 @@ It becomes **READY** only after counsel confirms items 1 and 3 and the founder a
   - `docs/release/inventory/desktop-components.{json,md}` (regenerated: 275 components, 0 need review).
 
 ## 5. Commits created (local only)
-`c656982`, `942e94b`, `6103526`, `644bf09`, `e2fce67`, `41e029d`, `d32c56c`, `b6330c0`, `0b3d473`, `cd69f41`, `b2841ab`, `d7f3ff5`, `2223c6e`, plus the final documentation commit that adds this report. Note: the message of `d7f3ff5` also announces the `.sha256` line-ending fix, but that change only landed in `2223c6e`. Both messages say so.
+`c656982`, `942e94b`, `6103526`, `644bf09`, `e2fce67`, `41e029d`, `d32c56c`, `b6330c0`, `0b3d473`, `cd69f41`, `b2841ab`, `d7f3ff5`, `2223c6e`, `23bdbf5` (soak test, updated install check), `4ddec1f` (this report and the release documents), and a one-line correction of this list. Note: the message of `d7f3ff5` also announces the `.sha256` line-ending fix, but that change only landed in `2223c6e`. Both messages say so.
 
 ## 6. All test results
 | # | Test | Environment | Result |
