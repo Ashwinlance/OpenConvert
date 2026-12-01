@@ -59,6 +59,7 @@
 - ~~KI-015~~ **Resolved (M5):** the offline run with outbound firewall rules for both executables passed. The rules were removed and the removal verified.
 
 ## Known issues added in M5
+- KI-016 macOS: the sandbox cannot cap engine memory (no `RLIMIT_AS` enforcement). Found by the first hosted CI run on macOS; see KNOWN-LIMITATIONS.md.
 - ~~M5-SEC-01~~ Navigation-lock prefix bypass. **Fixed** (`07847eb`). The installer was rebuilt (`0c555869…`) and re-verified.
 - M5-SEC-03 The uninstaller keeps `%LOCALAPPDATA%\org.openconvert.desktop`, including recent working copies of user files. This is documented.
 - M5-DESK-01 In 1 of 6 installed-app check runs, processes exited more than 15 s after close. The cause is unexplained.

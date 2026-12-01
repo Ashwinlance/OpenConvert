@@ -197,6 +197,10 @@ def test_sandbox_kills_grandchildren(tmp_path):
     assert not Path(marker).exists(), "child process outlived the sandbox"
 
 
+@pytest.mark.xfail(sys.platform == "darwin", strict=True,
+                   reason="KNOWN LIMITATION KI-016: macOS does not enforce RLIMIT_AS, so the sandbox cannot cap engine "
+                          "memory there (first seen in hosted CI run 46668223464). Strict: if macOS ever enforces it, "
+                          "this XFAIL turns into a failure and the limitation entry must be updated.")
 def test_sandbox_memory_limit(tmp_path):
     res = sandbox_run([PY, "-c", "x = bytearray(1500 * 1024 * 1024); print('allocated')"],
                       cwd=tmp_path, limits=Limits(timeout_s=60, memory_mb=256))
