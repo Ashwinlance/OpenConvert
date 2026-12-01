@@ -1,0 +1,11 @@
+ffmpeg.exe: TimeDateStamp 1796047494 -> 0, CheckSum 0x02be9bfe
+ffmpeg.exe: TimeDateStamp 1796048535 -> 0, CheckSum 0x02be9bfe
+build 1 (toolchain cached), raw: c521ab2d922c273881ceba5874f4fe506991b2746b3b06363decd6ca031b4153
+build 2 (--no-cache), raw:     d5a12a461d9c5e6b8c59e565fe3e652b3ec92282c3879532b59119251c8f530d
+raw builds 1 vs 2: 4 differing bytes at offsets 136,137 (PE TimeDateStamp) and 216,217 (PE CheckSum)
+builds 1 and 2 after pe_normalize.py: 51184335c6987c899a4b69491d9d01a90d13358e00e18cb916ffbfcc16f03ab2 (both)
+build 3 (normalisation inside the build): 51184335c6987c899a4b69491d9d01a90d13358e00e18cb916ffbfcc16f03ab2
+build 4 (from source archive b9b30b96..., --no-cache, per its README): 51184335c6987c899a4b69491d9d01a90d13358e00e18cb916ffbfcc16f03ab2
+Windows MapFileAndCheckSumW on the normalised binary: header 0x02be9bfe == computed 0x02be9bfe
+final source archive: openconvert-ffmpeg-7.1.5-win64-source.tar sha256 30265b7409928cdd1def409e6b03bc6548ccb665721e1cfdbb8c2f5054719182 (two generations identical; differs from b9b30b96 only in build/README.md and build/make_source_bundle.py)
+build 5 (from FINAL source archive 9e9ac5849ed191a85d43d78095ac5f1e4c02efbb228a3fc712c0159332bf51bc, --no-cache, per its README, 2026-12-01): TimeDateStamp 1796113152 -> 0, CheckSum 0x02be9bfe; ffmpeg.exe 51184335c6987c899a4b69491d9d01a90d13358e00e18cb916ffbfcc16f03ab2 == expected

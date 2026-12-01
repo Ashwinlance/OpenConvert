@@ -6,6 +6,24 @@ All notable changes are recorded in this file. The format follows Keep a Changel
 
 Planned as **0.1.0**. Not released: see `RELEASE_CHECKLIST.md` and `docs/release/M5-RELEASE-READINESS-REPORT.md`.
 
+### M5 final closure (2026-12-01)
+#### Changed
+- **The desktop app bundles OpenConvert's own FFmpeg 7.1.5** (GPL-2.0-or-later).
+  - It is built reproducibly from 12 pinned, verified, unmodified upstream sources (`infrastructure/ffmpeg`).
+  - Its Corresponding Source archive is created, self-verified and rebuilds the binary byte for byte.
+  - It replaces the third-party gyan.dev build, whose complete source could not be obtained.
+  - It has the same codecs offered by the app, no network protocols and no hardware encoders. The installer is 35.8 MB, down from 45.4 MB.
+- CI: toolchains and actions pinned (SHA); JUnit/coverage reports kept; new PostgreSQL and FFmpeg-from-source jobs; the Windows job runs install/check/uninstall.
+#### Fixed
+- Scratch folders (working copies of user files) left by a killed process are now removed: at desktop startup, and by the janitor after max(2 × timeout, 6 h).
+- The licence collector could silently skip a file on long Windows paths. It now uses extended-length paths and stops the build if a file is missing.
+- The 5 crates without licence files now ship upstream texts. The statically linked WebView2 SDK loader's licence is shipped.
+- Test harness: processes counted by install-folder path, not name (M5-DESK-01); the 7-Zip test helper uses the engine's lookup.
+#### Added
+- Encrypted RAR tests with known-password fixtures (rarfile, ISC). Windows 7-Zip 26.06 verified (38/38 RAR tests).
+- `tests/desktop/shutdown_soak.py` (close / kill / kill-during-conversion cycles).
+- Release docs: FFmpeg source distribution, codec patent review, Rust dependency licences, CI verification, trademark review, code signing policy, contact and disclosure policy, additional verification report, M5 final closure report, SUPPORT.md.
+
 ### Security (M5, 2026-11-26)
 - **M5-SEC-01, desktop:** the window's navigation lock compared URL string prefixes. It accepted `http://127.0.0.1:PORT@evil.example/`, other ports that start with the same digits, `http://tauri.localhost.evil.example/` and `tauri://<any host>`. It now compares the parsed scheme, host and port, and rejects user-info. Rust unit tests added. The installer was rebuilt with the fix and re-verified on a normal install.
 

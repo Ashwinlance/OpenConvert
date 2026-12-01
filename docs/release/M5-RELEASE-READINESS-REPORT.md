@@ -1,5 +1,8 @@
 # M5: Release Readiness and Independent Verification
 
+> **Superseded on 2026-12-01 by [`M5-FINAL-CLOSURE-REPORT.md`](M5-FINAL-CLOSURE-REPORT.md).** This report is kept unchanged as the record of the 2026-11-26/27 state. Several blockers below have since been resolved: FFmpeg source, crate licences, CI definition, test gaps and the release candidate.
+
+
 **Project:** OpenConvert 0.1.0 · **Date:** 2026-11-26/27 · **Branch:** `main` (local only, nothing pushed or published)
 
 ## Recommendation: **NOT READY**

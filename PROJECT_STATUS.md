@@ -1,7 +1,7 @@
 # Project Status
 
-**Phase:** M5 (release readiness and independent verification) is **done**. Recommendation: **NOT READY** for public release. The blockers are founder and legal decisions plus the first CI run (the installer has been rebuilt with the M5 security fix and re-verified); see `docs/release/M5-RELEASE-READINESS-REPORT.md` and `RELEASE_CHECKLIST.md`.
-**Updated:** 2026-11-26 (M5)
+**Phase:** M5 final closure (2026-12-01). The engineering blockers are resolved, including a reproducible FFmpeg with complete Corresponding Source, the crate licences, the CI definition, test gaps, and a verified release candidate (`7f4d0471…`). Recommendation: **NOT READY**. What remains needs founder decisions and outside professionals: codec patents, trademark, signing, contact addresses, permission to push for the first CI run, and hosting the sources. See `docs/release/M5-FINAL-CLOSURE-REPORT.md` and `RELEASE_CHECKLIST.md`.
+**Updated:** 2026-12-01 (M5 final closure)
 
 ## Founder decisions
 | Decision | Status |

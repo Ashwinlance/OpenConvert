@@ -1,0 +1,37 @@
+cycle  1 close     procs=2 exit=0.73s PASS 
+cycle  2 kill      procs=2 exit=0.69s PASS 
+cycle  3 kill-busy procs=3 exit=0.72s PASS job running (ffmpeg alive)
+cycle  4 close     procs=2 exit=0.75s PASS scratch at start: 0 entries
+cycle  5 kill      procs=2 exit=0.76s PASS 
+cycle  6 kill-busy procs=3 exit=0.73s PASS job running (ffmpeg alive)
+cycle  7 close     procs=2 exit=0.76s PASS scratch at start: 0 entries
+cycle  8 kill      procs=2 exit=0.75s PASS 
+cycle  9 kill-busy procs=3 exit=0.74s PASS job running (ffmpeg alive)
+cycle 10 close     procs=2 exit=0.71s PASS scratch at start: 0 entries
+cycle 11 kill      procs=2 exit=0.66s PASS 
+cycle 12 kill-busy procs=3 exit=0.69s PASS job running (ffmpeg alive)
+cycle 13 close     procs=2 exit=0.67s PASS scratch at start: 0 entries
+cycle 14 kill      procs=2 exit=0.73s PASS 
+cycle 15 kill-busy procs=3 exit=1.32s PASS job running (ffmpeg alive)
+cycle 16 close     procs=2 exit=1.79s PASS scratch at start: 0 entries
+cycle 17 kill      procs=2 exit=0.62s PASS 
+cycle 18 kill-busy procs=3 exit=0.67s PASS job running (ffmpeg alive)
+cycle 19 close     procs=2 exit=0.63s PASS scratch at start: 0 entries
+cycle 20 kill      procs=2 exit=0.61s PASS 
+cycle 21 kill-busy procs=3 exit=1.37s PASS job running (ffmpeg alive)
+cycle 22 close     procs=3 exit=1.01s PASS scratch at start: 1 entries FAIL
+cycle 23 kill      procs=2 exit=1.09s PASS 
+cycle 24 kill-busy procs=4 exit=1.07s PASS job running (ffmpeg alive)
+cycle 25 close     procs=2 exit=1.09s PASS scratch at start: 0 entries
+cycle 26 kill      procs=3 exit=0.67s PASS 
+cycle 27 kill-busy procs=3 exit=0.62s PASS job running (ffmpeg alive)
+cycle 28 close     procs=3 exit=0.67s PASS scratch at start: 1 entries FAIL
+cycle 29 kill      procs=2 exit=0.62s PASS 
+cycle 30 kill-busy procs=3 exit=0.61s PASS job running (ffmpeg alive)
+final start: scratch entries 0 PASS
+close    : n=10 median=0.74s max=1.79s
+kill     : n=10 median=0.68s max=1.09s
+kill-busy: n=10 median=0.72s max=1.37s
+
+30 cycles, slowest exit 1.79s, 2 failure(s)
+2 FAILED

@@ -1,0 +1,13 @@
+7zip engine: True 26.06 rar: True
+Rar.encrypted_filesOnly.rar          correct  -> completed  {'тест.txt': (15498, '4d581d93d369'), 'exe/test.exe': (45056, '8557928804f5'), 'jpg/test.jpg': (40372, 'b251c7501fb0')}
+Rar.encrypted_filesOnly.rar          missing  -> failed    password_required 
+Rar.encrypted_filesOnly.rar          wrong    -> failed    wrong_password 
+Rar.encrypted_filesAndHeader.rar     correct  -> completed  {'тест.txt': (15498, '4d581d93d369'), 'exe/test.exe': (45056, '8557928804f5'), 'jpg/test.jpg': (40372, 'b251c7501fb0')}
+Rar.encrypted_filesAndHeader.rar     missing  -> failed    password_required 
+Rar.encrypted_filesAndHeader.rar     wrong    -> failed    wrong_password 
+Rar5.encrypted_filesOnly.rar         correct  -> completed  {'тест.txt': (15498, '4d581d93d369'), 'exe/test.exe': (45056, '8557928804f5'), 'jpg/test.jpg': (40372, 'b251c7501fb0')}
+Rar5.encrypted_filesOnly.rar         missing  -> failed    password_required 
+Rar5.encrypted_filesOnly.rar         wrong    -> failed    wrong_password 
+Rar5.encrypted_filesAndHeader.rar    correct  -> completed  {'тест.txt': (15498, '4d581d93d369'), 'exe/test.exe': (45056, '8557928804f5'), 'jpg/test.jpg': (40372, 'b251c7501fb0')}
+Rar5.encrypted_filesAndHeader.rar    missing  -> failed    password_required 
+Rar5.encrypted_filesAndHeader.rar    wrong    -> failed    wrong_password 

@@ -1,0 +1,37 @@
+cycle  1 close     procs=3 exit=1.15s PASS 
+cycle  2 kill      procs=2 exit=1.09s PASS 
+cycle  3 kill-busy procs=3 exit=1.62s PASS job running (ffmpeg alive)
+cycle  4 close     procs=2 exit=0.64s PASS killed job's scratch ['oc-43a56842-ghpg86vc']: removed; new scratch ['oc-072236c0-v7bhf42j', 'oc-291bed3e-bw6fc_jv'] (interrupted job re-run by restart recovery)
+cycle  5 kill      procs=2 exit=0.63s PASS 
+cycle  6 kill-busy procs=3 exit=0.60s PASS job running (ffmpeg alive)
+cycle  7 close     procs=2 exit=0.62s PASS killed job's scratch ['oc-455a3e39-zl9h5gia']: removed
+cycle  8 kill      procs=2 exit=0.60s PASS 
+cycle  9 kill-busy procs=5 exit=0.70s PASS job running (ffmpeg alive)
+cycle 10 close     procs=2 exit=0.62s PASS killed job's scratch ['oc-08646068-c90s86b1', 'oc-5b22407e-vte9gmgs', 'oc-dbfb5311-yy37zfy2']: removed
+cycle 11 kill      procs=3 exit=0.75s PASS 
+cycle 12 kill-busy procs=3 exit=0.71s PASS job running (ffmpeg alive)
+cycle 13 close     procs=4 exit=0.90s PASS killed job's scratch ['oc-1a2d157a-rfgybr00']: removed; new scratch ['oc-13911166-4mjst4f3', 'oc-2b23567d-qvjmwfi2'] (interrupted job re-run by restart recovery)
+cycle 14 kill      procs=2 exit=0.86s PASS 
+cycle 15 kill-busy procs=3 exit=0.84s PASS job running (ffmpeg alive)
+cycle 16 close     procs=2 exit=0.87s PASS killed job's scratch ['oc-f245cf76-ld5s_a5a']: removed
+cycle 17 kill      procs=2 exit=0.85s PASS 
+cycle 18 kill-busy procs=3 exit=0.59s PASS job running (ffmpeg alive)
+cycle 19 close     procs=2 exit=0.64s PASS killed job's scratch ['oc-8b2a622f-siphm93m']: removed
+cycle 20 kill      procs=4 exit=0.60s PASS 
+cycle 21 kill-busy procs=3 exit=0.57s PASS job running (ffmpeg alive)
+cycle 22 close     procs=2 exit=0.56s PASS killed job's scratch ['oc-2a54f3d3-as35h8wu']: removed
+cycle 23 kill      procs=2 exit=0.62s PASS 
+cycle 24 kill-busy procs=3 exit=2.05s PASS job running (ffmpeg alive)
+cycle 25 close     procs=6 exit=3.33s PASS killed job's scratch ['oc-aeae5e10-ycsjj1bz']: removed; new scratch ['oc-072236c0-ft593gum', 'oc-291bed3e-_2yk7ch2', 'oc-43a56842-im5ft07v', 'oc-455a3e39-d338if3c'] (interrupted job re-run by restart recovery)
+cycle 26 kill      procs=6 exit=2.45s PASS 
+cycle 27 kill-busy procs=4 exit=0.69s PASS job running (ffmpeg alive)
+cycle 28 close     procs=8 exit=2.78s PASS killed job's scratch ['oc-02d211b1-ek3mb62e', 'oc-a67e1855-ulktoc__']: removed; new scratch ['oc-13911166-w38vwm9x', 'oc-1a2d157a-ix3ljq8n', 'oc-2b23567d-1ts28zma', 'oc-2b23567d-zieasbn_', 'oc-6ebd7a94-iyi3ogpy', 'oc-f245cf76-lc131xkt'] (interrupted job re-run by restart recovery)
+cycle 29 kill      procs=3 exit=2.20s PASS 
+cycle 30 kill-busy procs=6 exit=2.47s PASS job running (ffmpeg alive)
+final start: killed job's scratch ['oc-2d412b8c-xpnm4sru', 'oc-5d160fe4-jvyr84tr', 'oc-6bad5075-pdhzgim0', 'oc-6bad5075-px3v_onh'] removed PASS
+close    : n=10 median=0.76s max=3.33s
+kill     : n=10 median=0.80s max=2.45s
+kill-busy: n=10 median=0.70s max=2.47s
+
+30 cycles, slowest exit 3.33s, 0 failure(s)
+ALL PASSED

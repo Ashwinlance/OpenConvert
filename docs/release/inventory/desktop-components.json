@@ -1,16 +1,40 @@
 [
  {
   "ecosystem": "binary",
-  "name": "FFmpeg",
-  "version": "7.1-essentials_build-www.gyan.dev",
-  "license": "GPL-3.0-or-later (build uses --enable-gpl --enable-version3)",
+  "name": "FFmpeg (OpenConvert build)",
+  "version": "7.1.5-openconvert",
+  "license": "GPL-2.0-or-later (--enable-gpl; x264/x265 GPL-2.0-or-later, LAME LGPL-2.0-or-later, libvpx/libaom/Opus/Ogg/Vorbis BSD, zlib Zlib, bzip2, liblzma 0BSD)",
   "license_files": [
    "BUILD-CONFIGURATION.txt",
-   "FFmpeg-COPYING.GPLv3",
-   "FFmpeg-LICENSE.md"
+   "BUILDINFO.txt",
+   "licenses/bzip2__LICENSE",
+   "licenses/ffmpeg__COPYING.GPLv2",
+   "licenses/ffmpeg__COPYING.LGPLv2.1",
+   "licenses/ffmpeg__CREDITS",
+   "licenses/ffmpeg__LICENSE.md",
+   "licenses/lame__COPYING",
+   "licenses/libaom__LICENSE",
+   "licenses/libaom__PATENTS",
+   "licenses/libogg__COPYING",
+   "licenses/libvorbis__COPYING",
+   "licenses/libvpx__AUTHORS",
+   "licenses/libvpx__LICENSE",
+   "licenses/libvpx__PATENTS",
+   "licenses/opus__COPYING",
+   "licenses/rt-gcc-mingw-w64-base__copyright",
+   "licenses/rt-gcc-mingw-w64-x86-64-posix__copyright",
+   "licenses/rt-mingw-w64-common__copyright",
+   "licenses/rt-mingw-w64-x86-64-dev__copyright",
+   "licenses/x264__COPYING",
+   "licenses/x265__COPYING",
+   "licenses/xz__COPYING",
+   "licenses/xz__COPYING.0BSD",
+   "licenses/zlib__LICENSE"
   ],
-  "source": "https://ffmpeg.org/releases/ (7.1) + https://www.gyan.dev/ffmpeg/builds/ (build scripts/sources)",
-  "notes": "statically linked third-party libraries: libaom, libass, libfreetype, libfribidi, libgme, libgsm, libharfbuzz, libmp3lame, libopencore, libopenjpeg, libopenmpt, libopus, librubberband, libspeex, libsrt, libssh, libtheora, libvidstab, libvmaf, libvo, libvorbis, libvpl, libvpx, libwebp, libx264, libx265, libxml2, libxvid, libzimg, libzmq"
+  "license_origin": "unmodified upstream sources (infrastructure/ffmpeg/sources.lock.json)",
+  "source": "Corresponding Source: openconvert-ffmpeg-<version>-win64-source.tar (docs/release/FFMPEG_SOURCE_DISTRIBUTION.md)",
+  "sha256": "51184335c6987c899a4b69491d9d01a90d13358e00e18cb916ffbfcc16f03ab2",
+  "notes": "statically linked: bzlib, libaom, libmp3lame, libopus, libvorbis, libvpx, libx264, libx265, lzma, zlib"
  },
  {
   "ecosystem": "binary",
@@ -21,6 +45,20 @@
    "NSIS-COPYING.txt"
   ],
   "source": "https://nsis.sourceforge.io/ ; https://github.com/tauri-apps/nsis-tauri-utils"
+ },
+ {
+  "ecosystem": "binary",
+  "name": "Microsoft Edge WebView2 SDK loader (WebView2LoaderStatic.lib)",
+  "version": "1.0.3800.47",
+  "license": "BSD-3-Clause-style Microsoft licence (LICENSE.txt) + NOTICE.txt",
+  "license_files": [
+   "LICENSE.txt",
+   "NOTICE.txt",
+   "SOURCE.txt"
+  ],
+  "license_origin": "NuGet package Microsoft.Web.WebView2 (see SOURCE.txt)",
+  "source": "https://www.nuget.org/packages/Microsoft.Web.WebView2/",
+  "notes": "statically linked into openconvert.exe through webview2-com-sys 0.39.1"
  },
  {
   "ecosystem": "python",
@@ -245,6 +283,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/oyvindln/adler2"
  },
  {
@@ -257,6 +296,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/aho-corasick"
  },
  {
@@ -267,6 +307,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dropbox/rust-alloc-no-stdlib"
  },
  {
@@ -274,7 +315,11 @@
   "name": "alloc-stdlib",
   "version": "0.3.0",
   "license": "BSD-3-Clause",
-  "license_files": [],
+  "license_files": [
+   "LICENSE",
+   "SOURCE.txt"
+  ],
+  "license_origin": "upstream repository text (see SOURCE.txt)",
   "source": "https://github.com/dropbox/rust-alloc-no-stdlib"
  },
  {
@@ -286,6 +331,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/anyhow"
  },
  {
@@ -297,6 +343,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/cuviper/autocfg"
  },
  {
@@ -308,6 +355,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/marshallpierce/rust-base64"
  },
  {
@@ -319,6 +367,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/contain-rs/bit-set"
  },
  {
@@ -330,6 +379,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/contain-rs/bit-vec"
  },
  {
@@ -341,6 +391,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/bitflags/bitflags"
  },
  {
@@ -352,6 +403,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/RustCrypto/utils"
  },
  {
@@ -363,6 +415,7 @@
    "LICENSE.BSD-3-Clause",
    "LICENSE.MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dropbox/rust-brotli"
  },
  {
@@ -373,6 +426,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dropbox/rust-brotli-decompressor"
  },
  {
@@ -384,6 +438,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/Nullus157/bs58-rs"
  },
  {
@@ -396,6 +451,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/byteorder"
  },
  {
@@ -406,6 +462,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tokio-rs/bytes"
  },
  {
@@ -417,6 +474,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/camino-rs/camino"
  },
  {
@@ -428,6 +486,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/cargo"
  },
  {
@@ -438,6 +497,7 @@
   "license_files": [
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/oli-obk/cargo_metadata"
  },
  {
@@ -448,6 +508,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://gitlab.com/lib.rs/cargo_toml"
  },
  {
@@ -459,6 +520,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/cc-rs"
  },
  {
@@ -469,6 +531,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/mdsteele/rust-cfb"
  },
  {
@@ -480,6 +543,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/cfg-if"
  },
  {
@@ -490,6 +554,7 @@
   "license_files": [
    "LICENSE.txt"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/chronotope/chrono"
  },
  {
@@ -501,6 +566,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/RustCrypto/formats"
  },
  {
@@ -512,6 +578,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/SergioBenitez/cookie-rs"
  },
  {
@@ -523,6 +590,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/RustCrypto/utils"
  },
  {
@@ -534,6 +602,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/srijs/rust-crc32fast"
  },
  {
@@ -546,6 +615,7 @@
    "LICENSE-MIT",
    "LICENSE-THIRD-PARTY"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/crossbeam-rs/crossbeam"
  },
  {
@@ -557,6 +627,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/crossbeam-rs/crossbeam"
  },
  {
@@ -568,6 +639,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/RustCrypto/traits"
  },
  {
@@ -578,6 +650,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/rust-cssparser"
  },
  {
@@ -588,6 +661,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/rust-cssparser"
  },
  {
@@ -599,6 +673,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/mmastrac/linktime"
  },
  {
@@ -609,6 +684,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/TedDriggs/darling"
  },
  {
@@ -619,6 +695,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/TedDriggs/darling"
  },
  {
@@ -629,6 +706,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/TedDriggs/darling"
  },
  {
@@ -640,6 +718,7 @@
    "LICENSE-Apache",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/jhpratt/deranged"
  },
  {
@@ -650,6 +729,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/JelteF/derive_more"
  },
  {
@@ -660,6 +740,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/JelteF/derive_more"
  },
  {
@@ -671,6 +752,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/RustCrypto/traits"
  },
  {
@@ -682,6 +764,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://codeberg.org/dirs/dirs-rs"
  },
  {
@@ -693,6 +776,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dirs-dev/dirs-sys-rs"
  },
  {
@@ -704,6 +788,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/yaahc/displaydoc"
  },
  {
@@ -714,6 +799,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/niklak/dom_query"
  },
  {
@@ -725,6 +811,7 @@
    "LICENSE",
    "LICENSE-LIBM-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-windowing/winit"
  },
  {
@@ -736,6 +823,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/dtoa"
  },
  {
@@ -746,6 +834,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/upsuper/dtoa-short"
  },
  {
@@ -756,6 +845,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://gitlab.com/kornelski/dunce"
  },
  {
@@ -767,6 +857,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/dyn-clone"
  },
  {
@@ -777,6 +868,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/nabijaczleweli/rust-embed-resource"
  },
  {
@@ -788,6 +880,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/indexmap-rs/equivalent"
  },
  {
@@ -799,6 +892,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/erased-serde"
  },
  {
@@ -810,6 +904,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/smol-rs/fastrand"
  },
  {
@@ -821,6 +916,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/image-rs/fdeflate"
  },
  {
@@ -832,6 +928,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/cc-rs"
  },
  {
@@ -843,6 +940,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/flate2-rs"
  },
  {
@@ -854,6 +952,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/rust-fnv"
  },
  {
@@ -864,6 +963,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/orlp/foldhash"
  },
  {
@@ -875,6 +975,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/rust-url"
  },
  {
@@ -886,6 +987,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-random/getrandom"
  },
  {
@@ -897,6 +999,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-random/getrandom"
  },
  {
@@ -908,6 +1011,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-random/getrandom"
  },
  {
@@ -919,6 +1023,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/glob"
  },
  {
@@ -930,6 +1035,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/hashbrown"
  },
  {
@@ -941,6 +1047,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/hashbrown"
  },
  {
@@ -952,6 +1059,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/withoutboats/heck"
  },
  {
@@ -963,6 +1071,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/KokaKiwi/rust-hex"
  },
  {
@@ -974,6 +1083,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/html5ever"
  },
  {
@@ -985,6 +1095,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/hyperium/http"
  },
  {
@@ -996,6 +1107,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/RustCrypto/hybrid-array"
  },
  {
@@ -1006,6 +1118,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/mdsteele/rust-ico"
  },
  {
@@ -1016,6 +1129,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -1026,6 +1140,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -1036,6 +1151,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -1046,6 +1162,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -1056,6 +1173,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -1066,6 +1184,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -1076,6 +1195,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -1086,6 +1206,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/TedDriggs/ident_case"
  },
  {
@@ -1097,6 +1218,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/rust-url/"
  },
  {
@@ -1108,6 +1230,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/hsivonen/idna_adapter"
  },
  {
@@ -1119,6 +1242,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/bluss/indexmap"
  },
  {
@@ -1130,6 +1254,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/indexmap-rs/indexmap"
  },
  {
@@ -1140,6 +1265,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/bojand/infer"
  },
  {
@@ -1151,6 +1277,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/itoa"
  },
  {
@@ -1163,6 +1290,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/jiff"
  },
  {
@@ -1175,6 +1303,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/jiff"
  },
  {
@@ -1187,6 +1316,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/jiff"
  },
  {
@@ -1199,6 +1329,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/jiff"
  },
  {
@@ -1211,6 +1342,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/jiff"
  },
  {
@@ -1223,6 +1355,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/jiff"
  },
  {
@@ -1235,6 +1368,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/jiff"
  },
  {
@@ -1247,6 +1381,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/jiff"
  },
  {
@@ -1258,6 +1393,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/idubrov/json-patch"
  },
  {
@@ -1269,6 +1405,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/chanced/jsonptr"
  },
  {
@@ -1280,6 +1417,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-windowing/keyboard-types"
  },
  {
@@ -1291,6 +1429,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/libc"
  },
  {
@@ -1301,6 +1440,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -1312,6 +1452,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/Amanieu/parking_lot"
  },
  {
@@ -1323,6 +1464,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/log"
  },
  {
@@ -1334,6 +1476,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/html5ever"
  },
  {
@@ -1346,6 +1489,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/memchr"
  },
  {
@@ -1357,6 +1501,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/hyperium/mime"
  },
  {
@@ -1370,6 +1515,7 @@
    "LICENSE-MIT.md",
    "LICENSE-ZLIB.md"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide"
  },
  {
@@ -1383,6 +1529,7 @@
    "LICENSE-MIT.md",
    "LICENSE-ZLIB.md"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide"
  },
  {
@@ -1393,6 +1540,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tokio-rs/mio"
  },
  {
@@ -1405,6 +1553,7 @@
    "LICENSE-MIT",
    "LICENSE.spdx"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/muda"
  },
  {
@@ -1415,6 +1564,7 @@
   "license_files": [
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/mbrubeck/rust-debug-unreachable"
  },
  {
@@ -1426,6 +1576,7 @@
    "LICENSE-Apache",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/jhpratt/num-conv"
  },
  {
@@ -1437,6 +1588,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-num/num-traits"
  },
  {
@@ -1448,6 +1600,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/matklad/once_cell"
  },
  {
@@ -1458,6 +1611,7 @@
   "license_files": [
    "LICENSE.txt"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/soc/option-ext.git"
  },
  {
@@ -1469,6 +1623,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/Amanieu/parking_lot"
  },
  {
@@ -1480,6 +1635,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/Amanieu/parking_lot"
  },
  {
@@ -1491,6 +1647,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/rust-url/"
  },
  {
@@ -1501,6 +1658,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-phf/rust-phf"
  },
  {
@@ -1511,6 +1669,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-phf/rust-phf"
  },
  {
@@ -1521,6 +1680,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-phf/rust-phf"
  },
  {
@@ -1531,6 +1691,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-phf/rust-phf"
  },
  {
@@ -1541,6 +1702,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-phf/rust-phf"
  },
  {
@@ -1552,6 +1714,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/taiki-e/pin-project-lite"
  },
  {
@@ -1562,6 +1725,7 @@
   "license_files": [
    "LICENCE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/ebarnard/rust-plist/"
  },
  {
@@ -1573,6 +1737,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/image-rs/image-png"
  },
  {
@@ -1583,6 +1748,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -1594,6 +1760,7 @@
    "LICENSE-Apache",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/jhpratt/powerfmt"
  },
  {
@@ -1604,6 +1771,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/emilio/precomputed-hash"
  },
  {
@@ -1615,6 +1783,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/proc-macro2"
  },
  {
@@ -1625,6 +1794,7 @@
   "license_files": [
    "LICENSE-MIT.md"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tafia/quick-xml"
  },
  {
@@ -1636,6 +1806,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/quote"
  },
  {
@@ -1648,6 +1819,7 @@
    "LICENSE-MIT.md",
    "LICENSE-ZLIB.md"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-windowing/raw-window-handle"
  },
  {
@@ -1659,6 +1831,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/ref-cast"
  },
  {
@@ -1670,6 +1843,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/ref-cast"
  },
  {
@@ -1681,6 +1855,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/regex"
  },
  {
@@ -1692,6 +1867,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/regex"
  },
  {
@@ -1703,6 +1879,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/regex"
  },
  {
@@ -1714,6 +1891,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/rustc-hash"
  },
  {
@@ -1725,6 +1903,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/djc/rustc-version-rs"
  },
  {
@@ -1737,6 +1916,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/same-file"
  },
  {
@@ -1747,6 +1927,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/GREsau/schemars"
  },
  {
@@ -1757,6 +1938,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/GREsau/schemars"
  },
  {
@@ -1767,6 +1949,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/GREsau/schemars"
  },
  {
@@ -1777,6 +1960,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/GREsau/schemars"
  },
  {
@@ -1788,6 +1972,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/bluss/scopeguard"
  },
  {
@@ -1795,7 +1980,11 @@
   "name": "selectors",
   "version": "0.38.0",
   "license": "MPL-2.0",
-  "license_files": [],
+  "license_files": [
+   "MPL-2.0.txt",
+   "SOURCE.txt"
+  ],
+  "license_origin": "upstream repository text (see SOURCE.txt)",
   "source": "https://github.com/servo/stylo"
  },
  {
@@ -1807,6 +1996,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/semver"
  },
  {
@@ -1818,6 +2008,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/serde-rs/serde"
  },
  {
@@ -1829,6 +2020,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/serde-untagged"
  },
  {
@@ -1840,6 +2032,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/serde-rs/serde"
  },
  {
@@ -1851,6 +2044,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/serde-rs/serde"
  },
  {
@@ -1862,6 +2056,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/serde-rs/serde"
  },
  {
@@ -1873,6 +2068,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/serde-rs/json"
  },
  {
@@ -1884,6 +2080,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/serde-repr"
  },
  {
@@ -1895,6 +2092,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/toml-rs/toml"
  },
  {
@@ -1906,6 +2104,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/jonasbb/serde_with/"
  },
  {
@@ -1917,6 +2116,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/jonasbb/serde_with/"
  },
  {
@@ -1928,6 +2128,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/chippers/serialize-to-javascript"
  },
  {
@@ -1939,6 +2140,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/chippers/serialize-to-javascript"
  },
  {
@@ -1950,6 +2152,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/stylo"
  },
  {
@@ -1961,6 +2164,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/RustCrypto/hashes"
  },
  {
@@ -1972,6 +2176,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/comex/rust-shlex"
  },
  {
@@ -1982,6 +2187,7 @@
   "license_files": [
    "LICENSE.md"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/mcountryman/simd-adler32"
  },
  {
@@ -1994,6 +2200,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/jedisct1/rust-siphash"
  },
  {
@@ -2005,6 +2212,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/smallvec/smallvec"
  },
  {
@@ -2016,6 +2224,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-lang/socket2"
  },
  {
@@ -2027,6 +2236,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rust-windowing/softbuffer"
  },
  {
@@ -2038,6 +2248,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/storyyeller/stable_deref_trait"
  },
  {
@@ -2051,6 +2262,7 @@
    "LICENSE-MIT",
    "LICENSE-ZLIB"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/ChrisDenton/static_vcruntime"
  },
  {
@@ -2062,6 +2274,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/string-cache"
  },
  {
@@ -2073,6 +2286,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/string-cache"
  },
  {
@@ -2083,6 +2297,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/rapidfuzz/strsim-rs"
  },
  {
@@ -2094,6 +2309,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/syn"
  },
  {
@@ -2105,6 +2321,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/syn"
  },
  {
@@ -2115,6 +2332,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/mystor/synstructure"
  },
  {
@@ -2126,6 +2344,7 @@
    "LICENSE",
    "LICENSE.spdx"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/tao"
  },
  {
@@ -2137,6 +2356,7 @@
    "LICENSE-APACHE-2.0",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/tauri"
  },
  {
@@ -2148,6 +2368,7 @@
    "LICENSE-APACHE-2.0",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/tauri"
  },
  {
@@ -2159,6 +2380,7 @@
    "LICENSE-APACHE-2.0",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/tauri"
  },
  {
@@ -2170,6 +2392,7 @@
    "LICENSE-APACHE-2.0",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/tauri"
  },
  {
@@ -2181,6 +2404,7 @@
    "LICENSE-APACHE-2.0",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/tauri"
  },
  {
@@ -2192,6 +2416,7 @@
    "LICENSE-APACHE-2.0",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/tauri"
  },
  {
@@ -2203,6 +2428,7 @@
    "LICENSE-APACHE-2.0",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/tauri"
  },
  {
@@ -2213,6 +2439,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/winres"
  },
  {
@@ -2224,6 +2451,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/html5ever"
  },
  {
@@ -2235,6 +2463,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/thiserror"
  },
  {
@@ -2246,6 +2475,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/thiserror"
  },
  {
@@ -2257,6 +2487,7 @@
    "LICENSE-Apache",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/time-rs/time"
  },
  {
@@ -2268,6 +2499,7 @@
    "LICENSE-Apache",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/time-rs/time"
  },
  {
@@ -2279,6 +2511,7 @@
    "LICENSE-Apache",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/time-rs/time"
  },
  {
@@ -2289,6 +2522,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -2301,6 +2535,7 @@
    "LICENSE-MIT.md",
    "LICENSE-ZLIB.md"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/Lokathor/tinyvec"
  },
  {
@@ -2311,6 +2546,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tokio-rs/tokio"
  },
  {
@@ -2322,6 +2558,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/toml-rs/toml"
  },
  {
@@ -2333,6 +2570,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/toml-rs/toml"
  },
  {
@@ -2344,6 +2582,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/toml-rs/toml"
  },
  {
@@ -2355,6 +2594,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/toml-rs/toml"
  },
  {
@@ -2365,6 +2605,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tokio-rs/tracing"
  },
  {
@@ -2375,6 +2616,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tokio-rs/tracing"
  },
  {
@@ -2387,6 +2629,7 @@
    "LICENSE-MIT",
    "LICENSE.spdx"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/tray-icon"
  },
  {
@@ -2398,6 +2641,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/typeid"
  },
  {
@@ -2410,6 +2654,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/paholg/typenum"
  },
  {
@@ -2422,6 +2667,7 @@
    "LICENSE-MIT",
    "LICENSE-UNICODE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/unicode-ident"
  },
  {
@@ -2434,6 +2680,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-rs/unicode-segmentation"
  },
  {
@@ -2445,6 +2692,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/rust-url"
  },
  {
@@ -2455,6 +2703,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/denoland/rust-urlpattern"
  },
  {
@@ -2467,6 +2716,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/hsivonen/utf8_iter"
  },
  {
@@ -2479,6 +2729,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/hsivonen/utf_types"
  },
  {
@@ -2490,6 +2741,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/uuid-rs/uuid"
  },
  {
@@ -2501,6 +2753,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/SergioBenitez/version_check"
  },
  {
@@ -2511,6 +2764,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/nabijaczleweli/vswhom.rs"
  },
  {
@@ -2521,6 +2775,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/nabijaczleweli/vswhom-sys.rs"
  },
  {
@@ -2533,6 +2788,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/walkdir"
  },
  {
@@ -2544,6 +2800,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/daxpedda/web-time"
  },
  {
@@ -2555,6 +2812,7 @@
    "LICENSE-APACHE",
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/servo/html5ever"
  },
  {
@@ -2562,7 +2820,11 @@
   "name": "webview2-com",
   "version": "0.39.1",
   "license": "MIT",
-  "license_files": [],
+  "license_files": [
+   "LICENSE",
+   "SOURCE.txt"
+  ],
+  "license_origin": "upstream repository text (see SOURCE.txt)",
   "source": "https://github.com/wravery/webview2-rs"
  },
  {
@@ -2570,7 +2832,11 @@
   "name": "webview2-com-macros",
   "version": "0.8.1",
   "license": "MIT",
-  "license_files": [],
+  "license_files": [
+   "LICENSE",
+   "SOURCE.txt"
+  ],
+  "license_origin": "upstream repository text (see SOURCE.txt)",
   "source": "https://github.com/wravery/webview2-rs"
  },
  {
@@ -2578,7 +2844,11 @@
   "name": "webview2-com-sys",
   "version": "0.39.1",
   "license": "MIT",
-  "license_files": [],
+  "license_files": [
+   "LICENSE",
+   "SOURCE.txt"
+  ],
+  "license_origin": "upstream repository text (see SOURCE.txt)",
   "source": "https://github.com/wravery/webview2-rs"
  },
  {
@@ -2591,6 +2861,7 @@
    "LICENSE-MIT",
    "UNLICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/BurntSushi/winapi-util"
  },
  {
@@ -2603,6 +2874,7 @@
    "LICENSE-MIT",
    "LICENSE.spdx"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/tauri-plugin-vibrancy"
  },
  {
@@ -2614,6 +2886,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2625,6 +2898,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2636,6 +2910,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2647,6 +2922,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2658,6 +2934,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2669,6 +2946,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2680,6 +2958,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2691,6 +2970,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2702,6 +2982,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2713,6 +2994,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2724,6 +3006,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2735,6 +3018,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2746,6 +3030,7 @@
    "license-apache-2.0",
    "license-mit"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/microsoft/windows-rs"
  },
  {
@@ -2756,6 +3041,7 @@
   "license_files": [
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/winnow-rs/winnow"
  },
  {
@@ -2766,6 +3052,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/gentoo90/winreg-rs"
  },
  {
@@ -2776,6 +3063,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -2788,6 +3076,7 @@
    "LICENSE-MIT",
    "LICENSE.spdx"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/tauri-apps/wry"
  },
  {
@@ -2798,6 +3087,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -2808,6 +3098,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -2818,6 +3109,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -2828,6 +3120,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -2838,6 +3131,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -2848,6 +3142,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -2858,6 +3153,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/unicode-org/icu4x"
  },
  {
@@ -2868,6 +3164,7 @@
   "license_files": [
    "LICENSE"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/trifectatechfoundation/zlib-rs"
  },
  {
@@ -2878,6 +3175,7 @@
   "license_files": [
    "LICENSE-MIT"
   ],
+  "license_origin": "crate package",
   "source": "https://github.com/dtolnay/zmij"
  },
  {

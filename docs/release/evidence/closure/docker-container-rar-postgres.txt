@@ -1,0 +1,17 @@
+sha256:23c9d6f9be74f58d2e6c51046abe21493ac2410b42881c4f203baf6e23b2e75b
+== container suite
+      1 235 passed, 34 skipped, 2 warnings in 195.96s (0:03:15)
+      8 SKIPPED [1] 7-Zip with RAR support not available: no RAR codec
+      1 SKIPPED [1] set OPENCONVERT_TEST_PG_URL to run against PostgreSQL
+      2 SKIPPED [2] 7-Zip with RAR support not available: no RAR codec
+      1 SKIPPED [3] 7-Zip with RAR support not available: no RAR codec
+      2 SKIPPED [5] 7-Zip with RAR support not available: no RAR codec
+      1 SKIPPED [8] 7-Zip with RAR support not available: no RAR codec
+== rar-eval (test image + Debian non-free 7zip-rar)
+sha256:66a33d693189eb9c4cfaed9b169bb9598e5e7e5ac26ae6491f4990beba22a2bc
+ii  7zip-rar       25.00+ds-1+deb13u1 amd64        RAR plugi
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+38 passed, 1 warning in 14.41s
+== postgres
+6 passed, 1 warning in 5.36s
+leftover test containers: 0

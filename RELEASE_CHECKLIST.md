@@ -1,44 +1,54 @@
 # Release checklist: OpenConvert 0.1.0
 
-Tick an item only when its evidence exists, and link the evidence. State as of the M5 report (2026-11-26): `[x]` = done with evidence, `[ ]` = open. ⚖ = needs legal review. **F** = founder decision.
+Tick an item only when its evidence exists, and link the evidence. The state is as of the M5 final closure (2026-12-01): `[x]` = done with evidence, `[ ]` = open. ⚖ = needs legal or professional review. **F** = founder decision. Details are in `docs/release/M5-FINAL-CLOSURE-REPORT.md`.
 
-## A. Founder and legal gates (blocking)
-- [ ] **F ⚖** Codec and patent policy for shipped binaries (ADR-010): desktop FFmpeg (H.264, HEVC, AAC encoders) and the Docker image.
-- [ ] **F ⚖** FFmpeg Corresponding Source plan for the desktop installer: host gyan.dev sources, build our own FFmpeg, or don't bundle it (LICENSING-REVIEW L-01).
+## A. Founder, legal and professional gates (blocking)
+- [ ] **F ⚖** Codec patent policy for shipped binaries: options A/B/C and questions for IP counsel (`CODEC_PATENT_REVIEW.md`).
+- [ ] **F ⚖** Confirm the FFmpeg source-distribution approach (`FFMPEG_SOURCE_DISTRIBUTION.md` §6). Also decide whether the statically linked MinGW/GCC runtime sources must be added.
 - [ ] **F ⚖** Source availability for the GPL/AGPL packages in the Docker image, if the image is published (L-03).
 - [ ] **F ⚖** Confirm the AGPL/GPL combination view and the hosted-mode source link (L-04).
-- [ ] **F** Trademark and domain check for "OpenConvert" (L-13).
-- [ ] **F** Whether any official image includes non-free `7zip-rar` for RAR support (L-10).
-- [ ] **F** Code-signing certificate for the Windows installer (KI-013).
-- [ ] **F** Contact address for `SOURCE-OFFER.txt` and `SECURITY.md`.
-- [ ] **F** Approval to push the repository and publish binaries.
+- [ ] **F ⚖** Trademark clearance by a professional. Preliminary search found several same-field projects named OpenConvert (`TRADEMARK_REVIEW.md`).
+- [ ] **F** Whether any official image includes non-free `7zip-rar` (L-10).
+- [ ] **F** Code signing: unsigned with checksums (provisional), SignPath after the first release, Certum OSS, OV certificate, or Artifact Signing if eligible (`CODE_SIGNING_POLICY.md`).
+- [ ] **F** Create the project contact addresses and replace the placeholders (`CONTACT_AND_DISCLOSURE_POLICY.md`).
+- [ ] **F** Approval to create a private GitHub remote and push a CI branch (`CI_VERIFICATION_REPORT.md` §3). Separately, approval to publish anything.
 
-## B. Engineering (blocking)
-- [x] Navigation-lock bypass fixed in source (M5-SEC-01, commit `07847eb`, Rust unit tests).
-- [x] Rebuilt the installer with the M5-SEC-01 fix (`0c555869…`). Re-ran install, check ×2, a manual window check and uninstall: all PASS (`docs/release/evidence/retest-fixed-installer-results.md`). The firewall test was not repeated.
-- [ ] Add the 5 missing crate licence texts (L-05), regenerate the inventory, rebuild.
-- [ ] Push to a private remote first and get **every CI job green**. CI has never run.
-- [ ] Investigate M5-DESK-01: processes lingered for more than 15 s after close in 1 of 6 check runs.
-- [ ] Decide on and document uninstall data removal (M5-SEC-03): an "also delete my data" option in the uninstaller, or clear documentation (documentation done).
-- [ ] Finalise `SOURCE-OFFER.txt` (remove DRAFT, real URL).
-- [ ] Tag `v0.1.0`, produce the source archive (`docs/release/SOURCE-DISTRIBUTION.md`).
-- [ ] Final `SHA256SUMS.txt` for the installer, the source archive and the FFmpeg source, published with the release.
+## B. Engineering
+- [x] Navigation-lock bypass fixed (M5-SEC-01, `07847eb`). Rust tests pass on the RC sources.
+- [x] FFmpeg with complete Corresponding Source:
+  - reproducible build from pinned, verified sources (`infrastructure/ffmpeg`);
+  - archive created, verified and rebuilt from itself (`FFMPEG_SOURCE_DISTRIBUTION.md`);
+  - bundled in the RC (`51184335…`).
+- [x] The 5 crates without licence files: texts from the upstream repository at the published commit. The WebView2 SDK loader was identified and its licence shipped. Inventory: 0 components need review (`RUST_DEPENDENCY_LICENCES.md`).
+- [x] Licence collector can no longer drop files silently on long Windows paths (`b2841ab`).
+- [x] Orphaned scratch (copies of user files) after a killed process is now cleaned up (`942e94b`).
+- [x] M5-DESK-01 investigated: probable harness false positive, fixed (`6103526`). 62 RC runs clean.
+- [x] Encrypted RAR with known password; Windows 7-Zip 26.06 tested (`ADDITIONAL_VERIFICATION_REPORT.md`).
+- [x] Uninstall data: the opt-in "Delete the application data" box is tested on the RC and documented.
+- [x] CI workflow completed and hardened; linted; commands validated locally (`CI_VERIFICATION_REPORT.md`).
+- [ ] **First hosted CI run, all jobs green** (needs A: remote approval).
+- [ ] Finalise `SOURCE-OFFER.txt` (remove DRAFT; real download location and contact).
+- [ ] Tag `v0.1.0` and produce the OpenConvert source archive (`SOURCE-DISTRIBUTION.md` §1).
+- [ ] If B or C of the codec review is chosen: rebuild FFmpeg / the installer accordingly and re-run section C.
 
-## C. Verification already done (M5 evidence)
-- [x] Host suite: lint clean; pytest with skip reasons recorded (M5 report §3).
-- [x] Container suite on a freshly built image: 233 passed, 22 skipped (reasons recorded).
-- [x] PostgreSQL tests against a throwaway PostgreSQL 17.2: 6/6.
-- [x] RAR with real libarchive fixtures in a RAR-capable evaluation image: 26/26, as root and as the `oc` user.
-- [x] Web: type-check and build, Vitest 14/14, Playwright 12/12.
-- [x] Normal Windows install through Explorer: install, check, uninstall and reinstall (`docs/release/evidence/`). Includes the failed first run.
-- [x] Offline run with outbound firewall rules for both executables. The rules were removed afterwards and their removal verified.
-- [x] Real UI flow on the installed app: native file dialog, PNG→WebP, download to Downloads.
-- [x] Licence inventory generated from the real builds; notices and licence files shipped in the installer.
-- [x] CI workflow linted (actionlint 1.7.4).
+## C. Verification done on the release candidate (`7f4d0471…`, commit `b2841ab`)
+- [x] Host suite (Windows, self-built FFmpeg, Windows 7-Zip): 247 passed, 0 failed, 22 skipped; ruff clean; coverage 80%.
+- [x] Container suite (fresh image): 235 passed, 34 skipped. RAR evaluation image: 38/38. PostgreSQL: 6/6.
+- [x] Web: build, Vitest 14/14, Playwright 12/12.
+- [x] Installer contents inspected without installing:
+  - bundled FFmpeg = BUILDINFO;
+  - 517 licence files;
+  - 5 crate texts + SOURCE.txt;
+  - WebView2 SDK texts.
+- [x] Normal install through Explorer. Run 1 had a test-expectation FAIL (old GPLv3 file name); a clean reinstall passed 10/10, including "installed FFmpeg matches its BUILDINFO".
+- [x] Installed-app checks 2/2; shutdown soak 30/30 (second run, after a criterion fix in the first).
+- [x] Manual: the UI loads through the navigation lock; the engines page shows FFmpeg 7.1.5-openconvert; interactive uninstall with "Delete the application data" removes everything.
+- [x] All previous installers and checksums kept (`dist/desktop/`: previous-m4, m5-prefix, m5-navfix, rc0-superseded).
+- [ ] Not repeated on the RC: the elevated firewall offline test (M5 ran it on an earlier build; the RC's FFmpeg has no network protocols at all).
 
 ## D. Release-day steps (after A and B)
 - [ ] Bump the version where needed; move CHANGELOG "Unreleased" to `0.1.0 – <date>`.
-- [ ] Build from a clean checkout of the tag. Compare the SHA-256 with the CI artifact.
-- [ ] Sign the installer, then record the checksum of the signed file.
-- [ ] Publish the source, binaries, checksums, notices and SOURCE-OFFER together.
-- [ ] Update `SECURITY.md` "Supported versions".
+- [ ] Build from a clean checkout of the tag, in CI. The FFmpeg hash must equal `infrastructure/ffmpeg/ffmpeg.exe.sha256`.
+- [ ] Sign, if chosen; record the checksum of the final file.
+- [ ] Publish the installer, the OpenConvert source, the FFmpeg Corresponding Source archive, `SHA256SUMS.txt`, notices and SOURCE-OFFER together.
+- [ ] Enable private vulnerability reporting; update `SECURITY.md` "Supported versions".

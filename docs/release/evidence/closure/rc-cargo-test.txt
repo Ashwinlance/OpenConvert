@@ -1,0 +1,3 @@
+test tests::allows_local_server_and_loading_page ... ok
+test tests::rejects_lookalikes ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
