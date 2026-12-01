@@ -112,7 +112,7 @@ def main() -> int:
         for name in sorted(members):
             add(tar, f"{root}/{name}", members[name])
     digest = sha256(out.read_bytes())
-    (a.out / f"{root}.tar.sha256").write_text(f"{digest} *{out.name}\n", encoding="utf-8")
+    (a.out / f"{root}.tar.sha256").write_bytes(f"{digest} *{out.name}\n".encode())  # LF on every OS
 
     # verify what was written
     with tarfile.open(out) as tar:
