@@ -98,9 +98,15 @@ def python_components() -> list[dict]:
 # ------------------------------------------------------------------ Rust (Tauri shell)
 def rust_components() -> list[dict]:
     cargo = Path.home() / ".cargo" / "bin" / ("cargo.exe" if os.name == "nt" else "cargo")
-    res = subprocess.run([str(cargo), "metadata", "--format-version", "1", "--offline", "--filter-platform",
-                          "x86_64-pc-windows-msvc", "--manifest-path", str(WORK / "app" / "src-tauri" / "Cargo.toml")],
-                         capture_output=True, text=True, encoding="utf-8", check=True)
+    manifest = str(WORK / "app" / "src-tauri" / "Cargo.toml")
+    # A fresh machine (e.g. CI) has no crate sources yet: download exactly what Cargo.lock pins, so the
+    # licence files can be read from each package (found by the first hosted CI run).
+    subprocess.run([str(cargo), "fetch", "--locked", "--manifest-path", manifest], check=True)
+    res = subprocess.run([str(cargo), "metadata", "--format-version", "1", "--locked", "--offline", "--filter-platform",
+                          "x86_64-pc-windows-msvc", "--manifest-path", manifest],
+                         capture_output=True, text=True, encoding="utf-8")
+    if res.returncode:
+        raise SystemExit(f"cargo metadata failed:\n{res.stderr}")
     meta = json.loads(res.stdout)
     in_graph = {n["id"] for n in meta["resolve"]["nodes"]}
     out = []
