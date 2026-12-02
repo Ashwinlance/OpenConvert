@@ -11,7 +11,8 @@ Tick an item only when its evidence exists, and link the evidence. The state is 
 - [ ] **F** Whether any official image includes non-free `7zip-rar` (L-10).
 - [ ] **F** Code signing: unsigned with checksums (provisional), SignPath after the first release, Certum OSS, OV certificate, or Artifact Signing if eligible (`CODE_SIGNING_POLICY.md`).
 - [ ] **F** Create the project contact addresses and replace the placeholders (`CONTACT_AND_DISCLOSURE_POLICY.md`).
-- [ ] **F** Approval to create a private GitHub remote and push a CI branch (`CI_VERIFICATION_REPORT.md` §3). Separately, approval to publish anything.
+- [x] **F** Approval to create a private GitHub remote and push a CI branch: approved and done (`GITHUB_UPLOAD_AND_DESKTOP_SETUP_REPORT.md`).
+- [ ] **F** Approval to publish anything.
 
 ## B. Engineering
 - [x] Navigation-lock bypass fixed (M5-SEC-01, `07847eb`). Rust tests pass on the RC sources.
@@ -26,7 +27,7 @@ Tick an item only when its evidence exists, and link the evidence. The state is 
 - [x] Encrypted RAR with known password; Windows 7-Zip 26.06 tested (`ADDITIONAL_VERIFICATION_REPORT.md`).
 - [x] Uninstall data: the opt-in "Delete the application data" box is tested on the RC and documented.
 - [x] CI workflow completed and hardened; linted; commands validated locally (`CI_VERIFICATION_REPORT.md`).
-- [ ] **First hosted CI run, all jobs green** (needs A: remote approval).
+- [x] **Hosted CI green**: run 46838848665, 8/8 jobs on commit `6fcb7bd` (`docs/release/evidence/ci/`).
 - [ ] Finalise `SOURCE-OFFER.txt` (remove DRAFT; real download location and contact).
 - [ ] Tag `v0.1.0` and produce the OpenConvert source archive (`SOURCE-DISTRIBUTION.md` §1).
 - [ ] If B or C of the codec review is chosen: rebuild FFmpeg / the installer accordingly and re-run section C.

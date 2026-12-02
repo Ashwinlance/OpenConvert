@@ -1,5 +1,7 @@
 # CI verification report
 
+> **Update 2026-12-02: hosted CI has run and is green.** Run [46838848665](https://github.com/Ashwinlance/OpenConvert/actions/runs/46838848665) on private repository `Ashwinlance/OpenConvert`, branch `ci/m5-first-run`, commit `6fcb7bd`: **8/8 jobs passed**. The four earlier runs and their fixes are in `GITHUB_UPLOAD_AND_DESKTOP_SETUP_REPORT.md` §3. The text below is the original pre-run report.
+
 **Status: INCOMPLETE. GitHub Actions has never run.** The repository has no remote, the `gh` CLI is not installed, and pushing requires founder approval. **No hosted workflow run exists, so no hosted run is claimed to pass.** This report records:
 - what the workflow contains;
 - how it was validated locally;

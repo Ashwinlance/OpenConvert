@@ -1,0 +1,557 @@
+﻿2026-12-02T08:10:20.1402231Z Current runner version: '2.338.2'
+2026-12-02T08:10:20.1437736Z ##[group]Runner Image Provisioner
+2026-12-02T08:10:20.1439039Z Hosted Compute Agent
+2026-12-02T08:10:20.1440042Z Version: 20261111.635
+2026-12-02T08:10:20.1441076Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T08:10:20.1442201Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T08:10:20.1443326Z Worker ID: {e67aa6b0-932c-49fa-a04d-9f879302ef5c}
+2026-12-02T08:10:20.1444374Z Region: westus3
+2026-12-02T08:10:20.1445448Z Cloud: Azure
+2026-12-02T08:10:20.1446289Z ##[endgroup]
+2026-12-02T08:10:20.1448616Z ##[group]Operating System
+2026-12-02T08:10:20.1449711Z Ubuntu
+2026-12-02T08:10:20.1450477Z 24.04.5
+2026-12-02T08:10:20.1451273Z LTS
+2026-12-02T08:10:20.1452095Z ##[endgroup]
+2026-12-02T08:10:20.1452952Z ##[group]Runner Image
+2026-12-02T08:10:20.1453951Z Image: ubuntu-24.04
+2026-12-02T08:10:20.1455058Z Version: 20261129.29.1
+2026-12-02T08:10:20.1457515Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-02T08:10:20.1459917Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-02T08:10:20.1461552Z ##[endgroup]
+2026-12-02T08:10:20.1463311Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T08:10:20.1466609Z Contents: read
+2026-12-02T08:10:20.1467510Z Metadata: read
+2026-12-02T08:10:20.1468470Z ##[endgroup]
+2026-12-02T08:10:20.1471510Z Secret source: Actions
+2026-12-02T08:10:20.1472850Z Cache mode: write
+2026-12-02T08:10:20.1474367Z Prepare workflow directory
+2026-12-02T08:10:20.1925798Z Prepare all required actions
+2026-12-02T08:10:20.1993869Z Getting action download info
+2026-12-02T08:10:20.6527669Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-02T08:10:20.7812450Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-02T08:10:20.9978447Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-02T08:10:21.1594248Z Complete job name: core + server (ubuntu-24.04)
+2026-12-02T08:10:21.2514501Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-02T08:10:21.2515814Z with:
+2026-12-02T08:10:21.2516222Z   repository: Ashwinlance/OpenConvert
+2026-12-02T08:10:21.2519580Z   token: ***
+2026-12-02T08:10:21.2519946Z   ssh-strict: true
+2026-12-02T08:10:21.2520332Z   ssh-user: git
+2026-12-02T08:10:21.2520711Z   persist-credentials: true
+2026-12-02T08:10:21.2521123Z   clean: true
+2026-12-02T08:10:21.2521503Z   sparse-checkout-cone-mode: true
+2026-12-02T08:10:21.2521945Z   fetch-depth: 1
+2026-12-02T08:10:21.2522318Z   fetch-tags: false
+2026-12-02T08:10:21.2522695Z   show-progress: true
+2026-12-02T08:10:21.2523070Z   lfs: false
+2026-12-02T08:10:21.2523423Z   submodules: false
+2026-12-02T08:10:21.2523799Z   set-safe-directory: true
+2026-12-02T08:10:21.2524253Z   allow-unsafe-pr-checkout: false
+2026-12-02T08:10:21.2525200Z env:
+2026-12-02T08:10:21.2525560Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:10:21.2525964Z   NODE_VERSION: 24.20.0
+2026-12-02T08:10:21.2526407Z   RUST_VERSION: 1.100.0
+2026-12-02T08:10:21.2527025Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:10:21.2527710Z ##[endgroup]
+2026-12-02T08:10:21.4988350Z Syncing repository: Ashwinlance/OpenConvert
+2026-12-02T08:10:21.4995324Z ##[group]Getting Git version info
+2026-12-02T08:10:21.4996530Z Working directory is '/home/runner/work/OpenConvert/OpenConvert'
+2026-12-02T08:10:21.5059780Z [command]/usr/bin/git version
+2026-12-02T08:10:21.5250710Z git version 2.56.1
+2026-12-02T08:10:21.5367476Z ##[endgroup]
+2026-12-02T08:10:21.5417771Z Temporarily overriding HOME='/home/runner/work/_temp/cd943a2b-b4d3-46e5-8926-00a2c6d347f2' before making global git config changes
+2026-12-02T08:10:21.5421494Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T08:10:21.5425513Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OpenConvert/OpenConvert
+2026-12-02T08:10:21.5427874Z Deleting the contents of '/home/runner/work/OpenConvert/OpenConvert'
+2026-12-02T08:10:21.5429198Z ##[group]Determining repository object format
+2026-12-02T08:10:21.5430218Z ##[endgroup]
+2026-12-02T08:10:21.5431100Z ##[group]Initializing the repository
+2026-12-02T08:10:21.5431895Z [command]/usr/bin/git init /home/runner/work/OpenConvert/OpenConvert
+2026-12-02T08:10:21.5497331Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T08:10:21.5500470Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T08:10:21.5503204Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T08:10:21.5535116Z hint: call:
+2026-12-02T08:10:21.5538343Z hint:
+2026-12-02T08:10:21.5539696Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T08:10:21.5541015Z hint:
+2026-12-02T08:10:21.5542332Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T08:10:21.5547893Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T08:10:21.5549970Z hint:
+2026-12-02T08:10:21.5550995Z hint: 	git branch -m <name>
+2026-12-02T08:10:21.5552219Z hint:
+2026-12-02T08:10:21.5553517Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T08:10:21.5556347Z Initialized empty Git repository in /home/runner/work/OpenConvert/OpenConvert/.git/
+2026-12-02T08:10:21.5560510Z [command]/usr/bin/git remote add origin https://github.com/Ashwinlance/OpenConvert
+2026-12-02T08:10:21.5623198Z ##[endgroup]
+2026-12-02T08:10:21.5625472Z ##[group]Disabling automatic garbage collection
+2026-12-02T08:10:21.5626857Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T08:10:21.5709035Z ##[endgroup]
+2026-12-02T08:10:21.5711792Z ##[group]Setting up auth
+2026-12-02T08:10:21.5713831Z Removing SSH command configuration
+2026-12-02T08:10:21.5724511Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T08:10:21.5799610Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T08:10:21.6301814Z Removing HTTP extra header
+2026-12-02T08:10:21.6303427Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T08:10:21.6358658Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T08:10:21.6613439Z Removing includeIf entries pointing to credentials config files
+2026-12-02T08:10:21.6615147Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T08:10:21.6653545Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T08:10:21.6850364Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-2f031b20-9d4e-425f-b9df-a8e7bbd705e3.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T08:10:21.6892487Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git.path /home/runner/work/_temp/git-credentials-2f031b20-9d4e-425f-b9df-a8e7bbd705e3.config
+2026-12-02T08:10:21.6926938Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2f031b20-9d4e-425f-b9df-a8e7bbd705e3.config
+2026-12-02T08:10:21.6963317Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2f031b20-9d4e-425f-b9df-a8e7bbd705e3.config
+2026-12-02T08:10:21.6995675Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2f031b20-9d4e-425f-b9df-a8e7bbd705e3.config
+2026-12-02T08:10:21.7027484Z ##[endgroup]
+2026-12-02T08:10:21.7029189Z ##[group]Fetching the repository
+2026-12-02T08:10:21.7035852Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6fcb7bde0dddf4739c816dbeff424c1fa6f5b9bf:refs/remotes/origin/ci/m5-first-run
+2026-12-02T08:10:22.4044202Z From https://github.com/Ashwinlance/OpenConvert
+2026-12-02T08:10:22.4180889Z  * [new ref]         6fcb7bde0dddf4739c816dbeff424c1fa6f5b9bf -> origin/ci/m5-first-run
+2026-12-02T08:10:22.4184743Z [command]/usr/bin/git branch --list --remote origin/ci/m5-first-run
+2026-12-02T08:10:22.4186213Z   origin/ci/m5-first-run
+2026-12-02T08:10:22.4195776Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/m5-first-run
+2026-12-02T08:10:22.4205186Z 6fcb7bde0dddf4739c816dbeff424c1fa6f5b9bf
+2026-12-02T08:10:22.4218137Z ##[endgroup]
+2026-12-02T08:10:22.4227403Z ##[group]Determining the checkout info
+2026-12-02T08:10:22.4236155Z ##[endgroup]
+2026-12-02T08:10:22.4237649Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T08:10:22.4242881Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T08:10:22.4246956Z ##[group]Checking out the ref
+2026-12-02T08:10:22.4249870Z [command]/usr/bin/git checkout --progress --force -B ci/m5-first-run refs/remotes/origin/ci/m5-first-run
+2026-12-02T08:10:22.4443080Z Switched to a new branch 'ci/m5-first-run'
+2026-12-02T08:10:22.4445578Z branch 'ci/m5-first-run' set up to track 'origin/ci/m5-first-run'.
+2026-12-02T08:10:22.4449768Z ##[endgroup]
+2026-12-02T08:10:22.4494492Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T08:10:22.4523055Z 6fcb7bde0dddf4739c816dbeff424c1fa6f5b9bf
+2026-12-02T08:10:22.4833545Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-12-02T08:10:22.4834400Z with:
+2026-12-02T08:10:22.4835018Z   python-version: 3.12.1
+2026-12-02T08:10:22.4835562Z   check-latest: false
+2026-12-02T08:10:22.4839352Z   token: ***
+2026-12-02T08:10:22.4840008Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-02T08:10:22.4840797Z   update-environment: true
+2026-12-02T08:10:22.4841333Z   allow-prereleases: false
+2026-12-02T08:10:22.4841848Z   freethreaded: false
+2026-12-02T08:10:22.4842322Z env:
+2026-12-02T08:10:22.4842752Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:10:22.4843271Z   NODE_VERSION: 24.20.0
+2026-12-02T08:10:22.4843780Z   RUST_VERSION: 1.100.0
+2026-12-02T08:10:22.4844523Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:10:22.4845433Z ##[endgroup]
+2026-12-02T08:10:22.6904211Z ##[group]Installed versions
+2026-12-02T08:10:22.6910959Z Version 3.12.1 was not found in the local cache
+2026-12-02T08:10:23.8369472Z Version 3.12.1 is available for downloading
+2026-12-02T08:10:23.8370449Z Download from "https://github.com/actions/python-versions/releases/download/3.12.1-11057762749/python-3.12.1-linux-24.04-x64.tar.gz"
+2026-12-02T08:10:25.7066983Z Extract downloaded archive
+2026-12-02T08:10:25.7201635Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/b55ecbdf-a29d-4b17-a46e-bd3075c8960d -f /home/runner/work/_temp/7b1f010c-4fd9-46f1-a525-24065a7a3b28
+2026-12-02T08:10:27.8962349Z Execute installation script
+2026-12-02T08:10:27.9064491Z Check if Python hostedtoolcache folder exist...
+2026-12-02T08:10:27.9085585Z Create Python 3.12.1 folder
+2026-12-02T08:10:27.9095798Z Copy Python binaries to hostedtoolcache folder
+2026-12-02T08:10:28.2020944Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-02T08:10:28.2092503Z Upgrading pip...
+2026-12-02T08:10:31.0297643Z Looking in links: /tmp/tmpptl51ha2
+2026-12-02T08:10:31.0309881Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.1/x64/lib/python3.12/site-packages (23.2.1)
+2026-12-02T08:10:32.1842530Z Collecting pip
+2026-12-02T08:10:32.1844490Z Obtaining dependency information for pip from https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl.metadata
+2026-12-02T08:10:32.2414012Z Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-12-02T08:10:32.2566529Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-12-02T08:10:32.4075878Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 13.2 MB/s eta 0:00:00
+2026-12-02T08:10:32.4076988Z 
+2026-12-02T08:10:32.4240392Z Installing collected packages: pip
+2026-12-02T08:10:32.4242902Z Attempting uninstall: pip
+2026-12-02T08:10:32.4270660Z Found existing installation: pip 23.2.1
+2026-12-02T08:10:32.4574455Z Uninstalling pip-23.2.1:
+2026-12-02T08:10:32.4627928Z Successfully uninstalled pip-23.2.1
+2026-12-02T08:10:33.3341280Z Successfully installed pip-26.3
+2026-12-02T08:10:33.3981776Z Create complete file
+2026-12-02T08:10:33.4031548Z Successfully set up CPython (3.12.1)
+2026-12-02T08:10:33.4033126Z ##[endgroup]
+2026-12-02T08:10:33.4190333Z ##[group]Run python -m pip install --upgrade pip
+2026-12-02T08:10:33.4190863Z [36;1mpython -m pip install --upgrade pip[0m
+2026-12-02T08:10:33.4191693Z [36;1mpython -m pip install -e "packages/core[test,dev-ffmpeg]" -e apps/server httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0[0m
+2026-12-02T08:10:33.4225563Z shell: /usr/bin/bash -e {0}
+2026-12-02T08:10:33.4225881Z env:
+2026-12-02T08:10:33.4226094Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:10:33.4226329Z   NODE_VERSION: 24.20.0
+2026-12-02T08:10:33.4226551Z   RUST_VERSION: 1.100.0
+2026-12-02T08:10:33.4226923Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:10:33.4227400Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:33.4227826Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib/pkgconfig
+2026-12-02T08:10:33.4228238Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:33.4228671Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:33.4229032Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:33.4229400Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib
+2026-12-02T08:10:33.4229716Z ##[endgroup]
+2026-12-02T08:10:33.7206495Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.1/x64/lib/python3.12/site-packages (26.3)
+2026-12-02T08:10:34.3589550Z Obtaining file:///home/runner/work/OpenConvert/OpenConvert/packages/core
+2026-12-02T08:10:34.3605619Z   Installing build dependencies: started
+2026-12-02T08:10:35.2885974Z   Installing build dependencies: finished with status 'done'
+2026-12-02T08:10:35.2892464Z   Checking if build backend supports build_editable: started
+2026-12-02T08:10:35.6749199Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-02T08:10:35.6756323Z   Getting requirements to build editable: started
+2026-12-02T08:10:36.1831046Z   Getting requirements to build editable: finished with status 'done'
+2026-12-02T08:10:36.1845787Z   Preparing editable metadata (pyproject.toml): started
+2026-12-02T08:10:36.3595997Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-02T08:10:36.3624120Z Obtaining file:///home/runner/work/OpenConvert/OpenConvert/apps/server
+2026-12-02T08:10:36.3643167Z   Installing build dependencies: started
+2026-12-02T08:10:36.8475171Z   Installing build dependencies: finished with status 'done'
+2026-12-02T08:10:36.8496101Z   Checking if build backend supports build_editable: started
+2026-12-02T08:10:37.1116365Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-02T08:10:37.1118840Z   Getting requirements to build editable: started
+2026-12-02T08:10:37.4106278Z   Getting requirements to build editable: finished with status 'done'
+2026-12-02T08:10:37.4111151Z   Preparing editable metadata (pyproject.toml): started
+2026-12-02T08:10:37.5895861Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-02T08:10:37.6555735Z Collecting httpx==0.28.1
+2026-12-02T08:10:37.7058730Z   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+2026-12-02T08:10:37.7365870Z Collecting pytest==8.3.4
+2026-12-02T08:10:37.7399443Z   Downloading pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
+2026-12-02T08:10:37.7531644Z Collecting pytest-cov==6.0.0
+2026-12-02T08:10:37.7570043Z   Downloading pytest_cov-6.0.0-py3-none-any.whl.metadata (27 kB)
+2026-12-02T08:10:38.0484248Z Collecting ruff==0.8.4
+2026-12-02T08:10:38.0528624Z   Downloading ruff-0.8.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
+2026-12-02T08:10:38.1287869Z Collecting pypdfium2==4.30.0
+2026-12-02T08:10:38.1323237Z   Downloading pypdfium2-4.30.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (48 kB)
+2026-12-02T08:10:38.2694215Z Collecting pillow<14,>=11.0 (from openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:38.2731871Z   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-12-02T08:10:38.2938198Z Collecting pypdf<6,>=5.1 (from openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:38.2971818Z   Downloading pypdf-5.9.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-02T08:10:38.4637637Z Collecting cryptography>=44 (from openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:38.4686725Z   Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+2026-12-02T08:10:38.5047597Z Collecting fastapi<0.116,>=0.115 (from openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:38.5082747Z   Downloading fastapi-0.115.14-py3-none-any.whl.metadata (27 kB)
+2026-12-02T08:10:38.5304922Z Collecting uvicorn<0.33,>=0.32 (from openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:38.5335756Z   Downloading uvicorn-0.32.1-py3-none-any.whl.metadata (6.6 kB)
+2026-12-02T08:10:38.5495829Z Collecting imageio-ffmpeg==0.6.0 (from openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:38.5529701Z   Downloading imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+2026-12-02T08:10:38.5692665Z Collecting anyio (from httpx==0.28.1)
+2026-12-02T08:10:38.5727525Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-02T08:10:38.5942265Z Collecting certifi (from httpx==0.28.1)
+2026-12-02T08:10:38.5977431Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-02T08:10:38.6111544Z Collecting httpcore==1.* (from httpx==0.28.1)
+2026-12-02T08:10:38.6144721Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-02T08:10:38.6287900Z Collecting idna (from httpx==0.28.1)
+2026-12-02T08:10:38.6322838Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-12-02T08:10:38.6433658Z Collecting iniconfig (from pytest==8.3.4)
+2026-12-02T08:10:38.6472679Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-02T08:10:38.6608143Z Collecting packaging (from pytest==8.3.4)
+2026-12-02T08:10:38.6641924Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-02T08:10:38.6752282Z Collecting pluggy<2,>=1.5 (from pytest==8.3.4)
+2026-12-02T08:10:38.6783460Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-02T08:10:39.0413934Z Collecting coverage>=7.5 (from coverage[toml]>=7.5->pytest-cov==6.0.0)
+2026-12-02T08:10:39.0448965Z   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+2026-12-02T08:10:39.0670778Z Collecting starlette<0.47.0,>=0.40.0 (from fastapi<0.116,>=0.115->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:39.0706241Z   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+2026-12-02T08:10:39.1866560Z Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi<0.116,>=0.115->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:39.1905632Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-02T08:10:39.2115439Z Collecting typing-extensions>=4.8.0 (from fastapi<0.116,>=0.115->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:39.2150296Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-02T08:10:39.2258335Z Collecting h11>=0.16 (from httpcore==1.*->httpx==0.28.1)
+2026-12-02T08:10:39.2330293Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-02T08:10:39.2442736Z Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi<0.116,>=0.115->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:39.2476395Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-02T08:10:39.8389551Z Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi<0.116,>=0.115->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:39.8430940Z   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-02T08:10:39.8531218Z Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi<0.116,>=0.115->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:39.8562493Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-02T08:10:39.8751415Z Collecting click>=7.0 (from uvicorn<0.33,>=0.32->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:39.8784978Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-02T08:10:39.9644258Z Collecting cffi>=2.0.0 (from cryptography>=44->openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:39.9678654Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-02T08:10:39.9791722Z Collecting pycparser (from cffi>=2.0.0->cryptography>=44->openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:39.9823877Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-02T08:10:39.9929714Z Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+2026-12-02T08:10:39.9979880Z Downloading pytest-8.3.4-py3-none-any.whl (343 kB)
+2026-12-02T08:10:40.0042166Z Downloading pytest_cov-6.0.0-py3-none-any.whl (22 kB)
+2026-12-02T08:10:40.0092291Z Downloading ruff-0.8.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.2 MB)
+2026-12-02T08:10:40.0638390Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.2/11.2 MB 221.9 MB/s  0:00:00
+2026-12-02T08:10:40.0673143Z Downloading pypdfium2-4.30.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.8 MB)
+2026-12-02T08:10:40.0776359Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 325.2 MB/s  0:00:00
+2026-12-02T08:10:40.0813900Z Downloading imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl (29.5 MB)
+2026-12-02T08:10:40.1538204Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.5/29.5 MB 419.0 MB/s  0:00:00
+2026-12-02T08:10:40.1573383Z Downloading fastapi-0.115.14-py3-none-any.whl (95 kB)
+2026-12-02T08:10:40.1624959Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-02T08:10:40.1674068Z Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2026-12-02T08:10:40.1876650Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 402.0 MB/s  0:00:00
+2026-12-02T08:10:40.1905427Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-02T08:10:40.1947328Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-02T08:10:40.2004075Z Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-02T08:10:40.2089166Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 318.9 MB/s  0:00:00
+2026-12-02T08:10:40.2130029Z Downloading pypdf-5.9.0-py3-none-any.whl (313 kB)
+2026-12-02T08:10:40.2184733Z Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+2026-12-02T08:10:40.2233951Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-02T08:10:40.2318816Z Downloading uvicorn-0.32.1-py3-none-any.whl (63 kB)
+2026-12-02T08:10:40.2372760Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-02T08:10:40.2422065Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-02T08:10:40.2473472Z Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+2026-12-02T08:10:40.2528368Z Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+2026-12-02T08:10:40.2676357Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 394.4 MB/s  0:00:00
+2026-12-02T08:10:40.2701695Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-12-02T08:10:40.2767136Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-02T08:10:40.2814818Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-12-02T08:10:40.2868818Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-02T08:10:40.2913701Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-02T08:10:40.2975510Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-02T08:10:40.3017711Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-02T08:10:40.3063273Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-02T08:10:40.3115856Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-02T08:10:40.4369218Z Building wheels for collected packages: openconvert-core, openconvert-server
+2026-12-02T08:10:40.4378460Z   Building editable for openconvert-core (pyproject.toml): started
+2026-12-02T08:10:40.6326343Z   Building editable for openconvert-core (pyproject.toml): finished with status 'done'
+2026-12-02T08:10:40.6328121Z   Created wheel for openconvert-core: filename=openconvert_core-0.1.0.dev0-0.editable-py3-none-any.whl size=2391 sha256=e336dafd38f4af0bbb08237b7771eb19c1168487e7273190ad03dc39792f0beb
+2026-12-02T08:10:40.6329870Z   Stored in directory: /tmp/pip-ephem-wheel-cache-0ikwk98o/wheels/44/f7/21/0e111bfee7bd5568607da04ba42ee3ab01231ce18fe0d21d3d
+2026-12-02T08:10:40.6335542Z   Building editable for openconvert-server (pyproject.toml): started
+2026-12-02T08:10:40.8296599Z   Building editable for openconvert-server (pyproject.toml): finished with status 'done'
+2026-12-02T08:10:40.8307284Z   Created wheel for openconvert-server: filename=openconvert_server-0.1.0.dev0-0.editable-py3-none-any.whl size=1835 sha256=647a8d860db58fc58dc340402766ced1b7abf31de23d5b35851f0808458350bd
+2026-12-02T08:10:40.8309768Z   Stored in directory: /tmp/pip-ephem-wheel-cache-0ikwk98o/wheels/a2/e6/78/e40ef079cf9cadb88afd9b48221d23e93231b82d895ab1abd8
+2026-12-02T08:10:40.8311141Z Successfully built openconvert-core openconvert-server
+2026-12-02T08:10:40.8888830Z Installing collected packages: typing-extensions, ruff, pypdfium2, pypdf, pycparser, pluggy, pillow, packaging, iniconfig, imageio-ffmpeg, idna, h11, coverage, click, certifi, annotated-types, uvicorn, typing-inspection, pytest, pydantic-core, httpcore, cffi, anyio, starlette, pytest-cov, pydantic, httpx, cryptography, openconvert-core, fastapi, openconvert-server
+2026-12-02T08:10:43.5203286Z 
+2026-12-02T08:10:43.5233245Z Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 cffi-2.1.1 click-8.5.1 coverage-7.18.0 cryptography-51.0.0 fastapi-0.115.14 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 imageio-ffmpeg-0.6.0 iniconfig-2.3.1 openconvert-core-0.1.0.dev0 openconvert-server-0.1.0.dev0 packaging-26.4 pillow-13.0.0 pluggy-1.7.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pypdf-5.9.0 pypdfium2-4.30.0 pytest-8.3.4 pytest-cov-6.0.0 ruff-0.8.4 starlette-0.46.2 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.32.1
+2026-12-02T08:10:43.7104306Z ##[group]Run ruff check packages apps/server tests spikes infrastructure apps/desktop/build.py apps/desktop/sidecar
+2026-12-02T08:10:43.7105390Z [36;1mruff check packages apps/server tests spikes infrastructure apps/desktop/build.py apps/desktop/sidecar[0m
+2026-12-02T08:10:43.7132887Z shell: /usr/bin/bash -e {0}
+2026-12-02T08:10:43.7133150Z env:
+2026-12-02T08:10:43.7133346Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:10:43.7133576Z   NODE_VERSION: 24.20.0
+2026-12-02T08:10:43.7133796Z   RUST_VERSION: 1.100.0
+2026-12-02T08:10:43.7134165Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:10:43.7134988Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.7135404Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib/pkgconfig
+2026-12-02T08:10:43.7135817Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.7136190Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.7136598Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.7136968Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib
+2026-12-02T08:10:43.7137279Z ##[endgroup]
+2026-12-02T08:10:43.7447942Z All checks passed!
+2026-12-02T08:10:43.7485319Z ##[group]Run openconvert engines
+2026-12-02T08:10:43.7485644Z [36;1mopenconvert engines[0m
+2026-12-02T08:10:43.7512704Z shell: /usr/bin/bash -e {0}
+2026-12-02T08:10:43.7512978Z env:
+2026-12-02T08:10:43.7513175Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:10:43.7513404Z   NODE_VERSION: 24.20.0
+2026-12-02T08:10:43.7513616Z   RUST_VERSION: 1.100.0
+2026-12-02T08:10:43.7513996Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:10:43.7514488Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.7515202Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib/pkgconfig
+2026-12-02T08:10:43.7515623Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.7515992Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.7516356Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.7516793Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib
+2026-12-02T08:10:43.7517113Z ##[endgroup]
+2026-12-02T08:10:44.5636272Z [ok ] pillow          13.0.0                       MIT-CMU (HPND)                 
+2026-12-02T08:10:44.5637749Z [ok ] ffmpeg          7.0.2-static                 GPL                            
+2026-12-02T08:10:44.5639229Z [ok ] pypdf           5.9.0                        BSD-3-Clause                   
+2026-12-02T08:10:44.5640728Z [ok ] pdfium          pypdfium2 4.30.0 / pdfium 6462 Apache-2.0 / BSD-3-Clause      
+2026-12-02T08:10:44.5642371Z [N/A] ghostscript                                  AGPL-3.0                       Ghostscript not installed
+2026-12-02T08:10:44.5644017Z [N/A] qpdf                                         Apache-2.0                     qpdf not installed
+2026-12-02T08:10:44.5645655Z [N/A] libreoffice                                  MPL-2.0                        LibreOffice not installed
+2026-12-02T08:10:44.5647280Z [N/A] calibre                                      GPL-3.0                        Calibre not installed
+2026-12-02T08:10:44.5649076Z [N/A] ocrmypdf                                     MPL-2.0 (OCRmyPDF) / Apache-2.0 (Tesseract) OCRmyPDF/Tesseract not installed
+2026-12-02T08:10:44.5650150Z [ok ] stdlib-archive  python 3.12.1                PSF-2.0                        
+2026-12-02T08:10:44.5650980Z [ok ] 7zip            23.01                        LGPL-2.1 (+ unRAR restriction for RAR) 
+2026-12-02T08:10:44.5999246Z ##[group]Run python -m pytest -q -rs --cov=openconvert --cov=openconvert_server --cov-report=term --cov-report=xml:reports/coverage.xml --junitxml=reports/pytest.xml --cov-fail-under=75
+2026-12-02T08:10:44.6000472Z [36;1mpython -m pytest -q -rs --cov=openconvert --cov=openconvert_server --cov-report=term --cov-report=xml:reports/coverage.xml --junitxml=reports/pytest.xml --cov-fail-under=75[0m
+2026-12-02T08:10:44.6027697Z shell: /usr/bin/bash -e {0}
+2026-12-02T08:10:44.6027983Z env:
+2026-12-02T08:10:44.6028187Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:10:44.6028417Z   NODE_VERSION: 24.20.0
+2026-12-02T08:10:44.6108603Z   RUST_VERSION: 1.100.0
+2026-12-02T08:10:44.6109322Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:10:44.6110085Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:44.6110806Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib/pkgconfig
+2026-12-02T08:10:44.6111628Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:44.6112480Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:44.6112989Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:44.6113535Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib
+2026-12-02T08:10:44.6113982Z ##[endgroup]
+2026-12-02T08:11:17.5671341Z ..........................sssssssssss....sssssssss...................... [ 26%]
+2026-12-02T08:11:33.7814994Z ........................................................................ [ 53%]
+2026-12-02T08:11:48.9579009Z ..............................................s......................... [ 80%]
+2026-12-02T08:11:51.1197054Z .....................................................                    [100%]
+2026-12-02T08:11:51.1198008Z =============================== warnings summary ===============================
+2026-12-02T08:11:51.1199193Z ../../../../../opt/hostedtoolcache/Python/3.12.1/x64/lib/python3.12/site-packages/starlette/testclient.py:37
+2026-12-02T08:11:51.1201407Z   /opt/hostedtoolcache/Python/3.12.1/x64/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+2026-12-02T08:11:51.1203183Z     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+2026-12-02T08:11:51.1203959Z 
+2026-12-02T08:11:51.1204850Z tests/engines/test_rar_archives.py::test_zip_with_duplicate_member_names
+2026-12-02T08:11:51.1206985Z   /opt/hostedtoolcache/Python/3.12.1/x64/lib/python3.12/zipfile/__init__.py:1590: UserWarning: Duplicate name: 'same.txt'
+2026-12-02T08:11:51.1209009Z     return self._open_to_write(zinfo, force_zip64=force_zip64)
+2026-12-02T08:11:51.1209897Z 
+2026-12-02T08:11:51.1210627Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-02T08:11:51.1212373Z - generated xml file: /home/runner/work/OpenConvert/OpenConvert/reports/pytest.xml -
+2026-12-02T08:11:51.1213584Z 
+2026-12-02T08:11:51.1214233Z ---------- coverage: platform linux, python 3.12.1-final-0 -----------
+2026-12-02T08:11:51.1215718Z Name                                                   Stmts   Miss  Cover
+2026-12-02T08:11:51.1216999Z --------------------------------------------------------------------------
+2026-12-02T08:11:51.1218474Z apps/server/src/openconvert_server/__init__.py             1      0   100%
+2026-12-02T08:11:51.1220095Z apps/server/src/openconvert_server/__main__.py            24     24     0%
+2026-12-02T08:11:51.1221683Z apps/server/src/openconvert_server/app.py                289     16    94%
+2026-12-02T08:11:51.1223249Z apps/server/src/openconvert_server/security.py            43      2    95%
+2026-12-02T08:11:51.1224942Z apps/server/src/openconvert_server/settings.py            51     18    65%
+2026-12-02T08:11:51.1226569Z apps/server/src/openconvert_server/store.py              118     22    81%
+2026-12-02T08:11:51.1228544Z apps/server/src/openconvert_server/worker_main.py         35     35     0%
+2026-12-02T08:11:51.1230181Z apps/server/src/openconvert_server/worker_pool.py        195     33    83%
+2026-12-02T08:11:51.1231811Z packages/core/src/openconvert/__init__.py                  1      0   100%
+2026-12-02T08:11:51.1233391Z packages/core/src/openconvert/cli.py                      79      4    95%
+2026-12-02T08:11:51.1235141Z packages/core/src/openconvert/engines/__init__.py         13      0   100%
+2026-12-02T08:11:51.1236836Z packages/core/src/openconvert/engines/archive.py          19      0   100%
+2026-12-02T08:11:51.1238531Z packages/core/src/openconvert/engines/archive_ops.py     210     30    86%
+2026-12-02T08:11:51.1240094Z packages/core/src/openconvert/engines/base.py            100     12    88%
+2026-12-02T08:11:51.1241701Z packages/core/src/openconvert/engines/cli.py              57     20    65%
+2026-12-02T08:11:51.1243221Z packages/core/src/openconvert/engines/ebook_ocr.py        84     55    35%
+2026-12-02T08:11:51.1244952Z packages/core/src/openconvert/engines/ffmpeg.py          217     23    89%
+2026-12-02T08:11:51.1251567Z packages/core/src/openconvert/engines/libreoffice.py      54     30    44%
+2026-12-02T08:11:51.1253176Z packages/core/src/openconvert/engines/pdf.py              32      4    88%
+2026-12-02T08:11:51.1254795Z packages/core/src/openconvert/engines/pdf_ops.py         125      8    94%
+2026-12-02T08:11:51.1256342Z packages/core/src/openconvert/engines/pdfium.py           20      2    90%
+2026-12-02T08:11:51.1257617Z packages/core/src/openconvert/engines/pdfium_ops.py       44     44     0%
+2026-12-02T08:11:51.1258512Z packages/core/src/openconvert/engines/pdftools.py         65     39    40%
+2026-12-02T08:11:51.1259424Z packages/core/src/openconvert/engines/pillow.py           38      2    95%
+2026-12-02T08:11:51.1260299Z packages/core/src/openconvert/engines/pillow_ops.py      137     10    93%
+2026-12-02T08:11:51.1261167Z packages/core/src/openconvert/engines/sevenzip.py        118      8    93%
+2026-12-02T08:11:51.1262047Z packages/core/src/openconvert/engines/verify_ops.py       83     83     0%
+2026-12-02T08:11:51.1262926Z packages/core/src/openconvert/errors.py                   22      0   100%
+2026-12-02T08:11:51.1263784Z packages/core/src/openconvert/formats.py                 171     34    80%
+2026-12-02T08:11:51.1264756Z packages/core/src/openconvert/options.py                  49      1    98%
+2026-12-02T08:11:51.1265580Z packages/core/src/openconvert/policy.py                   25      0   100%
+2026-12-02T08:11:51.1266401Z packages/core/src/openconvert/registry.py                 63      1    98%
+2026-12-02T08:11:51.1267213Z packages/core/src/openconvert/runner.py                  229     15    93%
+2026-12-02T08:11:51.1268033Z packages/core/src/openconvert/sandbox.py                 152     64    58%
+2026-12-02T08:11:51.1268846Z packages/core/src/openconvert/worker.py                   44      5    89%
+2026-12-02T08:11:51.1269667Z --------------------------------------------------------------------------
+2026-12-02T08:11:51.1270453Z TOTAL                                                   3007    644    79%
+2026-12-02T08:11:51.1271166Z Coverage XML written to file reports/coverage.xml
+2026-12-02T08:11:51.1271656Z 
+2026-12-02T08:11:51.1272053Z Required test coverage of 75% reached. Total coverage: 78.58%
+2026-12-02T08:11:51.1272963Z =========================== short test summary info ============================
+2026-12-02T08:11:51.1273887Z SKIPPED [8] tests/engines/test_m3_engines.py:25: libreoffice: LibreOffice not installed
+2026-12-02T08:11:51.1275278Z SKIPPED [2] tests/engines/test_m3_engines.py:25: ghostscript: Ghostscript not installed
+2026-12-02T08:11:51.1276393Z SKIPPED [1] tests/engines/test_m3_engines.py:25: qpdf: qpdf not installed
+2026-12-02T08:11:51.1277373Z SKIPPED [7] tests/engines/test_m3_engines.py:25: calibre: Calibre not installed
+2026-12-02T08:11:51.1278459Z SKIPPED [2] tests/engines/test_m3_engines.py:25: ocrmypdf: OCRmyPDF/Tesseract not installed
+2026-12-02T08:11:51.1280004Z SKIPPED [1] tests/server/test_multiworker.py:144: set OPENCONVERT_TEST_PG_URL to run against PostgreSQL
+2026-12-02T08:11:51.1281128Z 248 passed, 21 skipped, 2 warnings in 65.92s (0:01:05)
+2026-12-02T08:11:51.2531587Z ##[group]Run python spikes/engine_verification.py /home/runner/work/_temp/spike
+2026-12-02T08:11:51.2532135Z [36;1mpython spikes/engine_verification.py /home/runner/work/_temp/spike[0m
+2026-12-02T08:11:51.2558683Z shell: /usr/bin/bash -e {0}
+2026-12-02T08:11:51.2558938Z env:
+2026-12-02T08:11:51.2559138Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:11:51.2559365Z   NODE_VERSION: 24.20.0
+2026-12-02T08:11:51.2559574Z   RUST_VERSION: 1.100.0
+2026-12-02T08:11:51.2559938Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:11:51.2560419Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:11:51.2560822Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib/pkgconfig
+2026-12-02T08:11:51.2561236Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:11:51.2561759Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:11:51.2562165Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:11:51.2562542Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib
+2026-12-02T08:11:51.2562852Z ##[endgroup]
+2026-12-02T08:12:08.4543374Z [PASS] pillow   png->jpg                         JPEG (1200, 800) RGB
+2026-12-02T08:12:08.4545294Z [PASS] pillow   png->webp                        WEBP (1200, 800) RGBA
+2026-12-02T08:12:08.4546872Z [PASS] pillow   png->tiff                        TIFF (1200, 800) RGBA
+2026-12-02T08:12:08.4548233Z [PASS] pillow   png->bmp                         BMP (1200, 800) RGB
+2026-12-02T08:12:08.4549528Z [PASS] pillow   png->gif                         GIF (1200, 800) P
+2026-12-02T08:12:08.4550800Z [PASS] pillow   png->ico                         ICO (256, 171) RGBA
+2026-12-02T08:12:08.4552104Z [PASS] pillow   png->avif                        AVIF (1200, 800) RGBA
+2026-12-02T08:12:08.4553379Z [PASS] pillow   jpeg quality 95/60/25            {95: 88321, 60: 40059, 25: 30588}
+2026-12-02T08:12:08.4554270Z [PASS] pillow   resize width=600 keep-aspect     (600, 400)
+2026-12-02T08:12:08.4555205Z [PASS] pillow   strip EXIF metadata              before=True after=False
+2026-12-02T08:12:08.4556041Z [PASS] pillow   decompression-bomb guard         DecompressionBombError
+2026-12-02T08:12:08.4557279Z [PASS] ffmpeg   locate binary                    ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+2026-12-02T08:12:08.4558575Z [PASS] ffmpeg   generate 720p30 6s test video    dur=6.0 [('Video', 'h264'), ('Audio', 'aac')]
+2026-12-02T08:12:08.4559540Z [PASS] ffmpeg   mp4->webm (vp9/opus)             dur=6.02 [('Video', 'vp9'), ('Audio', 'opus')]
+2026-12-02T08:12:08.4560456Z [PASS] ffmpeg   mp4->mkv (h265/aac)              dur=6.02 [('Video', 'hevc'), ('Audio', 'aac')]
+2026-12-02T08:12:08.4561349Z [PASS] ffmpeg   mp4->mov (stream copy)           dur=6.0 [('Video', 'h264'), ('Audio', 'aac')]
+2026-12-02T08:12:08.4562312Z [PASS] ffmpeg   mp4->avi (mpeg4/mp3)             dur=6.05 [('Video', 'mpeg4'), ('Audio', 'mp3')]
+2026-12-02T08:12:08.4563342Z [PASS] ffmpeg   compress crf28 + 480p            dur=6.02 [('Video', 'h264'), ('Audio', 'aac')] size 3289766->318508
+2026-12-02T08:12:08.4564344Z [PASS] ffmpeg   fps 30->15                       dur=6.13 [('Video', 'h264'), ('Audio', 'aac')]
+2026-12-02T08:12:08.4565355Z [PASS] ffmpeg   trim 1.0s..3.5s                  dur=2.5 [('Video', 'h264'), ('Audio', 'aac')]
+2026-12-02T08:12:08.4566169Z [PASS] ffmpeg   video->gif (palette)             dur=6.0 [('Video', 'gif')]
+2026-12-02T08:12:08.4566979Z [PASS] ffmpeg   extract mp3 192k                 dur=6.05 [('Audio', 'mp3')]
+2026-12-02T08:12:08.4567808Z [PASS] ffmpeg   extract wav 44.1k stereo         dur=6.02 [('Audio', 'pcm_s16le')]
+2026-12-02T08:12:08.4568648Z [PASS] ffmpeg   extract flac                     dur=6.02 [('Audio', 'flac')]
+2026-12-02T08:12:08.4569447Z [PASS] ffmpeg   extract ogg vorbis               dur=6.02 [('Audio', 'vorbis')]
+2026-12-02T08:12:08.4570608Z [PASS] ffmpeg   extract m4a aac 128k             dur=6.02 [('Audio', 'aac')]
+2026-12-02T08:12:08.4571428Z [PASS] ffmpeg   extract opus mono 64k            dur=6.02 [('Audio', 'opus')]
+2026-12-02T08:12:08.4572243Z [PASS] ffmpeg   loudnorm EBU R128                dur=6.05 [('Audio', 'mp3')]
+2026-12-02T08:12:08.4573089Z [PASS] ffmpeg   corrupted input rejected         exit=183 produced=False
+2026-12-02T08:12:08.4573850Z [PASS] pillow   images->pdf (3 pages)            pages=3
+2026-12-02T08:12:08.4574510Z [PASS] pypdf    merge 3+3 pages                  pages=6
+2026-12-02T08:12:08.4575396Z [PASS] pypdf    split into single pages          3 files
+2026-12-02T08:12:08.4576057Z [PASS] pypdf    rotate page 2 by 90              [0, 90, 0]
+2026-12-02T08:12:08.4576709Z [PASS] pypdf    extract pages 1,3                
+2026-12-02T08:12:08.4577487Z [PASS] pypdf    protect AES-256 + unlock w/ password encrypted=True decrypt=True
+2026-12-02T08:12:08.4578643Z [PASS] stdlib   zip->tar.gz                      ['data/numbers.csv', 'docs/readme.txt']
+2026-12-02T08:12:08.4579539Z [PASS] stdlib   detect zip path traversal        rejected=['../../escape.txt']
+2026-12-02T08:12:08.4580596Z [PASS] stdlib   detect high-ratio archive (bomb) declared=50000000 ratio=1029x (policy limit 100x)
+2026-12-02T08:12:08.4582259Z [PASS] stdlib   magic-byte sniff beats extension {"gradient.png": "png", "three_pages.pdf": "pdf", "sample.zip": "zip", "source.mp4": "isobmff(mp4/mov/m4a/avif/heic)", "actually_png.pdf": "png"}
+2026-12-02T08:12:08.4583453Z 
+2026-12-02T08:12:08.4583941Z 39 passed, 0 failed -> /home/runner/work/_temp/spike/engine-verification.json
+2026-12-02T08:12:08.4903017Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-02T08:12:08.4903414Z with:
+2026-12-02T08:12:08.4903625Z   name: reports-python-ubuntu-24.04
+2026-12-02T08:12:08.4903883Z   path: reports/
+2026-12-02T08:12:08.4904082Z   if-no-files-found: warn
+2026-12-02T08:12:08.4904318Z   compression-level: 6
+2026-12-02T08:12:08.4904529Z   overwrite: false
+2026-12-02T08:12:08.4904994Z   include-hidden-files: false
+2026-12-02T08:12:08.4905223Z   archive: true
+2026-12-02T08:12:08.4905416Z env:
+2026-12-02T08:12:08.4905612Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:12:08.4905836Z   NODE_VERSION: 24.20.0
+2026-12-02T08:12:08.4906045Z   RUST_VERSION: 1.100.0
+2026-12-02T08:12:08.4906408Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:12:08.4906868Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:12:08.4907281Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib/pkgconfig
+2026-12-02T08:12:08.4907736Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:12:08.4908106Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:12:08.4908468Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:12:08.4908833Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib
+2026-12-02T08:12:08.4909148Z ##[endgroup]
+2026-12-02T08:12:08.6442735Z With the provided path, there will be 2 files uploaded
+2026-12-02T08:12:08.6444076Z Artifact name is valid!
+2026-12-02T08:12:08.6447629Z Root directory input is valid!
+2026-12-02T08:12:08.9897533Z Uploading artifact: reports-python-ubuntu-24.04.zip
+2026-12-02T08:12:08.9938081Z Beginning upload of artifact content to blob storage
+2026-12-02T08:12:09.2462575Z Uploaded bytes 11291
+2026-12-02T08:12:09.3024235Z Finished uploading artifact content to blob storage!
+2026-12-02T08:12:09.3025688Z SHA256 digest of uploaded artifact is 0827264cbbc739967ddd7cb54fec5bd7e0a7108448df73c840b82da68e0f4ae5
+2026-12-02T08:12:09.3045764Z Finalizing artifact upload
+2026-12-02T08:12:09.8582332Z Artifact reports-python-ubuntu-24.04 successfully finalized. Artifact ID 15581959966
+2026-12-02T08:12:09.8584044Z Artifact reports-python-ubuntu-24.04 has been successfully uploaded! Final size is 11291 bytes. Artifact ID is 15581959966
+2026-12-02T08:12:09.8588707Z Artifact download URL: https://github.com/Ashwinlance/OpenConvert/actions/runs/46838848665/artifacts/15581959966
+2026-12-02T08:12:09.8755540Z Post job cleanup.
+2026-12-02T08:12:10.0194359Z Post job cleanup.
+2026-12-02T08:12:10.1685490Z [command]/usr/bin/git version
+2026-12-02T08:12:10.1786082Z git version 2.56.1
+2026-12-02T08:12:10.1924504Z Temporarily overriding HOME='/home/runner/work/_temp/9ad15c9e-0b6b-4f4d-b3a2-a966b3138f64' before making global git config changes
+2026-12-02T08:12:10.1929122Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T08:12:10.1945797Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OpenConvert/OpenConvert
+2026-12-02T08:12:10.2019109Z Removing SSH command configuration
+2026-12-02T08:12:10.2020295Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T08:12:10.2086476Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T08:12:10.2394903Z Removing HTTP extra header
+2026-12-02T08:12:10.2409287Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T08:12:10.2470218Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T08:12:10.2890259Z Removing includeIf entries pointing to credentials config files
+2026-12-02T08:12:10.2891106Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T08:12:10.2946713Z includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git.path
+2026-12-02T08:12:10.2949349Z includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git/worktrees/*.path
+2026-12-02T08:12:10.2950373Z includeif.gitdir:/github/workspace/.git.path
+2026-12-02T08:12:10.2951105Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T08:12:10.2969355Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git.path
+2026-12-02T08:12:10.3015416Z /home/runner/work/_temp/git-credentials-2f031b20-9d4e-425f-b9df-a8e7bbd705e3.config
+2026-12-02T08:12:10.3106474Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2f031b20\-9d4e\-425f\-b9df\-a8e7bbd705e3\.config
+2026-12-02T08:12:10.3144889Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git/worktrees/*.path
+2026-12-02T08:12:10.3185702Z /home/runner/work/_temp/git-credentials-2f031b20-9d4e-425f-b9df-a8e7bbd705e3.config
+2026-12-02T08:12:10.3467558Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2f031b20\-9d4e\-425f\-b9df\-a8e7bbd705e3\.config
+2026-12-02T08:12:10.3515968Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-02T08:12:10.3517104Z /github/runner_temp/git-credentials-2f031b20-9d4e-425f-b9df-a8e7bbd705e3.config
+2026-12-02T08:12:10.3519345Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2f031b20\-9d4e\-425f\-b9df\-a8e7bbd705e3\.config
+2026-12-02T08:12:10.3527102Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T08:12:10.3528313Z /github/runner_temp/git-credentials-2f031b20-9d4e-425f-b9df-a8e7bbd705e3.config
+2026-12-02T08:12:10.3530742Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2f031b20\-9d4e\-425f\-b9df\-a8e7bbd705e3\.config
+2026-12-02T08:12:10.3533778Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T08:12:10.3679820Z Removing credentials config '/home/runner/work/_temp/git-credentials-2f031b20-9d4e-425f-b9df-a8e7bbd705e3.config'
+2026-12-02T08:12:10.3812789Z Cleaning up orphan processes

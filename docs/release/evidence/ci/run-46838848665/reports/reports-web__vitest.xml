@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="14" failures="0" errors="0" time="2.047">
+    <testsuite name="src/logic.test.ts" timestamp="2026-12-02T08:11:16.036Z" hostname="runnervm0j63q" tests="11" failures="0" errors="0" skipped="0" time="0.012323962">
+        <testcase classname="src/logic.test.ts" name="findCapability (mirror of server Registry.find) &gt; resolves convert targets to the right engine" time="0.003794258">
+        </testcase>
+        <testcase classname="src/logic.test.ts" name="findCapability (mirror of server Registry.find) &gt; resolves &apos;same&apos; outputs to the input format" time="0.001902765">
+        </testcase>
+        <testcase classname="src/logic.test.ts" name="findCapability (mirror of server Registry.find) &gt; respects multi-input and minimum inputs" time="0.000341578">
+        </testcase>
+        <testcase classname="src/logic.test.ts" name="findCapability (mirror of server Registry.find) &gt; returns null for unsupported pairs" time="0.000147947">
+        </testcase>
+        <testcase classname="src/logic.test.ts" name="availablePlans &gt; offers per-file conversion targets for one image (minus images-to-pdf duplicate)" time="0.001376882">
+        </testcase>
+        <testcase classname="src/logic.test.ts" name="availablePlans &gt; intersects targets across different formats" time="0.0006585">
+        </testcase>
+        <testcase classname="src/logic.test.ts" name="availablePlans &gt; offers merge only for 2+ PDFs, run together" time="0.000956217">
+        </testcase>
+        <testcase classname="src/logic.test.ts" name="availablePlans &gt; unknown content can only be packed" time="0.000189253">
+        </testcase>
+        <testcase classname="src/logic.test.ts" name="availablePlans &gt; is empty without files" time="0.000249836">
+        </testcase>
+        <testcase classname="src/logic.test.ts" name="copy helpers &gt; formats sizes and durations" time="0.000469477">
+        </testcase>
+        <testcase classname="src/logic.test.ts" name="copy helpers &gt; explains error codes without leaking nothing-codes" time="0.000363569">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/SettingsForm.test.tsx" timestamp="2026-12-02T08:11:16.041Z" hostname="runnervm0j63q" tests="3" failures="0" errors="0" skipped="0" time="0.218641973">
+        <testcase classname="src/components/SettingsForm.test.tsx" name="SettingsForm (generated from JSON Schema) &gt; fills defaults but not empty required fields" time="0.001596131">
+        </testcase>
+        <testcase classname="src/components/SettingsForm.test.tsx" name="SettingsForm (generated from JSON Schema) &gt; renders the right control per type, keeps typed values, hides advanced options" time="0.211907302">
+        </testcase>
+        <testcase classname="src/components/SettingsForm.test.tsx" name="SettingsForm (generated from JSON Schema) &gt; says when nothing is configurable" time="0.003871973">
+        </testcase>
+    </testsuite>
+</testsuites>

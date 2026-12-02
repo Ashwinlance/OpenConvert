@@ -1,0 +1,574 @@
+﻿2026-12-02T08:10:19.1341642Z Current runner version: '2.338.2'
+2026-12-02T08:10:19.1413145Z ##[group]Runner Image Provisioner
+2026-12-02T08:10:19.1414621Z Hosted Compute Agent
+2026-12-02T08:10:19.1415355Z Version: 20261111.635
+2026-12-02T08:10:19.1416064Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T08:10:19.1417591Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T08:10:19.1418450Z Worker ID: {96a80f46-79be-49d7-9516-e08fe9eca5cc}
+2026-12-02T08:10:19.1419380Z Region: eastus2
+2026-12-02T08:10:19.1420087Z Cloud: Azure
+2026-12-02T08:10:19.1420744Z ##[endgroup]
+2026-12-02T08:10:19.1422589Z ##[group]Operating System
+2026-12-02T08:10:19.1423452Z Ubuntu
+2026-12-02T08:10:19.1444482Z 24.04.5
+2026-12-02T08:10:19.1445142Z LTS
+2026-12-02T08:10:19.1445904Z ##[endgroup]
+2026-12-02T08:10:19.1446594Z ##[group]Runner Image
+2026-12-02T08:10:19.1447316Z Image: ubuntu-24.04
+2026-12-02T08:10:19.1448138Z Version: 20261122.23.1
+2026-12-02T08:10:19.1449806Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-02T08:10:19.1451919Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-02T08:10:19.1453096Z ##[endgroup]
+2026-12-02T08:10:19.1454960Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T08:10:19.1457682Z Contents: read
+2026-12-02T08:10:19.1458536Z Metadata: read
+2026-12-02T08:10:19.1459209Z ##[endgroup]
+2026-12-02T08:10:19.1461758Z Secret source: Actions
+2026-12-02T08:10:19.1462947Z Cache mode: write
+2026-12-02T08:10:19.1484251Z Prepare workflow directory
+2026-12-02T08:10:19.2508763Z Prepare all required actions
+2026-12-02T08:10:19.2694641Z Getting action download info
+2026-12-02T08:10:19.5853010Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-02T08:10:19.7292662Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-02T08:10:19.8969203Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-02T08:10:20.1471322Z Complete job name: PostgreSQL store (isolated throwaway database)
+2026-12-02T08:10:20.1982315Z ##[group]Checking docker version
+2026-12-02T08:10:20.1993284Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-02T08:10:20.3216313Z '1.48'
+2026-12-02T08:10:20.3238492Z Docker daemon API version: '1.48'
+2026-12-02T08:10:20.3239459Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-02T08:10:20.3423896Z '1.48'
+2026-12-02T08:10:20.3430469Z Docker client API version: '1.48'
+2026-12-02T08:10:20.3436982Z ##[endgroup]
+2026-12-02T08:10:20.3439097Z ##[group]Clean up resources from previous jobs
+2026-12-02T08:10:20.3444818Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=d31adf"
+2026-12-02T08:10:20.3599473Z ##[command]/usr/bin/docker network prune --force --filter "label=d31adf"
+2026-12-02T08:10:20.3749146Z ##[endgroup]
+2026-12-02T08:10:20.3749752Z ##[group]Create local container network
+2026-12-02T08:10:20.3759537Z ##[command]/usr/bin/docker network create --label d31adf github_network_dd4514ef732140739d551e4e417cb0d9
+2026-12-02T08:10:20.4858435Z 7b6894fcb969b0fd38ead9a78945d5fc1ce81b324d4b4d06dcd1c78ef3ab5769
+2026-12-02T08:10:20.4872277Z ##[endgroup]
+2026-12-02T08:10:20.4893321Z ##[group]Starting postgres service container
+2026-12-02T08:10:20.4912157Z ##[command]/usr/bin/docker pull postgres:17.2-alpine
+2026-12-02T08:10:20.7987139Z 17.2-alpine: Pulling from library/postgres
+2026-12-02T08:10:20.8908157Z 1f3e46996e29: Pulling fs layer
+2026-12-02T08:10:20.8909302Z 655763f76ff2: Pulling fs layer
+2026-12-02T08:10:20.8909980Z e63043639b3e: Pulling fs layer
+2026-12-02T08:10:20.8910759Z 4d216e15bb89: Pulling fs layer
+2026-12-02T08:10:20.8911619Z 4814e8dd2bb0: Pulling fs layer
+2026-12-02T08:10:20.8912528Z 84625ef528bf: Pulling fs layer
+2026-12-02T08:10:20.8913433Z 07f3d5609354: Pulling fs layer
+2026-12-02T08:10:20.8914934Z 28bb078c5f92: Pulling fs layer
+2026-12-02T08:10:20.8915907Z 6ab64bc3e7b1: Pulling fs layer
+2026-12-02T08:10:20.8916807Z a2220bc1b389: Pulling fs layer
+2026-12-02T08:10:20.8917668Z 4814e8dd2bb0: Waiting
+2026-12-02T08:10:20.8918530Z 84625ef528bf: Waiting
+2026-12-02T08:10:20.8919382Z 07f3d5609354: Waiting
+2026-12-02T08:10:20.8920187Z 28bb078c5f92: Waiting
+2026-12-02T08:10:20.8921091Z 6ab64bc3e7b1: Waiting
+2026-12-02T08:10:20.8922126Z a2220bc1b389: Waiting
+2026-12-02T08:10:20.8923073Z 4d216e15bb89: Waiting
+2026-12-02T08:10:20.9461488Z 655763f76ff2: Download complete
+2026-12-02T08:10:20.9753367Z e63043639b3e: Verifying Checksum
+2026-12-02T08:10:20.9761491Z e63043639b3e: Download complete
+2026-12-02T08:10:20.9862341Z 1f3e46996e29: Verifying Checksum
+2026-12-02T08:10:20.9864901Z 1f3e46996e29: Download complete
+2026-12-02T08:10:21.0147948Z 4d216e15bb89: Verifying Checksum
+2026-12-02T08:10:21.0149932Z 4d216e15bb89: Download complete
+2026-12-02T08:10:21.0456845Z 84625ef528bf: Verifying Checksum
+2026-12-02T08:10:21.0463895Z 84625ef528bf: Download complete
+2026-12-02T08:10:21.0812757Z 07f3d5609354: Verifying Checksum
+2026-12-02T08:10:21.0832955Z 07f3d5609354: Download complete
+2026-12-02T08:10:21.2115795Z 28bb078c5f92: Verifying Checksum
+2026-12-02T08:10:21.2116829Z 28bb078c5f92: Download complete
+2026-12-02T08:10:21.2117688Z 1f3e46996e29: Pull complete
+2026-12-02T08:10:21.2118543Z 6ab64bc3e7b1: Verifying Checksum
+2026-12-02T08:10:21.2119377Z 6ab64bc3e7b1: Download complete
+2026-12-02T08:10:21.2925209Z a2220bc1b389: Verifying Checksum
+2026-12-02T08:10:21.2926543Z a2220bc1b389: Download complete
+2026-12-02T08:10:21.5105081Z 4814e8dd2bb0: Verifying Checksum
+2026-12-02T08:10:21.5106150Z 4814e8dd2bb0: Download complete
+2026-12-02T08:10:22.5562916Z 655763f76ff2: Pull complete
+2026-12-02T08:10:24.9316549Z e63043639b3e: Pull complete
+2026-12-02T08:10:24.9440770Z 4d216e15bb89: Pull complete
+2026-12-02T08:10:29.4971358Z 4814e8dd2bb0: Pull complete
+2026-12-02T08:10:29.5157243Z 84625ef528bf: Pull complete
+2026-12-02T08:10:29.5398837Z 07f3d5609354: Pull complete
+2026-12-02T08:10:29.5557148Z 28bb078c5f92: Pull complete
+2026-12-02T08:10:29.5667579Z 6ab64bc3e7b1: Pull complete
+2026-12-02T08:10:29.5821077Z a2220bc1b389: Pull complete
+2026-12-02T08:10:29.5860696Z Digest: sha256:7e5df973a74872482e320dcbdeb055e178d6f42de0558b083892c50cda833c96
+2026-12-02T08:10:29.5871412Z Status: Downloaded newer image for postgres:17.2-alpine
+2026-12-02T08:10:29.5880973Z docker.io/library/postgres:17.2-alpine
+2026-12-02T08:10:29.5970513Z ##[command]/usr/bin/docker create --name ace9ff576b3745c29cd8501e8817c812_postgres172alpine_a2ec34 --label d31adf --network github_network_dd4514ef732140739d551e4e417cb0d9 --network-alias postgres -p 5432:5432 --health-cmd "pg_isready -U oc" --health-interval 2s --health-timeout 5s --health-retries 20 -e "POSTGRES_USER=oc" -e "POSTGRES_PASSWORD=ci-throwaway" -e "POSTGRES_DB=oc_ci" -e GITHUB_ACTIONS=true -e CI=true postgres:17.2-alpine
+2026-12-02T08:10:29.6285559Z 1904e270fe0839c0526ebb5494e72cc29f6ec5585acb5fab8f3a3995b9505f3c
+2026-12-02T08:10:29.6310837Z ##[command]/usr/bin/docker start 1904e270fe0839c0526ebb5494e72cc29f6ec5585acb5fab8f3a3995b9505f3c
+2026-12-02T08:10:30.0835808Z 1904e270fe0839c0526ebb5494e72cc29f6ec5585acb5fab8f3a3995b9505f3c
+2026-12-02T08:10:30.0876301Z ##[command]/usr/bin/docker ps --all --filter id=1904e270fe0839c0526ebb5494e72cc29f6ec5585acb5fab8f3a3995b9505f3c --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-02T08:10:30.1066667Z 1904e270fe0839c0526ebb5494e72cc29f6ec5585acb5fab8f3a3995b9505f3c Up Less than a second (health: starting)
+2026-12-02T08:10:30.1103667Z ##[command]/usr/bin/docker port 1904e270fe0839c0526ebb5494e72cc29f6ec5585acb5fab8f3a3995b9505f3c
+2026-12-02T08:10:30.1303185Z 5432/tcp -> 0.0.0.0:5432
+2026-12-02T08:10:30.1304525Z 5432/tcp -> [::]:5432
+2026-12-02T08:10:30.1370843Z ##[endgroup]
+2026-12-02T08:10:30.1381095Z ##[group]Waiting for all services to be ready
+2026-12-02T08:10:30.1395583Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 1904e270fe0839c0526ebb5494e72cc29f6ec5585acb5fab8f3a3995b9505f3c
+2026-12-02T08:10:30.1588541Z starting
+2026-12-02T08:10:30.1616727Z postgres service is starting, waiting 2 seconds before checking again.
+2026-12-02T08:10:32.1619953Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 1904e270fe0839c0526ebb5494e72cc29f6ec5585acb5fab8f3a3995b9505f3c
+2026-12-02T08:10:32.1806483Z healthy
+2026-12-02T08:10:32.1829989Z postgres service is healthy.
+2026-12-02T08:10:32.1830386Z ##[endgroup]
+2026-12-02T08:10:32.2067833Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-02T08:10:32.2068378Z with:
+2026-12-02T08:10:32.2137993Z   repository: Ashwinlance/OpenConvert
+2026-12-02T08:10:32.2141078Z   token: ***
+2026-12-02T08:10:32.2141336Z   ssh-strict: true
+2026-12-02T08:10:32.2141627Z   ssh-user: git
+2026-12-02T08:10:32.2141908Z   persist-credentials: true
+2026-12-02T08:10:32.2142225Z   clean: true
+2026-12-02T08:10:32.2142517Z   sparse-checkout-cone-mode: true
+2026-12-02T08:10:32.2142784Z   fetch-depth: 1
+2026-12-02T08:10:32.2142993Z   fetch-tags: false
+2026-12-02T08:10:32.2143212Z   show-progress: true
+2026-12-02T08:10:32.2143434Z   lfs: false
+2026-12-02T08:10:32.2143856Z   submodules: false
+2026-12-02T08:10:32.2144141Z   set-safe-directory: true
+2026-12-02T08:10:32.2144410Z   allow-unsafe-pr-checkout: false
+2026-12-02T08:10:32.2145904Z env:
+2026-12-02T08:10:32.2146148Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:10:32.2146414Z   NODE_VERSION: 24.20.0
+2026-12-02T08:10:32.2146782Z   RUST_VERSION: 1.100.0
+2026-12-02T08:10:32.2147183Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:10:32.2147638Z ##[endgroup]
+2026-12-02T08:10:32.4480580Z Syncing repository: Ashwinlance/OpenConvert
+2026-12-02T08:10:32.4482153Z ##[group]Getting Git version info
+2026-12-02T08:10:32.4482635Z Working directory is '/home/runner/work/OpenConvert/OpenConvert'
+2026-12-02T08:10:32.4514681Z [command]/usr/bin/git version
+2026-12-02T08:10:32.4617850Z git version 2.56.1
+2026-12-02T08:10:32.4665221Z ##[endgroup]
+2026-12-02T08:10:32.4672226Z Temporarily overriding HOME='/home/runner/work/_temp/3c92029b-1042-40d5-a125-06096f005c31' before making global git config changes
+2026-12-02T08:10:32.4673140Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T08:10:32.4674129Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OpenConvert/OpenConvert
+2026-12-02T08:10:32.4749104Z Deleting the contents of '/home/runner/work/OpenConvert/OpenConvert'
+2026-12-02T08:10:32.4750423Z ##[group]Determining repository object format
+2026-12-02T08:10:32.4751105Z ##[endgroup]
+2026-12-02T08:10:32.4751687Z ##[group]Initializing the repository
+2026-12-02T08:10:32.4752280Z [command]/usr/bin/git init /home/runner/work/OpenConvert/OpenConvert
+2026-12-02T08:10:32.4892626Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T08:10:32.4893849Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T08:10:32.4894659Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T08:10:32.4895305Z hint: call:
+2026-12-02T08:10:32.4895667Z hint:
+2026-12-02T08:10:32.4896127Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T08:10:32.4896692Z hint:
+2026-12-02T08:10:32.4897184Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T08:10:32.4897917Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T08:10:32.4898472Z hint:
+2026-12-02T08:10:32.4898853Z hint: 	git branch -m <name>
+2026-12-02T08:10:32.4899318Z hint:
+2026-12-02T08:10:32.4899868Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T08:10:32.4900742Z Initialized empty Git repository in /home/runner/work/OpenConvert/OpenConvert/.git/
+2026-12-02T08:10:32.4917135Z [command]/usr/bin/git remote add origin https://github.com/Ashwinlance/OpenConvert
+2026-12-02T08:10:32.5000835Z ##[endgroup]
+2026-12-02T08:10:32.5001487Z ##[group]Disabling automatic garbage collection
+2026-12-02T08:10:32.5002174Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T08:10:32.5084293Z ##[endgroup]
+2026-12-02T08:10:32.5094792Z ##[group]Setting up auth
+2026-12-02T08:10:32.5097190Z Removing SSH command configuration
+2026-12-02T08:10:32.5101768Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T08:10:32.5185304Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T08:10:32.5663033Z Removing HTTP extra header
+2026-12-02T08:10:32.5665927Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T08:10:32.5710116Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T08:10:32.5950242Z Removing includeIf entries pointing to credentials config files
+2026-12-02T08:10:32.5951116Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T08:10:32.5998477Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T08:10:32.6235947Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-07b981c6-8416-4e79-bfbf-445e42ecd127.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T08:10:32.6274776Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git.path /home/runner/work/_temp/git-credentials-07b981c6-8416-4e79-bfbf-445e42ecd127.config
+2026-12-02T08:10:32.6315627Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-07b981c6-8416-4e79-bfbf-445e42ecd127.config
+2026-12-02T08:10:32.6356084Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-07b981c6-8416-4e79-bfbf-445e42ecd127.config
+2026-12-02T08:10:32.6396307Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-07b981c6-8416-4e79-bfbf-445e42ecd127.config
+2026-12-02T08:10:32.6435488Z ##[endgroup]
+2026-12-02T08:10:32.6436191Z ##[group]Fetching the repository
+2026-12-02T08:10:32.6441659Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6fcb7bde0dddf4739c816dbeff424c1fa6f5b9bf:refs/remotes/origin/ci/m5-first-run
+2026-12-02T08:10:32.9442227Z From https://github.com/Ashwinlance/OpenConvert
+2026-12-02T08:10:32.9443305Z  * [new ref]         6fcb7bde0dddf4739c816dbeff424c1fa6f5b9bf -> origin/ci/m5-first-run
+2026-12-02T08:10:32.9452139Z [command]/usr/bin/git branch --list --remote origin/ci/m5-first-run
+2026-12-02T08:10:32.9493339Z   origin/ci/m5-first-run
+2026-12-02T08:10:32.9500066Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/m5-first-run
+2026-12-02T08:10:32.9534683Z 6fcb7bde0dddf4739c816dbeff424c1fa6f5b9bf
+2026-12-02T08:10:32.9543753Z ##[endgroup]
+2026-12-02T08:10:32.9544353Z ##[group]Determining the checkout info
+2026-12-02T08:10:32.9545003Z ##[endgroup]
+2026-12-02T08:10:32.9545407Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T08:10:32.9609577Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T08:10:32.9651514Z ##[group]Checking out the ref
+2026-12-02T08:10:32.9656564Z [command]/usr/bin/git checkout --progress --force -B ci/m5-first-run refs/remotes/origin/ci/m5-first-run
+2026-12-02T08:10:32.9861419Z Switched to a new branch 'ci/m5-first-run'
+2026-12-02T08:10:32.9866820Z branch 'ci/m5-first-run' set up to track 'origin/ci/m5-first-run'.
+2026-12-02T08:10:32.9876902Z ##[endgroup]
+2026-12-02T08:10:32.9937580Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T08:10:32.9974336Z 6fcb7bde0dddf4739c816dbeff424c1fa6f5b9bf
+2026-12-02T08:10:33.0212093Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-12-02T08:10:33.0212452Z with:
+2026-12-02T08:10:33.0212620Z   python-version: 3.12.1
+2026-12-02T08:10:33.0212809Z   check-latest: false
+2026-12-02T08:10:33.0214848Z   token: ***
+2026-12-02T08:10:33.0215116Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-02T08:10:33.0215423Z   update-environment: true
+2026-12-02T08:10:33.0215617Z   allow-prereleases: false
+2026-12-02T08:10:33.0215799Z   freethreaded: false
+2026-12-02T08:10:33.0215969Z env:
+2026-12-02T08:10:33.0216123Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:10:33.0216303Z   NODE_VERSION: 24.20.0
+2026-12-02T08:10:33.0216479Z   RUST_VERSION: 1.100.0
+2026-12-02T08:10:33.0216759Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:10:33.0217097Z ##[endgroup]
+2026-12-02T08:10:33.1278138Z ##[group]Installed versions
+2026-12-02T08:10:33.1294388Z Version 3.12.1 was not found in the local cache
+2026-12-02T08:10:33.8669190Z Version 3.12.1 is available for downloading
+2026-12-02T08:10:33.8669946Z Download from "https://github.com/actions/python-versions/releases/download/3.12.1-11057762749/python-3.12.1-linux-24.04-x64.tar.gz"
+2026-12-02T08:10:34.5800017Z Extract downloaded archive
+2026-12-02T08:10:34.5946104Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/a5e1606e-fdbe-4990-8fac-7be666dc2719 -f /home/runner/work/_temp/009871ac-cd55-40bc-b025-d1b4565ebc76
+2026-12-02T08:10:36.5481844Z Execute installation script
+2026-12-02T08:10:36.5625204Z Check if Python hostedtoolcache folder exist...
+2026-12-02T08:10:36.5629251Z Create Python 3.12.1 folder
+2026-12-02T08:10:36.5636149Z Copy Python binaries to hostedtoolcache folder
+2026-12-02T08:10:36.9479008Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-02T08:10:36.9521128Z Upgrading pip...
+2026-12-02T08:10:41.3118864Z Looking in links: /tmp/tmpsqk9bj9q
+2026-12-02T08:10:41.3134491Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.1/x64/lib/python3.12/site-packages (23.2.1)
+2026-12-02T08:10:42.7935366Z Collecting pip
+2026-12-02T08:10:42.7937161Z Obtaining dependency information for pip from https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl.metadata
+2026-12-02T08:10:42.8389509Z Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-12-02T08:10:42.8499219Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-12-02T08:10:42.9365281Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 23.2 MB/s eta 0:00:00
+2026-12-02T08:10:42.9380532Z 
+2026-12-02T08:10:42.9502234Z Installing collected packages: pip
+2026-12-02T08:10:42.9503216Z Attempting uninstall: pip
+2026-12-02T08:10:42.9526443Z Found existing installation: pip 23.2.1
+2026-12-02T08:10:42.9836013Z Uninstalling pip-23.2.1:
+2026-12-02T08:10:42.9911793Z Successfully uninstalled pip-23.2.1
+2026-12-02T08:10:43.9074734Z Successfully installed pip-26.3
+2026-12-02T08:10:43.9703129Z Create complete file
+2026-12-02T08:10:43.9736487Z Successfully set up CPython (3.12.1)
+2026-12-02T08:10:43.9737831Z ##[endgroup]
+2026-12-02T08:10:43.9935250Z ##[group]Run python -m pip install -e "packages/core[test,dev-ffmpeg]" -e "apps/server" "psycopg[binary]==3.2.3" httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:10:43.9936214Z [36;1mpython -m pip install -e "packages/core[test,dev-ffmpeg]" -e "apps/server" "psycopg[binary]==3.2.3" httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0[0m
+2026-12-02T08:10:43.9980830Z shell: /usr/bin/bash -e {0}
+2026-12-02T08:10:43.9981055Z env:
+2026-12-02T08:10:43.9981223Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:10:43.9981627Z   NODE_VERSION: 24.20.0
+2026-12-02T08:10:43.9981805Z   RUST_VERSION: 1.100.0
+2026-12-02T08:10:43.9982098Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:10:43.9982473Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.9982828Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib/pkgconfig
+2026-12-02T08:10:43.9983206Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.9983704Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.9984036Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:43.9984321Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib
+2026-12-02T08:10:43.9984569Z ##[endgroup]
+2026-12-02T08:10:44.5148367Z Obtaining file:///home/runner/work/OpenConvert/OpenConvert/packages/core
+2026-12-02T08:10:44.5162429Z   Installing build dependencies: started
+2026-12-02T08:10:45.6445041Z   Installing build dependencies: finished with status 'done'
+2026-12-02T08:10:45.6448291Z   Checking if build backend supports build_editable: started
+2026-12-02T08:10:45.9435923Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-02T08:10:45.9443689Z   Getting requirements to build editable: started
+2026-12-02T08:10:46.3329037Z   Getting requirements to build editable: finished with status 'done'
+2026-12-02T08:10:46.3337660Z   Preparing editable metadata (pyproject.toml): started
+2026-12-02T08:10:46.5378577Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-02T08:10:46.5404799Z Obtaining file:///home/runner/work/OpenConvert/OpenConvert/apps/server
+2026-12-02T08:10:46.5417150Z   Installing build dependencies: started
+2026-12-02T08:10:47.2655030Z   Installing build dependencies: finished with status 'done'
+2026-12-02T08:10:47.2656102Z   Checking if build backend supports build_editable: started
+2026-12-02T08:10:47.5245209Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-02T08:10:47.5249505Z   Getting requirements to build editable: started
+2026-12-02T08:10:47.8277612Z   Getting requirements to build editable: finished with status 'done'
+2026-12-02T08:10:47.8294392Z   Preparing editable metadata (pyproject.toml): started
+2026-12-02T08:10:48.0045047Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-02T08:10:48.1306784Z Collecting psycopg==3.2.3 (from psycopg[binary]==3.2.3)
+2026-12-02T08:10:48.1819404Z   Downloading psycopg-3.2.3-py3-none-any.whl.metadata (4.3 kB)
+2026-12-02T08:10:48.6898273Z Collecting httpx==0.28.1
+2026-12-02T08:10:48.6975872Z   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+2026-12-02T08:10:48.8296541Z Collecting pytest==8.3.4
+2026-12-02T08:10:48.8375720Z   Downloading pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
+2026-12-02T08:10:48.9722219Z Collecting pytest-cov==6.0.0
+2026-12-02T08:10:48.9800999Z   Downloading pytest_cov-6.0.0-py3-none-any.whl.metadata (27 kB)
+2026-12-02T08:10:49.4540404Z Collecting ruff==0.8.4
+2026-12-02T08:10:49.4638702Z   Downloading ruff-0.8.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
+2026-12-02T08:10:49.9585803Z Collecting pypdfium2==4.30.0
+2026-12-02T08:10:49.9662141Z   Downloading pypdfium2-4.30.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (48 kB)
+2026-12-02T08:10:50.1009388Z Collecting pillow<14,>=11.0 (from openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:50.1090149Z   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-12-02T08:10:50.1303724Z Collecting pypdf<6,>=5.1 (from openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:50.1380133Z   Downloading pypdf-5.9.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-02T08:10:50.3045221Z Collecting cryptography>=44 (from openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:50.3125198Z   Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+2026-12-02T08:10:50.3499153Z Collecting fastapi<0.116,>=0.115 (from openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:50.3588225Z   Downloading fastapi-0.115.14-py3-none-any.whl.metadata (27 kB)
+2026-12-02T08:10:50.3833998Z Collecting uvicorn<0.33,>=0.32 (from openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:50.3904656Z   Downloading uvicorn-0.32.1-py3-none-any.whl.metadata (6.6 kB)
+2026-12-02T08:10:50.4109884Z Collecting imageio-ffmpeg==0.6.0 (from openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:50.4195057Z   Downloading imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl.metadata (1.5 kB)
+2026-12-02T08:10:50.4385168Z Collecting typing-extensions>=4.6 (from psycopg==3.2.3->psycopg[binary]==3.2.3)
+2026-12-02T08:10:50.4465063Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-02T08:10:50.4664141Z Collecting anyio (from httpx==0.28.1)
+2026-12-02T08:10:50.4754423Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-02T08:10:50.4956037Z Collecting certifi (from httpx==0.28.1)
+2026-12-02T08:10:50.5037093Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-02T08:10:50.5207468Z Collecting httpcore==1.* (from httpx==0.28.1)
+2026-12-02T08:10:50.5284988Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-02T08:10:50.5470654Z Collecting idna (from httpx==0.28.1)
+2026-12-02T08:10:50.5555888Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-12-02T08:10:50.5709986Z Collecting iniconfig (from pytest==8.3.4)
+2026-12-02T08:10:50.5785004Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-02T08:10:50.5975011Z Collecting packaging (from pytest==8.3.4)
+2026-12-02T08:10:50.6054066Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-02T08:10:50.6254654Z Collecting pluggy<2,>=1.5 (from pytest==8.3.4)
+2026-12-02T08:10:50.6344610Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-02T08:10:51.0102647Z Collecting coverage>=7.5 (from coverage[toml]>=7.5->pytest-cov==6.0.0)
+2026-12-02T08:10:51.0183056Z   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+2026-12-02T08:10:51.2066772Z Collecting psycopg-binary==3.2.3 (from psycopg[binary]==3.2.3)
+2026-12-02T08:10:51.2145039Z   Downloading psycopg_binary-3.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.8 kB)
+2026-12-02T08:10:51.2373966Z Collecting starlette<0.47.0,>=0.40.0 (from fastapi<0.116,>=0.115->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:51.2451317Z   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+2026-12-02T08:10:51.3279017Z Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi<0.116,>=0.115->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:51.3357483Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-02T08:10:51.4092679Z Collecting h11>=0.16 (from httpcore==1.*->httpx==0.28.1)
+2026-12-02T08:10:51.4159106Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-02T08:10:51.4310754Z Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi<0.116,>=0.115->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:51.4376410Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-02T08:10:51.9993675Z Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi<0.116,>=0.115->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:52.0072698Z   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+2026-12-02T08:10:52.0243395Z Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi<0.116,>=0.115->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:52.0319096Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-02T08:10:52.2486188Z Collecting click>=7.0 (from uvicorn<0.33,>=0.32->openconvert-server==0.1.0.dev0)
+2026-12-02T08:10:52.2566958Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-02T08:10:52.3387404Z Collecting cffi>=2.0.0 (from cryptography>=44->openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:52.3466275Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-02T08:10:52.3614860Z Collecting pycparser (from cffi>=2.0.0->cryptography>=44->openconvert-core==0.1.0.dev0)
+2026-12-02T08:10:52.3706150Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-02T08:10:52.4009283Z Downloading psycopg-3.2.3-py3-none-any.whl (197 kB)
+2026-12-02T08:10:52.4139472Z Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+2026-12-02T08:10:52.4244039Z Downloading pytest-8.3.4-py3-none-any.whl (343 kB)
+2026-12-02T08:10:52.4371771Z Downloading pytest_cov-6.0.0-py3-none-any.whl (22 kB)
+2026-12-02T08:10:52.4500612Z Downloading ruff-0.8.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.2 MB)
+2026-12-02T08:10:52.6682615Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.2/11.2 MB 51.5 MB/s  0:00:00
+2026-12-02T08:10:52.6785444Z Downloading pypdfium2-4.30.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.8 MB)
+2026-12-02T08:10:52.7347462Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 50.1 MB/s  0:00:00
+2026-12-02T08:10:52.7449943Z Downloading imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl (29.5 MB)
+2026-12-02T08:10:53.1716267Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.5/29.5 MB 69.0 MB/s  0:00:00
+2026-12-02T08:10:53.1797185Z Downloading psycopg_binary-3.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.2 MB)
+2026-12-02T08:10:53.2347862Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 76.0 MB/s  0:00:00
+2026-12-02T08:10:53.2454384Z Downloading fastapi-0.115.14-py3-none-any.whl (95 kB)
+2026-12-02T08:10:53.2553255Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-02T08:10:53.2671425Z Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2026-12-02T08:10:53.3516194Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 83.6 MB/s  0:00:00
+2026-12-02T08:10:53.3597833Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-02T08:10:53.3699941Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-02T08:10:53.3849698Z Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+2026-12-02T08:10:53.4114838Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 81.7 MB/s  0:00:00
+2026-12-02T08:10:53.4192608Z Downloading pypdf-5.9.0-py3-none-any.whl (313 kB)
+2026-12-02T08:10:53.4344900Z Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+2026-12-02T08:10:53.4436692Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-02T08:10:53.4535426Z Downloading uvicorn-0.32.1-py3-none-any.whl (63 kB)
+2026-12-02T08:10:53.4630403Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-02T08:10:53.4866331Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-02T08:10:53.4985508Z Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+2026-12-02T08:10:53.5116624Z Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+2026-12-02T08:10:53.5651016Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 93.4 MB/s  0:00:00
+2026-12-02T08:10:53.5724666Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-12-02T08:10:53.5844873Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-02T08:10:53.5933971Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-12-02T08:10:53.6062123Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-02T08:10:53.6159995Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-02T08:10:53.6606153Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-02T08:10:53.8403764Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-02T08:10:53.8509227Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-02T08:10:53.8616939Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-02T08:10:53.9663198Z Building wheels for collected packages: openconvert-core, openconvert-server
+2026-12-02T08:10:53.9670795Z   Building editable for openconvert-core (pyproject.toml): started
+2026-12-02T08:10:54.1515101Z   Building editable for openconvert-core (pyproject.toml): finished with status 'done'
+2026-12-02T08:10:54.1516653Z   Created wheel for openconvert-core: filename=openconvert_core-0.1.0.dev0-0.editable-py3-none-any.whl size=2391 sha256=5a9fa5bfaa14f4a54154871b15ce3723a9580f4f4d984979565bf4ca79edfe40
+2026-12-02T08:10:54.1518120Z   Stored in directory: /tmp/pip-ephem-wheel-cache-rk8qag6t/wheels/44/f7/21/0e111bfee7bd5568607da04ba42ee3ab01231ce18fe0d21d3d
+2026-12-02T08:10:54.1536364Z   Building editable for openconvert-server (pyproject.toml): started
+2026-12-02T08:10:54.3344974Z   Building editable for openconvert-server (pyproject.toml): finished with status 'done'
+2026-12-02T08:10:54.3346240Z   Created wheel for openconvert-server: filename=openconvert_server-0.1.0.dev0-0.editable-py3-none-any.whl size=1835 sha256=d3229e1e0de3ab8f6e800809277e7341f3b34ecf7ba4d34abfc27807189496ae
+2026-12-02T08:10:54.3347589Z   Stored in directory: /tmp/pip-ephem-wheel-cache-rk8qag6t/wheels/a2/e6/78/e40ef079cf9cadb88afd9b48221d23e93231b82d895ab1abd8
+2026-12-02T08:10:54.3348157Z Successfully built openconvert-core openconvert-server
+2026-12-02T08:10:54.3862750Z Installing collected packages: typing-extensions, ruff, pypdfium2, pypdf, pycparser, psycopg-binary, pluggy, pillow, packaging, iniconfig, imageio-ffmpeg, idna, h11, coverage, click, certifi, annotated-types, uvicorn, typing-inspection, pytest, pydantic-core, psycopg, httpcore, cffi, anyio, starlette, pytest-cov, pydantic, httpx, cryptography, openconvert-core, fastapi, openconvert-server
+2026-12-02T08:10:57.2404140Z 
+2026-12-02T08:10:57.2426114Z Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 cffi-2.1.1 click-8.5.1 coverage-7.18.0 cryptography-51.0.0 fastapi-0.115.14 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 imageio-ffmpeg-0.6.0 iniconfig-2.3.1 openconvert-core-0.1.0.dev0 openconvert-server-0.1.0.dev0 packaging-26.4 pillow-13.0.0 pluggy-1.7.0 psycopg-3.2.3 psycopg-binary-3.2.3 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pypdf-5.9.0 pypdfium2-4.30.0 pytest-8.3.4 pytest-cov-6.0.0 ruff-0.8.4 starlette-0.46.2 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.32.1
+2026-12-02T08:10:57.5358912Z ##[group]Run python -m pytest -q -rs tests/server/test_multiworker.py --junitxml=reports/postgres.xml
+2026-12-02T08:10:57.5359482Z [36;1mpython -m pytest -q -rs tests/server/test_multiworker.py --junitxml=reports/postgres.xml[0m
+2026-12-02T08:10:57.5397790Z shell: /usr/bin/bash -e {0}
+2026-12-02T08:10:57.5398000Z env:
+2026-12-02T08:10:57.5398181Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:10:57.5398377Z   NODE_VERSION: 24.20.0
+2026-12-02T08:10:57.5398550Z   RUST_VERSION: 1.100.0
+2026-12-02T08:10:57.5398835Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:10:57.5399228Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:57.5399547Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib/pkgconfig
+2026-12-02T08:10:57.5399874Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:57.5400159Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:57.5400493Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:10:57.5400783Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib
+2026-12-02T08:10:57.5401322Z   OPENCONVERT_TEST_PG_URL: ***127.0.0.1:5432/oc_ci
+2026-12-02T08:10:57.5401562Z ##[endgroup]
+2026-12-02T08:11:01.2878733Z ......                                                                   [100%]
+2026-12-02T08:11:01.2879551Z =============================== warnings summary ===============================
+2026-12-02T08:11:01.2880642Z ../../../../../opt/hostedtoolcache/Python/3.12.1/x64/lib/python3.12/site-packages/starlette/testclient.py:37
+2026-12-02T08:11:01.2882518Z   /opt/hostedtoolcache/Python/3.12.1/x64/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+2026-12-02T08:11:01.2884276Z     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+2026-12-02T08:11:01.2884878Z 
+2026-12-02T08:11:01.2885328Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-02T08:11:01.2886171Z - generated xml file: /home/runner/work/OpenConvert/OpenConvert/reports/postgres.xml -
+2026-12-02T08:11:01.2886837Z 6 passed, 1 warning in 3.25s
+2026-12-02T08:11:01.4853169Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-02T08:11:01.4853679Z with:
+2026-12-02T08:11:01.4853885Z   name: reports-postgres
+2026-12-02T08:11:01.4854072Z   path: reports/
+2026-12-02T08:11:01.4854244Z   if-no-files-found: warn
+2026-12-02T08:11:01.4854439Z   compression-level: 6
+2026-12-02T08:11:01.4854627Z   overwrite: false
+2026-12-02T08:11:01.4854797Z   include-hidden-files: false
+2026-12-02T08:11:01.4854983Z   archive: true
+2026-12-02T08:11:01.4855137Z env:
+2026-12-02T08:11:01.4855292Z   PYTHON_VERSION: 3.12.1
+2026-12-02T08:11:01.4855470Z   NODE_VERSION: 24.20.0
+2026-12-02T08:11:01.4855636Z   RUST_VERSION: 1.100.0
+2026-12-02T08:11:01.4855917Z   PY_TEST_DEPS: httpx==0.28.1 pytest==8.3.4 pytest-cov==6.0.0 ruff==0.8.4 pypdfium2==4.30.0
+2026-12-02T08:11:01.4856283Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:11:01.4856606Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib/pkgconfig
+2026-12-02T08:11:01.4856950Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:11:01.4857240Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:11:01.4857517Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.1/x64
+2026-12-02T08:11:01.4857795Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.1/x64/lib
+2026-12-02T08:11:01.4858044Z ##[endgroup]
+2026-12-02T08:11:01.6195309Z With the provided path, there will be 1 file uploaded
+2026-12-02T08:11:01.6199805Z Artifact name is valid!
+2026-12-02T08:11:01.6201400Z Root directory input is valid!
+2026-12-02T08:11:01.8471262Z Uploading artifact: reports-postgres.zip
+2026-12-02T08:11:01.8504395Z Beginning upload of artifact content to blob storage
+2026-12-02T08:11:01.9172497Z Uploaded bytes 491
+2026-12-02T08:11:01.9423703Z Finished uploading artifact content to blob storage!
+2026-12-02T08:11:01.9426411Z SHA256 digest of uploaded artifact is d9e001c6e0f2e1f527ecbdc93906d0bedcde5498c0112092b979190f0c0f97b4
+2026-12-02T08:11:01.9427332Z Finalizing artifact upload
+2026-12-02T08:11:02.3556486Z Artifact reports-postgres successfully finalized. Artifact ID 15583522964
+2026-12-02T08:11:02.3557515Z Artifact reports-postgres has been successfully uploaded! Final size is 491 bytes. Artifact ID is 15583522964
+2026-12-02T08:11:02.3558648Z Artifact download URL: https://github.com/Ashwinlance/OpenConvert/actions/runs/46838848665/artifacts/15583522964
+2026-12-02T08:11:02.3717184Z Post job cleanup.
+2026-12-02T08:11:02.4912901Z Post job cleanup.
+2026-12-02T08:11:02.6184722Z [command]/usr/bin/git version
+2026-12-02T08:11:02.6271343Z git version 2.56.1
+2026-12-02T08:11:02.6373150Z Temporarily overriding HOME='/home/runner/work/_temp/8b00dc50-8c51-4f65-9ada-b54d928832f8' before making global git config changes
+2026-12-02T08:11:02.6375978Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T08:11:02.6394624Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/OpenConvert/OpenConvert
+2026-12-02T08:11:02.6520871Z Removing SSH command configuration
+2026-12-02T08:11:02.6532612Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T08:11:02.6624642Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T08:11:02.7044232Z Removing HTTP extra header
+2026-12-02T08:11:02.7045200Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T08:11:02.7145211Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T08:11:02.7502790Z Removing includeIf entries pointing to credentials config files
+2026-12-02T08:11:02.7514277Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T08:11:02.7550396Z includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git.path
+2026-12-02T08:11:02.7554395Z includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git/worktrees/*.path
+2026-12-02T08:11:02.7555130Z includeif.gitdir:/github/workspace/.git.path
+2026-12-02T08:11:02.7555684Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T08:11:02.7560654Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git.path
+2026-12-02T08:11:02.7598237Z /home/runner/work/_temp/git-credentials-07b981c6-8416-4e79-bfbf-445e42ecd127.config
+2026-12-02T08:11:02.7624645Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-07b981c6\-8416\-4e79\-bfbf\-445e42ecd127\.config
+2026-12-02T08:11:02.7673797Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git/worktrees/*.path
+2026-12-02T08:11:02.7698193Z /home/runner/work/_temp/git-credentials-07b981c6-8416-4e79-bfbf-445e42ecd127.config
+2026-12-02T08:11:02.7716381Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/OpenConvert/OpenConvert/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-07b981c6\-8416\-4e79\-bfbf\-445e42ecd127\.config
+2026-12-02T08:11:02.7765736Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-02T08:11:02.7800556Z /github/runner_temp/git-credentials-07b981c6-8416-4e79-bfbf-445e42ecd127.config
+2026-12-02T08:11:02.7808647Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-07b981c6\-8416\-4e79\-bfbf\-445e42ecd127\.config
+2026-12-02T08:11:02.7851587Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T08:11:02.7885643Z /github/runner_temp/git-credentials-07b981c6-8416-4e79-bfbf-445e42ecd127.config
+2026-12-02T08:11:02.7891956Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-07b981c6\-8416\-4e79\-bfbf\-445e42ecd127\.config
+2026-12-02T08:11:02.7936755Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T08:11:02.8167254Z Removing credentials config '/home/runner/work/_temp/git-credentials-07b981c6-8416-4e79-bfbf-445e42ecd127.config'
+2026-12-02T08:11:02.8290233Z Print service container logs: ace9ff576b3745c29cd8501e8817c812_postgres172alpine_a2ec34
+2026-12-02T08:11:02.8294244Z ##[command]/usr/bin/docker logs --details 1904e270fe0839c0526ebb5494e72cc29f6ec5585acb5fab8f3a3995b9505f3c
+2026-12-02T08:11:02.8442629Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-02T08:11:02.8455919Z  sh: locale: not found
+2026-12-02T08:11:02.8456281Z  This user must also own the server process.
+2026-12-02T08:11:02.8456845Z  
+2026-12-02T08:11:02.8457338Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-02T08:11:02.8457992Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-02T08:11:02.8458614Z  The default text search configuration will be set to "english".
+2026-12-02T08:11:02.8459479Z  
+2026-12-02T08:11:02.8459770Z  Data page checksums are disabled.
+2026-12-02T08:11:02.8460129Z  
+2026-12-02T08:11:02.8460887Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+2026-12-02T08:11:02.8461630Z  2026-12-02 08:10:30.432 UTC [35] WARNING:  no usable system locales were found
+2026-12-02T08:11:02.8462241Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-02T08:11:02.8462708Z  creating subdirectories ... ok
+2026-12-02T08:11:02.8464491Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-02T08:11:02.8465189Z  selecting dynamic shared memory implementation ... posix
+2026-12-02T08:11:02.8465876Z  2026-12-02 08:10:31.932 UTC [1] LOG:  starting PostgreSQL 17.2 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+2026-12-02T08:11:02.8466529Z  selecting default "max_connections" ... 100
+2026-12-02T08:11:02.8474911Z  2026-12-02 08:10:31.932 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-02T08:11:02.8475479Z  selecting default "shared_buffers" ... 128MB
+2026-12-02T08:11:02.8476126Z  2026-12-02 08:10:31.932 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-02T08:11:02.8476437Z  selecting default time zone ... UTC
+2026-12-02T08:11:02.8476910Z  2026-12-02 08:10:31.934 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-02T08:11:02.8477268Z  creating configuration files ... ok
+2026-12-02T08:11:02.8477692Z  2026-12-02 08:10:31.937 UTC [57] LOG:  database system was shut down at 2026-12-02 08:10:31 UTC
+2026-12-02T08:11:02.8478046Z  running bootstrap script ... ok
+2026-12-02T08:11:02.8478453Z  2026-12-02 08:10:31.945 UTC [1] LOG:  database system is ready to accept connections
+2026-12-02T08:11:02.8478791Z  performing post-bootstrap initialization ... ok
+2026-12-02T08:11:02.8479205Z  2026-12-02 08:10:32.120 UTC [67] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8479481Z  syncing data to disk ... ok
+2026-12-02T08:11:02.8479840Z  2026-12-02 08:10:34.181 UTC [74] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8480098Z  
+2026-12-02T08:11:02.8480411Z  2026-12-02 08:10:36.231 UTC [81] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8480659Z  
+2026-12-02T08:11:02.8480966Z  2026-12-02 08:10:38.271 UTC [88] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8481261Z  Success. You can now start the database server using:
+2026-12-02T08:11:02.8481662Z  2026-12-02 08:10:40.323 UTC [95] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8481911Z  
+2026-12-02T08:11:02.8482223Z  2026-12-02 08:10:42.359 UTC [101] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8482533Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+2026-12-02T08:11:02.8482951Z  2026-12-02 08:10:44.394 UTC [108] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8483203Z  
+2026-12-02T08:11:02.8483677Z  2026-12-02 08:10:46.457 UTC [115] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8484754Z  waiting for server to start....2026-12-02 08:10:31.538 UTC [41] LOG:  starting PostgreSQL 17.2 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+2026-12-02T08:11:02.8485566Z  2026-12-02 08:10:31.538 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-02T08:11:02.8486193Z  2026-12-02 08:10:31.540 UTC [44] LOG:  database system was shut down at 2026-12-02 08:10:30 UTC
+2026-12-02T08:11:02.8486842Z  2026-12-02 08:10:48.598 UTC [122] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8487318Z  2026-12-02 08:10:50.646 UTC [128] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8487859Z  2026-12-02 08:10:31.544 UTC [41] LOG:  database system is ready to accept connections
+2026-12-02T08:11:02.8488406Z  2026-12-02 08:10:52.690 UTC [135] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8488915Z  2026-12-02 08:10:54.740 UTC [142] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8489308Z   done
+2026-12-02T08:11:02.8489705Z  server started
+2026-12-02T08:11:02.8489945Z  CREATE DATABASE
+2026-12-02T08:11:02.8490197Z  
+2026-12-02T08:11:02.8490407Z  
+2026-12-02T08:11:02.8490796Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-02T08:11:02.8491277Z  
+2026-12-02T08:11:02.8491707Z  waiting for server to shut down...2026-12-02 08:10:31.708 UTC [41] LOG:  received fast shutdown request
+2026-12-02T08:11:02.8492253Z  .2026-12-02 08:10:31.709 UTC [41] LOG:  aborting any active transactions
+2026-12-02T08:11:02.8492705Z  2026-12-02 08:10:31.713 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+2026-12-02T08:11:02.8493125Z  2026-12-02 08:10:31.714 UTC [42] LOG:  shutting down
+2026-12-02T08:11:02.8493710Z  2026-12-02 08:10:31.714 UTC [42] LOG:  checkpoint starting: shutdown immediate
+2026-12-02T08:11:02.8494606Z  2026-12-02 08:10:31.893 UTC [42] LOG:  checkpoint complete: wrote 924 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.173 s, sync=0.006 s, total=0.179 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4250 kB, estimate=4250 kB; lsn=0/1911658, redo lsn=0/1911658
+2026-12-02T08:11:02.8495414Z  2026-12-02 08:10:31.900 UTC [41] LOG:  database system is shut down
+2026-12-02T08:11:02.8495688Z   done
+2026-12-02T08:11:02.8495847Z  server stopped
+2026-12-02T08:11:02.8496017Z  
+2026-12-02T08:11:02.8496229Z  PostgreSQL init process complete; ready for start up.
+2026-12-02T08:11:02.8496480Z  
+2026-12-02T08:11:02.8496699Z  2026-12-02 08:10:56.793 UTC [149] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8497016Z  2026-12-02 08:10:58.833 UTC [180] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8497350Z  2026-12-02 08:11:00.872 UTC [193] FATAL:  database "oc" does not exist
+2026-12-02T08:11:02.8502325Z Stop and remove container: ace9ff576b3745c29cd8501e8817c812_postgres172alpine_a2ec34
+2026-12-02T08:11:02.8506697Z ##[command]/usr/bin/docker rm --force 1904e270fe0839c0526ebb5494e72cc29f6ec5585acb5fab8f3a3995b9505f3c
+2026-12-02T08:11:06.1345758Z 1904e270fe0839c0526ebb5494e72cc29f6ec5585acb5fab8f3a3995b9505f3c
+2026-12-02T08:11:06.1377312Z Remove container network: github_network_dd4514ef732140739d551e4e417cb0d9
+2026-12-02T08:11:06.1380793Z ##[command]/usr/bin/docker network rm github_network_dd4514ef732140739d551e4e417cb0d9
+2026-12-02T08:11:06.2095157Z github_network_dd4514ef732140739d551e4e417cb0d9
+2026-12-02T08:11:06.2156004Z Cleaning up orphan processes

@@ -33,7 +33,7 @@ Everything here is known and not hidden. IDs match `PROJECT_STATUS.md`, the M5 r
 - The image's FFmpeg is Debian's package; its source arrangement for publication is still open (`SOURCE-DISTRIBUTION.md`).
 
 ## Process
-- **CI has never run on GitHub.** The repository has no remote; a push needs founder approval. The workflow is linted, and its jobs' commands were run locally (`CI_VERIFICATION_REPORT.md`).
+- Hosted CI runs on the private repository (run 46838848665: 8/8 jobs green). Only the `ci/m5-first-run` branch exists; there is no `main` on GitHub yet.
 - Legal and professional reviews are pending: codec patents, GPL distribution details, trademark, and the licence questions in `LICENSING-REVIEW.md`.
 - Public contact addresses do not exist yet (placeholders in SECURITY.md, SUPPORT.md and SOURCE-OFFER.txt).
 - Build environment: some networks block containers from the Debian archive. `infrastructure/ffmpeg/apt_https_relay.py` covers that case.
