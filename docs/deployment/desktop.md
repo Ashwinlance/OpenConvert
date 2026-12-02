@@ -46,7 +46,7 @@ The **Privacy & engines** page lists each engine as available, or with the reaso
 ## Build from source
 ```powershell
 # prerequisites: Python 3.12 + PyInstaller, Node 22, Rust (rustup), MSVC C++ Build Tools
-python -m pip install -e "packages/core[dev-ffmpeg]" -e apps/server pyinstaller
+python -m pip install -e "packages/core[dev-ffmpeg]" -e apps/server pyinstaller==6.22.2 pypdfium2==4.30.0
 cd apps/web; npm ci; npm run build; cd ../..
 cd apps/desktop; npm ci; cd ../..
 # FFmpeg first (Docker): see infrastructure/ffmpeg/README.md → build/ffmpeg-win64 (or set OC_FFMPEG_DIR)

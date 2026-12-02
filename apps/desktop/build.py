@@ -63,6 +63,12 @@ def bundled_ffmpeg() -> str:
 
 
 def build_sidecar() -> Path:
+    # The sidecar bundles whatever engines are importable here; PDFium (pypdfium2) is part of the desktop
+    # app, so a build without it must fail instead of shipping silently without PDF rendering
+    # (found by hosted CI run 46678772334).
+    import importlib.util
+    if importlib.util.find_spec("pypdfium2") is None:
+        raise SystemExit("pypdfium2 is not installed: python -m pip install pypdfium2==4.30.0")
     web = ROOT / "apps" / "web" / "dist"
     if not (web / "index.html").exists():
         sh(["npm", "run", "build"], cwd=ROOT / "apps" / "web")

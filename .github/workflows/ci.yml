@@ -220,7 +220,7 @@ jobs:
           name: ffmpeg-win64
           path: build/ffmpeg-win64
       - name: Install build deps
-        run: python -m pip install -e "packages/core[dev-ffmpeg]" -e apps/server pyinstaller==6.22.2 httpx==0.28.1 pillow
+        run: python -m pip install -e "packages/core[dev-ffmpeg]" -e apps/server pyinstaller==6.22.2 httpx==0.28.1 pillow pypdfium2==4.30.0
       - name: Build UI
         working-directory: apps/web
         run: npm ci && npm run build
